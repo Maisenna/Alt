@@ -1,0 +1,121 @@
+# Setup
+
+Tested on Linux with Python 3.11+. Everything runs without sensor hardware: the replay
+harness and the evaluation scripts use simulated or recorded data.
+
+## 1. Core install (fusion server, dashboard, Remote ID, acoustic)
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/pytest -q            # 2 DroneID tests skip unless step 3 is done
+```
+
+## 2. Run the server and the demo
+
+```bash
+export DD_DASHBOARD_TOKEN=$(python3 -c "import secrets;print(secrets.token_urlsafe(24))")
+DD_SITE=config/demo_site.json .venv/bin/uvicorn --factory dronedetect.server.app:create_app --port 8000
+# second terminal: two Remote ID drones and one simulated camera/mic contact, 4x speed
+.venv/bin/python -m dronedetect.replay.simulate --server http://127.0.0.1:8000 --speedup 4
+```
+
+Open `http://127.0.0.1:8000/?token=<DD_DASHBOARD_TOKEN>`. Map tiles default to OpenStreetMap.
+Use `&tiles=https://your.tile.server/{z}/{x}/{y}.png` for your own or a licensed tile server
+(OSM's public servers have a usage policy that does not allow heavy use).
+
+Environment variables:
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `DD_SITE` | `config/demo_site.json` | Site file: centre, protected-zone polygon, warning radius, sensors, retention |
+| `DD_DASHBOARD_TOKEN` | *unset* (open, with a warning in the log) | Token for the dashboard, read APIs and WebSocket |
+| `DD_DB` | `dronedetect.sqlite` | Alert store (alerts only; purged after `retention_days`) |
+
+**Before real use:** replace every `change-me-*` sensor token in the site file, run the server
+behind a TLS reverse proxy (Caddy, nginx), and keep it on the site's own network.
+
+### Site file
+
+Copy `config/demo_site.json` and edit it. `protected_zone` is a list of `[lat, lon]` points.
+Each sensor has `sensor_id`, `sensor_type` (`remote_id`, `rf_droneid`, `vision`, `acoustic`),
+position, and for cameras `heading_deg` and `fov_deg`.
+
+### Sensor API
+
+* `POST /api/detections` with header `X-Sensor-Token`: one detection or a list
+  (fields as in `dronedetect/core.py: Detection`).
+* `POST /api/remoteid/frames` with header `X-Sensor-Token`: raw frames from simple nodes,
+  `[{"sensor_id": "...", "kind": "wifi"|"ble", "hex": "...", "address": "...", "rssi": -70}]`.
+  The server parses them. Use this for an ESP32 or a Raspberry Pi in monitor mode.
+
+## 3. DJI DroneID plugin (optional, AGPL-3.0)
+
+The decoder is the NDSS 2023 receiver from RUB-SysSec. It is not vendored, because it is
+AGPL-3.0. Our wrapper starts it as a separate process.
+
+```bash
+git clone https://github.com/RUB-SysSec/DroneSecurity ~/dronesecurity
+python3 -m venv ~/.venv-droneid
+~/.venv-droneid/bin/pip install numpy scipy matplotlib bitarray crcmod setuptools
+export DRONEID_RECEIVER=~/dronesecurity DRONEID_PYTHON=~/.venv-droneid/bin/python
+.venv/bin/pytest tests/test_droneid_groundtruth.py -v   # decodes the repo's two IQ captures
+```
+
+Live use needs an SDR that streams at least 50 MS/s at 2.4/5.8 GHz (for example a USRP
+B205mini or B210). An RTL-SDR (≈2.4 MS/s) or HackRF (20 MS/s max) is too slow to capture a
+DroneID burst. The upstream receiver works offline on recorded IQ files; a live capture
+loop that writes files for it is not yet written.
+
+## 4. Vision (optional, Ultralytics is AGPL-3.0)
+
+```bash
+# Halmstad drone dataset (CC0): https://github.com/DroneDetectionThesis/Drone-detection-dataset
+git lfs install && git clone https://github.com/DroneDetectionThesis/Drone-detection-dataset ~/halmstad
+.venv/bin/python scripts/build_vision_dataset.py ~/halmstad data/halmstad_yolo   # split by video, 60/15/25
+.venv/bin/python scripts/train_vision.py data/halmstad_yolo/halmstad.yaml 12
+```
+
+Starting weights: `yolov8n.pt` from the Ultralytics GitHub releases, put in `models/`.
+Training ran on CPU here (about 5 minutes per epoch). A GPU is much faster.
+
+Ultralytics and its weights are AGPL-3.0. If you ship this to others as a network service,
+the AGPL asks you to offer them the source. `dronedetect/vision/detector.py` hides the model
+behind a small `Backend` interface, so an Apache-2.0 detector (for example YOLOX) can be
+swapped in.
+
+## 5. Acoustic (optional)
+
+```bash
+git clone https://github.com/karolpiczak/ESC-50 ~/esc50        # CC BY-NC: evaluation only
+.venv/bin/python scripts/eval_acoustic.py ~/halmstad ~/esc50
+```
+
+This trains on the Halmstad audio clips and measures false alarms on ESC-50. Do **not** use
+the DroneAudioDataset (saraalemadi): its licence forbids security and surveillance use.
+
+## 6. Remote ID test vectors (already in `tests/vectors/`)
+
+```bash
+git clone https://github.com/opendroneid/opendroneid-core-c ~/odid
+ODID_SRC=~/odid tools/odid_vectors/build.sh
+```
+
+## 7. Evaluations
+
+```bash
+.venv/bin/python scripts/eval_end_to_end.py A                                   # Remote ID flights
+.venv/bin/python scripts/eval_end_to_end.py B data/runs/halmstad/weights/best.pt data/halmstad_yolo ~/halmstad
+.venv/bin/python scripts/eval_end_to_end.py C ~/esc50                           # drone-free stream (needs B and the acoustic cache)
+```
+
+Results go to `docs/results/`. See [RESULTS.md](RESULTS.md).
+
+## Hardware for a first pilot (suggestions, not tested here)
+
+| Sensor | Suggested hardware | Notes |
+|---|---|---|
+| Remote ID | ESP32-C3/S3 board (Wi-Fi + BLE) forwarding raw frames, or a Raspberry Pi with a monitor-mode Wi-Fi adapter + BLE | Cheapest, highest value. Put it high, with a clear view |
+| DJI DroneID | USRP B205mini/B210 + 2.4/5.8 GHz antenna + a small PC | Needs ≥ 50 MS/s |
+| Camera | 4K PoE camera, fixed, narrow field of view toward approach routes; GPU box for the detector | Night needs thermal (the Halmstad IR set can train it) |
+| Acoustic | 4+ microphone array (e.g. ReSpeaker class) | Only as corroboration; record each site's background first |

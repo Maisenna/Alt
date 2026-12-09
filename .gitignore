@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+models/*.pt
+models/*.pkl
+*.sqlite
+tools/odid_vectors/gen_vectors

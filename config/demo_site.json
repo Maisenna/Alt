@@ -1,0 +1,20 @@
+{
+  "name": "Demo: stadium (example coordinates)",
+  "lat": 59.94890,
+  "lon": 10.73440,
+  "protected_zone": [
+    [59.95010, 10.73190],
+    [59.95010, 10.73700],
+    [59.94770, 10.73700],
+    [59.94770, 10.73190]
+  ],
+  "warning_radius_m": 1000,
+  "pilot_precision_m_default": 500,
+  "retention_days": 30,
+  "sensors": [
+    {"sensor_id": "rid-north", "sensor_type": "remote_id", "lat": 59.95000, "lon": 10.73440, "token": "change-me-rid"},
+    {"sensor_id": "sdr-roof", "sensor_type": "rf_droneid", "lat": 59.94890, "lon": 10.73300, "token": "change-me-sdr"},
+    {"sensor_id": "cam-ne", "sensor_type": "vision", "lat": 59.94995, "lon": 10.73690, "heading_deg": 45, "fov_deg": 60, "token": "change-me-cam"},
+    {"sensor_id": "mic-ne", "sensor_type": "acoustic", "lat": 59.94995, "lon": 10.73685, "token": "change-me-mic"}
+  ]
+}

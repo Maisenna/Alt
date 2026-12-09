@@ -1,0 +1,41 @@
+{
+  "A_cooperative": {
+    "loss_0pct": {
+      "flights": 24,
+      "missed_alerts": 0,
+      "alert_latency_s": {
+        "max": 0.0,
+        "p95": 0.0,
+        "median": 0.0,
+        "min": 0.0
+      },
+      "warning_latency_s_max": 1.0,
+      "pass": true
+    },
+    "loss_30pct": {
+      "flights": 24,
+      "missed_alerts": 0,
+      "alert_latency_s": {
+        "max": 4.0,
+        "p95": 2.0,
+        "median": 0.0,
+        "min": 0.0
+      },
+      "warning_latency_s_max": 2.0,
+      "pass": true
+    }
+  },
+  "C_drone_free_stream": {
+    "timeline_hours": 2.7777777777777777,
+    "esc50_clips": 2000,
+    "acoustic_only": {
+      "input_detections": 968,
+      "warnings": 205,
+      "alerts": 0,
+      "warnings_per_hour": 73.8,
+      "alerts_per_hour": 0.0,
+      "alert_reasons": [],
+      "pass_zero_alerts": true
+    }
+  }
+}

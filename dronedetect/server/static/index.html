@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drone detection: operator view</title>
+<link rel="stylesheet" href="/static/vendor/maplibre-gl.css">
+<script src="/static/vendor/maplibre-gl.js"></script>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header>
+  <div class="title"><strong id="site-name">Drone detection</strong><span id="conn" class="conn off">offline</span></div>
+  <div class="counts">
+    <span class="pill ALERT"><b id="n-ALERT">0</b> alert</span>
+    <span class="pill WARNING"><b id="n-WARNING">0</b> warning</span>
+    <span class="pill INFO"><b id="n-INFO">0</b> info</span>
+    <button id="sound" title="Play a tone on new ALERTs">Sound off</button>
+  </div>
+</header>
+<div id="banner" hidden></div>
+<main>
+  <div id="map"></div>
+  <aside>
+    <section>
+      <h2>Active tracks</h2>
+      <ul id="tracks"><li class="empty">Nothing in the air.</li></ul>
+    </section>
+    <section>
+      <h2>Alert log</h2>
+      <ul id="alerts"><li class="empty">No alerts.</li></ul>
+    </section>
+    <p class="legal">Detection and alerting only. Report threats to the police (112). Pilot positions are personal data: exact only for ALERTs, coarsened otherwise.</p>
+  </aside>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

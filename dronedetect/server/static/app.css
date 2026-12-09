@@ -1,0 +1,39 @@
+:root {
+  --bg: #0f1216; --panel: #161a20; --line: #262c35; --text: #e6e9ee; --muted: #8a94a3;
+  --info: #4c9aff; --warn: #f5a524; --alert: #ff4d4f; --zone: #ff4d4f;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); }
+header { height: 52px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 16px; border-bottom: 1px solid var(--line); background: var(--panel); }
+.title { display: flex; gap: 12px; align-items: center; }
+.conn { font-size: 12px; padding: 2px 8px; border-radius: 10px; background: #2a1f1f; color: var(--alert); }
+.conn.on { background: #18261c; color: #4cd07d; }
+.counts { display: flex; gap: 8px; align-items: center; font-size: 13px; }
+.pill { padding: 4px 10px; border-radius: 12px; border: 1px solid var(--line); color: var(--muted); }
+.pill b { color: var(--text); margin-right: 4px; }
+.pill.ALERT b { color: var(--alert); } .pill.WARNING b { color: var(--warn); } .pill.INFO b { color: var(--info); }
+button { background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 6px;
+  padding: 5px 10px; cursor: pointer; font: inherit; font-size: 12px; }
+button.on { color: var(--text); border-color: var(--muted); }
+#banner { background: var(--alert); color: #fff; padding: 10px 16px; font-weight: 600; }
+main { display: flex; height: calc(100% - 52px); }
+#map { flex: 1; min-width: 0; }
+aside { width: 360px; border-left: 1px solid var(--line); background: var(--panel); overflow-y: auto; padding: 12px 14px; }
+h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 8px 0; }
+ul { list-style: none; padding: 0; margin: 0 0 16px; }
+li { border: 1px solid var(--line); border-left-width: 4px; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px;
+  font-size: 13px; cursor: pointer; }
+li.empty { border: none; color: var(--muted); cursor: default; padding-left: 0; }
+li.ALERT { border-left-color: var(--alert); } li.WARNING { border-left-color: var(--warn); } li.INFO { border-left-color: var(--info); }
+li .row { display: flex; justify-content: space-between; gap: 8px; }
+li .lvl { font-weight: 700; font-size: 11px; letter-spacing: .05em; }
+li.ALERT .lvl { color: var(--alert); } li.WARNING .lvl { color: var(--warn); } li.INFO .lvl { color: var(--info); }
+li .meta { color: var(--muted); font-size: 12px; margin-top: 3px; }
+li .why { margin-top: 4px; font-size: 12px; }
+.legal { font-size: 11px; color: var(--muted); line-height: 1.4; }
+@media (max-width: 800px) {
+  main { flex-direction: column; } aside { width: 100%; height: 45%; border-left: none; border-top: 1px solid var(--line); }
+  .pill.INFO, #sound { display: none; }
+}
