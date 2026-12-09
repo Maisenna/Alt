@@ -3,7 +3,7 @@ const params = new URLSearchParams(location.search);
 const TOKEN = params.get("token") || "";
 const q = TOKEN ? `?token=${encodeURIComponent(TOKEN)}` : "";
 const COLORS = { INFO: "#4c9aff", WARNING: "#f5a524", ALERT: "#ff4d4f" };
-const SENSOR_ICON = { remote_id: "RID", rf_droneid: "RF", vision: "CAM", acoustic: "MIC", rf_spectrum: "RF" };
+const SENSOR_ICON = { remote_id: "RID", rf_droneid: "RF", vision: "CAM", acoustic: "MIC", rf_spectrum: "RF", radar: "RAD" };
 let site, map, soundOn = false, audioCtx = null, lastAlertIds = new Set(), tracks = [];
 
 function destPoint(lat, lon, bearingDeg, distM) {

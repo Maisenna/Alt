@@ -29,6 +29,7 @@ from pydantic import BaseModel
 from ..core import Detection
 from ..fusion.engine import Event, FusionEngine
 from ..fusion.site import SiteConfig
+from ..radar import RadarPlot, plot_to_detection
 from ..remoteid.tracker import RemoteIdTracker
 from ..remoteid.transports import parse_ble_advertisement, parse_wifi_frame
 
@@ -43,6 +44,20 @@ class RawFrame(BaseModel):
     address: str | None = None  # BLE advertiser address
     rssi: float | None = None
     t: float | None = None
+
+
+class RadarPlotIn(BaseModel):
+    sensor_id: str
+    range_m: float
+    azimuth_deg: float
+    elevation_deg: float = 0.0
+    t: float | None = None
+    track_id: str | None = None
+    classification: str = "unknown"
+    class_confidence: float = 0.5
+    radial_velocity_ms: float | None = None
+    range_sigma_m: float = 5.0
+    azimuth_sigma_deg: float = 1.0
 
 
 class Store:
@@ -205,6 +220,25 @@ def create_app(site_path: str | None = None, db_path: str | None = None,
                     await st.handle_events(st.engine.ingest(d))
             accepted += 1
         return {"accepted": accepted}
+
+    @app.post("/api/radar/plots")
+    async def post_radar_plots(plots: list[RadarPlotIn], x_sensor_token: str | None = Header(None)):
+        """Range/azimuth/elevation reports from a radar adapter; converted to positions here."""
+        dets = []
+        for p in plots:
+            s = require_sensor(p.sensor_id, x_sensor_token)
+            if s.sensor_type != "radar":
+                raise HTTPException(422, f"{p.sensor_id} is not a radar")
+            fields = p.model_dump(exclude={"sensor_id", "t"})
+            try:
+                plot = RadarPlot(t=p.t or st.clock(), **fields)
+            except ValueError as e:
+                raise HTTPException(422, f"bad plot: {e}")
+            dets.append(plot_to_detection(s.sensor_id, s.lat, s.lon, plot, s.alt_m or 0.0))
+        async with st.lock:
+            for d in dets:
+                await st.handle_events(st.engine.ingest(d))
+        return {"accepted": len(dets)}
 
     @app.websocket("/ws")
     async def ws(websocket: WebSocket, token: str | None = Query(None)):

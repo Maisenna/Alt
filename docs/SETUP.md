@@ -101,6 +101,27 @@ git clone https://github.com/opendroneid/opendroneid-core-c ~/odid
 ODID_SRC=~/odid tools/odid_vectors/build.sh
 ```
 
+## 6b. Radar (optional)
+
+Add the radar to the site file with its mounting height:
+
+```json
+{"sensor_id": "radar-1", "sensor_type": "radar", "lat": 59.9489, "lon": 10.7344, "alt_m": 20, "token": "..."}
+```
+
+A small adapter for your radar posts its plots or tracks (range, true-north azimuth,
+elevation, and if available its own track number and class):
+
+```bash
+curl -X POST http://SERVER:8000/api/radar/plots -H "X-Sensor-Token: ..." -H "Content-Type: application/json" \
+  -d '[{"sensor_id": "radar-1", "range_m": 900, "azimuth_deg": 10, "elevation_deg": 2,
+        "track_id": "17", "classification": "drone", "class_confidence": 0.8}]'
+```
+
+`classification` is one of `drone`, `bird`, `aircraft`, `unknown`. The server turns each plot
+into a position (uncertainty grows with range) and fuses it like Remote ID positions. Many
+counter-drone radars speak SAPIENT (BSI Flex 335); a SAPIENT-to-JSON adapter is not written yet.
+
 ## 7. Evaluations
 
 ```bash

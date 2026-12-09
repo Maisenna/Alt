@@ -16,7 +16,11 @@ Requirements (derived, not from literature; see docs/RESULTS.md):
   A: ALERT <= 2 s after zone entry with no frame loss; <= 4 s (95th pct) with 30 % loss.
   C: zero ALERTs over the drone-free stream.
 
-Usage: python scripts/eval_end_to_end.py [A] [B WEIGHTS HALMSTAD_YOLO_DIR HALMSTAD_DIR] [C ESC50_DIR]
+Part B also picks the camera's drone confidence threshold on the VALIDATION split (best drone
+F1) and reports test results both at that threshold and at the fixed 0.5. The video-level
+episodes use the validation threshold.
+
+Usage: python scripts/eval_end_to_end.py [A] [B WEIGHTS HALMSTAD_YOLO_DIR HALMSTAD_DIR [--imgsz N]] [C ESC50_DIR]
 """
 from __future__ import annotations
 
@@ -96,43 +100,65 @@ def iou(a, b):
     return inter / ((a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter + 1e-9)
 
 
-def frame_metrics(weights, yolo_dir):
+def frame_predictions(weights, yolo_dir, split, imgsz=640, min_conf=0.05):
+    """Run the detector once on every frame of a split at a low threshold.
+    Returns [(ground_truths, predictions)] per frame; boxes in pixels."""
     from ultralytics import YOLO
     from dronedetect.vision.detector import CLASSES
     model = YOLO(weights)
-    tp = dict.fromkeys(CLASSES, 0)
-    fp = dict.fromkeys(CLASSES, 0)
-    fn = dict.fromkeys(CLASSES, 0)
-    imgs = sorted((Path(yolo_dir) / "images" / "test").glob("*.jpg"))
+    imgs = sorted((Path(yolo_dir) / "images" / split).glob("*.jpg"))
+    out = []
     for i in range(0, len(imgs), 32):
         batch = imgs[i:i + 32]
-        for img, r in zip(batch, model.predict([str(p) for p in batch], conf=0.5, imgsz=640, verbose=False)):
+        for img, r in zip(batch, model.predict([str(p) for p in batch], conf=min_conf, imgsz=imgsz, verbose=False)):
             h, w = r.orig_shape
             gts = []
-            for line in (Path(yolo_dir) / "labels" / "test" / (img.stem + ".txt")).read_text().split("\n"):
+            for line in (Path(yolo_dir) / "labels" / split / (img.stem + ".txt")).read_text().split("\n"):
                 if line.strip():
                     c, cx, cy, bw, bh = map(float, line.split())
                     gts.append((CLASSES[int(c)], [(cx - bw / 2) * w, (cy - bh / 2) * h, (cx + bw / 2) * w, (cy + bh / 2) * h]))
-            used = set()
-            for box, k in zip(r.boxes.xyxy.tolist(), r.boxes.cls.int().tolist()):
-                cls = r.names[k]
-                match = next((j for j, (gc, gb) in enumerate(gts) if j not in used and gc == cls and iou(box, gb) >= 0.5), None)
-                if match is None:
-                    fp[cls] += 1
-                else:
-                    used.add(match)
-                    tp[cls] += 1
-            for j, (gc, _) in enumerate(gts):
-                if j not in used:
-                    fn[gc] += 1
+            preds = [(r.names[k], cf, box) for box, cf, k in
+                     zip(r.boxes.xyxy.tolist(), r.boxes.conf.tolist(), r.boxes.cls.int().tolist())]
+            out.append((gts, sorted(preds, key=lambda x: -x[1])))
+    return out
+
+
+def frame_metrics_at(frames, conf):
+    """Per-class precision/recall/F1 at a confidence threshold, IoU >= 0.5, greedy by confidence."""
+    from dronedetect.vision.detector import CLASSES
+    tp = dict.fromkeys(CLASSES, 0)
+    fp = dict.fromkeys(CLASSES, 0)
+    fn = dict.fromkeys(CLASSES, 0)
+    for gts, preds in frames:
+        used = set()
+        for cls, cf, box in preds:
+            if cf < conf:
+                continue
+            match = next((j for j, (gc, gb) in enumerate(gts) if j not in used and gc == cls and iou(box, gb) >= 0.5), None)
+            if match is None:
+                fp[cls] += 1
+            else:
+                used.add(match)
+                tp[cls] += 1
+        for j, (gc, _) in enumerate(gts):
+            if j not in used:
+                fn[gc] += 1
     out = {}
     for c in CLASSES:
         p = tp[c] / max(1, tp[c] + fp[c])
         r = tp[c] / max(1, tp[c] + fn[c])
         out[c] = {"precision": p, "recall": r, "f1": 2 * p * r / max(1e-9, p + r), "tp": tp[c], "fp": fp[c], "fn": fn[c]}
     out["average_f1"] = float(np.mean([out[c]["f1"] for c in CLASSES]))
-    out["frames"] = len(imgs)
+    out["frames"] = len(frames)
     return out
+
+
+def select_threshold(val_frames):
+    """Drone confidence threshold with the best drone F1 on the VALIDATION split (never the test split)."""
+    grid = [round(x, 2) for x in np.arange(0.05, 0.91, 0.05)]
+    f1s = {c: frame_metrics_at(val_frames, c)["drone"]["f1"] for c in grid}
+    best = max(grid, key=lambda c: (f1s[c], c))
+    return best, f1s
 
 
 def camera_episode_detections(node, video, n_frames=None):
@@ -144,12 +170,15 @@ def camera_episode_detections(node, video, n_frames=None):
     return dets
 
 
-def part_b(weights, yolo_dir, halmstad):
+def part_b(weights, yolo_dir, halmstad, imgsz=640):
     from mcos_decoder import load_groundtruth
     from dronedetect.vision.detector import CameraNode, UltralyticsBackend
     splits = json.loads((Path(yolo_dir) / "splits.json").read_text())
     vdir = Path(halmstad) / "Data" / "Video_V"
-    node = CameraNode(UltralyticsBackend(weights, conf=0.25), CAM.sensor_id, CAM.heading_deg, CAM.fov_deg)
+    thr, val_f1 = select_threshold(frame_predictions(weights, yolo_dir, "val", imgsz))
+    test_frames = frame_predictions(weights, yolo_dir, "test", imgsz)
+    node = CameraNode(UltralyticsBackend(weights, conf=min(0.25, thr), imgsz=imgsz), CAM.sensor_id,
+                      CAM.heading_deg, CAM.fov_deg, drone_conf=thr)
     episodes = {}
     for stem in splits["test"]:
         dets = camera_episode_detections(node, vdir / f"{stem}.mp4")
@@ -164,7 +193,10 @@ def part_b(weights, yolo_dir, halmstad):
                           "t_warning": first_level_time(events, "WARNING"), "t_alert": first_level_time(events, "ALERT"),
                           "n_alert_events": sum(1 for e in events if e.kind == "alert" and e.level == "ALERT"),
                           "dets": [d.to_dict() for d in dets]}
-    res = {"frame_level_conf0.5_iou0.5": frame_metrics(weights, yolo_dir)}
+    res = {"weights": str(weights), "imgsz": imgsz,
+           "frame_level_conf0.5_iou0.5": frame_metrics_at(test_frames, 0.5),
+           "threshold_from_val": {"drone_conf": thr, "val_drone_f1_by_conf": val_f1},
+           "frame_level_valthr_iou0.5": frame_metrics_at(test_frames, thr)}
     drone = [e for e in episodes.values() if e["cls"] == "drone"]
     lat = [e["t_alert"] - e["first_visible_s"] for e in drone if e["t_alert"] is not None]
     res["drone_videos"] = {
@@ -251,7 +283,8 @@ if __name__ == "__main__":
         results["A_cooperative"] = part_a()
     if "B" in args:
         i = args.index("B")
-        results["B_camera"] = part_b(args[i + 1], args[i + 2], args[i + 3])
+        imgsz = int(args[args.index("--imgsz") + 1]) if "--imgsz" in args else 640
+        results["B_camera"] = part_b(args[i + 1], args[i + 2], args[i + 3], imgsz)
     if "C" in args:
         results["C_drone_free_stream"] = part_c(args[args.index("C") + 1])
     path.write_text(json.dumps(results, indent=2))

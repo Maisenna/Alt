@@ -14,6 +14,7 @@ class SensorConfig:
     lon: float
     heading_deg: float | None = None  # camera / microphone array orientation
     fov_deg: float | None = None
+    alt_m: float | None = None  # mounting height above ground (radar elevation -> altitude)
     token: str | None = None  # shared secret a sensor node sends in X-Sensor-Token
 
 

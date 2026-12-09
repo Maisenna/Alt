@@ -5,7 +5,7 @@ import time
 from dataclasses import asdict, dataclass, field
 from typing import Optional
 
-SENSOR_TYPES = ("remote_id", "rf_droneid", "rf_spectrum", "vision", "acoustic")
+SENSOR_TYPES = ("remote_id", "rf_droneid", "rf_spectrum", "vision", "acoustic", "radar")
 
 
 @dataclass

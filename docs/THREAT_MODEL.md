@@ -33,7 +33,7 @@ incidents at stadiums and schools, and also the ones most likely to be confused 
 | RF spectrum classifier | ◐ | ◐ | ◐ (control + video links) | ○ | ○ | bearing only with a DF array | no | **Not built**: no usable training data reachable (see RESULTS) |
 | Camera + AI (visible) | ◐ | ◐ | ◐ | ◐ | ◐ (flies low: aim cameras along low approach routes) | bearing (+ range with 2 cameras) | no | **Built**, evaluated on held-out Halmstad videos |
 | Acoustic | ◐ | ◐ | ◐ | ◐ | ◐ | bearing only with an array | no | **Built**, evaluated; too many false alarms to stand alone |
-| Radar (not in scope) | ● | ● | ● | ● | ● | yes | no | Not built (hardware, licence) |
+| Radar | ● | ● | ● | ● | ● | yes | no | Input and fusion rules built (`dronedetect/radar/`, `POST /api/radar/plots`); not tested on a real radar |
 
 Main points:
 
@@ -51,8 +51,10 @@ Main points:
   acoustic and optical ([drone-warfare.com](https://drone-warfare.com/counter-uas/electronic-warfare/)).
   In Ukrainian field tests, wind hurt acoustic sensors and rain hurt optical ones, while
   radar was barely affected ([mezha.ua](https://oboronka.mezha.ua/en/inzheneri-zasobi-proti-bezpilotnikiv-na-optovolokni-312791/)).
-  In this system a T5 drone can reach ALERT only through the camera: a camera track
-  sustained ≥ 3 s, or camera and microphone agreeing. Three things help a site:
+  In this system a T5 drone reaches ALERT through the camera (a track sustained ≥ 3 s, or
+  camera and microphone agreeing) or, if the site has a radar, through the radar (a track the
+  radar classifies as a drone, held ≥ 3 s inside the zone, or radar and camera agreeing).
+  Three things help a site:
   * the fiber limits it: the drone tends to fly low so the fiber does not sag, and the
     fiber can snag ([rifleconfigurator](https://www.rifleconfigurator.com/articles/fiber-optic-drones));
     a Ukrainian brigade called fiber drones ineffective in dense urban settings (ISW, Oct
@@ -64,8 +66,8 @@ Main points:
     fiber FPV was quoted at about $1,200 in Ukraine in May 2025 ([rifleconfigurator](https://www.rifleconfigurator.com/articles/fiber-optic-drones)).
     So do not assume it stays on the battlefield.
 
-  The defence against T5 is cameras on low approach routes, thermal at night, and later a
-  small radar (see [RESEARCH.md § Gaps](RESEARCH.md#9-gaps-this-project-could-not-close)).
+  The defence against T5 is cameras on low approach routes, thermal at night, and a small
+  radar (see [RESEARCH.md § Gaps](RESEARCH.md#9-gaps-this-project-could-not-close)).
 * No single sensor covers every class. That is why fusion only raises an ALERT from a
   non-cooperative sensor when the evidence is sustained, or when **two independent sensor
   types agree**.
@@ -75,11 +77,16 @@ Main points:
 | Level | Raised when |
 |---|---|
 | INFO | Cooperative drone (RID/DroneID) seen, but outside the warning radius (default 1,000 m) |
-| WARNING | Cooperative drone inside the warning radius · any camera detection · any acoustic detection · cooperative ID with no drone position fix |
-| ALERT | Cooperative drone **inside the protected zone** polygon · drone declares emergency within the radius · camera track sustained ≥ 3 s with ≥ 60 % hit rate · **two independent sensor types** on the same track within 10 s |
+| WARNING | Cooperative drone inside the warning radius · any camera detection · any acoustic detection · cooperative ID with no drone position fix · radar track inside the warning radius (or inside the zone but not yet held 3 s / not classified as a drone) |
+| ALERT | Cooperative drone **inside the protected zone** polygon · drone declares emergency within the radius · camera track sustained ≥ 3 s with ≥ 60 % hit rate · radar track the radar classifies as a drone, held ≥ 3 s inside the zone · **two independent sensor types** on the same track within 10 s |
 
 The acoustic sensor alone can never cause an ALERT. That rule follows from its measured
 false-alarm rate (see RESULTS).
+
+A radar track that the radar itself classifies as a bird or an aircraft stays at INFO and
+does not count as an independent sensor in the "two sensors agree" rule. The radar thresholds
+(3 s in the zone, trust the radar's own class) are set by us, not taken from a standard; check
+them against the chosen radar's false-alarm data before relying on them.
 
 The ALERT for a cooperative drone in the zone is policy, not proof of intent. A legal
 photographer with a permit will also trigger it. The operator ID shown at ALERT lets staff

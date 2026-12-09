@@ -2,7 +2,9 @@
 
 Association
   1. Cooperative reports (Remote ID, DJI DroneID) carry an identity: same id -> same track.
-  2. Reports with a position join the nearest positioned track within POS_GATE_M.
+     Radar reports that carry the radar's own track number stay on the track it started.
+  2. Reports with a position (Remote ID, DroneID, radar) join the nearest positioned track
+     within POS_GATE_M.
   3. Bearing-only reports (camera, microphone) join a positioned track whose bearing
      from that sensor is within the sensor's gate, else a bearing-only track seen
      recently from a sensor at (nearly) the same place and bearing.
@@ -10,10 +12,14 @@ Association
 Alert levels (rules fixed in code, documented in docs/THREAT_MODEL.md)
   INFO     cooperative drone outside the warning radius
   WARNING  cooperative drone inside the warning radius, or any non-cooperative
-           evidence (camera detections, acoustic alarm)
+           evidence (camera detections, acoustic alarm, radar track inside the warning
+           radius)
   ALERT    cooperative drone inside the protected zone or declaring emergency nearby;
-           camera track sustained >= VISION_SUSTAIN_S; or two independent sensor
-           types (not both cooperative) agreeing on the same track.
+           camera track sustained >= VISION_SUSTAIN_S; radar track that the radar
+           classifies as a drone, held >= RADAR_SUSTAIN_S inside the protected zone; or two
+           independent sensor types (not both cooperative) agreeing on the same track.
+  A radar track the radar itself classifies as bird or aircraft stays at INFO and does
+  not count as an independent sensor (thresholds set by us, not from a standard).
   Acoustic evidence alone never exceeds WARNING (measured false-alarm rate too high,
   see docs/RESULTS.md).
 """
@@ -40,7 +46,9 @@ VISION_SUSTAIN_S = 3.0
 VISION_MIN_HIT_RATE = 0.6
 VISION_FRAME_DT = 0.2  # nominal camera node rate, 5 Hz
 EXPIRE_S = {"coop": 30.0, "noncoop": 8.0}
-POS_NOISE_M = {"remote_id": 5.0, "rf_droneid": 5.0}
+POS_NOISE_M = {"remote_id": 5.0, "rf_droneid": 5.0, "radar": 15.0}
+RADAR_SUSTAIN_S = 3.0
+RADAR_NOT_DRONE = {"bird", "aircraft"}
 
 
 class _KF:
@@ -89,6 +97,8 @@ class Track:
     evidence: deque = field(default_factory=lambda: deque(maxlen=2000))  # (t, sensor_type, sensor_id, conf)
     level: str = "NONE"
     reasons: list = field(default_factory=list)
+    source_refs: set = field(default_factory=set)  # e.g. "radar-1:17" (a sensor's own track number)
+    radar_class: str | None = None
     history: deque = field(default_factory=lambda: deque(maxlen=300))  # (t, lat, lon)
 
     def types_since(self, t0):
@@ -123,6 +133,11 @@ class FusionEngine:
         return self._sensor_ne.get(sensor_id, (0.0, 0.0))
 
     def _find_track(self, d: Detection) -> Track | None:
+        ref = d.extra.get("source_track")
+        if ref:
+            for tr in self.tracks.values():
+                if ref in tr.source_refs:
+                    return tr
         if d.drone_id:
             for tr in self.tracks.values():
                 if tr.drone_id == d.drone_id:
@@ -184,9 +199,13 @@ class FusionEngine:
             tr.drone_id = tr.drone_id or d.drone_id
         if d.model:
             tr.model = d.model
+        if d.extra.get("source_track"):
+            tr.source_refs.add(d.extra["source_track"])
+        if d.sensor_type == "radar":
+            tr.radar_class = d.extra.get("radar_class", "unknown")
         if d.position:
             n, e = self.frame.to_ne(d.position.lat, d.position.lon)
-            r = POS_NOISE_M.get(d.sensor_type, 20.0)
+            r = float(d.extra.get("pos_sigma_m") or POS_NOISE_M.get(d.sensor_type, 20.0))
             if tr.kf is None:
                 tr.kf = _KF(n, e, d.t, r)
             else:
@@ -227,11 +246,23 @@ class FusionEngine:
         expected = span / VISION_FRAME_DT + 1
         return len(v) / expected >= VISION_MIN_HIT_RATE
 
+    def _radar_in_zone_since(self, tr: Track, now: float) -> float | None:
+        """How long the radar has kept this track inside the protected zone (None if not now)."""
+        pts = [(t, la, lo) for (t, la, lo) in tr.history if t >= now - EVIDENCE_WINDOW_S]
+        start = None
+        for t, la, lo in pts:
+            if point_in_polygon(la, lo, self.site.protected_zone):
+                start = t if start is None else start
+            else:
+                start = None
+        return None if start is None else now - start
+
     def decide(self, tr: Track, now: float) -> tuple[str, list[str]]:
         reasons, level = [], "NONE"
         types = tr.types_since(now - EVIDENCE_WINDOW_S)
         coop = bool(types & COOPERATIVE)
         noncoop = types - COOPERATIVE
+        radar_says_not_drone = tr.radar_class in RADAR_NOT_DRONE
 
         def up(lvl, why):
             nonlocal level
@@ -259,6 +290,24 @@ class FusionEngine:
                 up("ALERT", f"camera track sustained >= {VISION_SUSTAIN_S:.0f} s")
         if "acoustic" in noncoop:
             up("WARNING", "acoustic detection (corroborating sensor only)")
+        if "radar" in noncoop and not coop and tr.kf is not None:
+            n, e = tr.kf.position_at(now)
+            lat, lon = self.frame.to_latlon(n, e)
+            dist = math.hypot(n, e)
+            if radar_says_not_drone:
+                up("INFO", f"radar track classified as {tr.radar_class}, {dist:.0f} m from site")
+            elif point_in_polygon(lat, lon, self.site.protected_zone):
+                held = self._radar_in_zone_since(tr, now) or 0.0
+                if tr.radar_class == "drone" and held >= RADAR_SUSTAIN_S:
+                    up("ALERT", f"radar: drone held >= {RADAR_SUSTAIN_S:.0f} s inside protected zone")
+                else:
+                    up("WARNING", "radar track inside protected zone")
+            elif dist <= self.site.warning_radius_m:
+                up("WARNING", f"radar track {dist:.0f} m from site")
+            else:
+                up("INFO", f"radar track {dist:.0f} m from site")
+        if radar_says_not_drone:
+            noncoop = noncoop - {"radar"}
         if len(noncoop) >= 2 or (coop and noncoop):
             up("ALERT", "independent sensors agree: " + ", ".join(sorted(types)))
         return level, reasons
@@ -304,6 +353,7 @@ class FusionEngine:
             "pilot": pilot,
             "operator_id": tr.operator_id if exact else None,
             "emergency": tr.emergency,
+            "radar_class": tr.radar_class,
             "sensors": sorted(tr.types_since(now - EVIDENCE_WINDOW_S)),
             "bearings": {k: {"t": v[0], "deg": v[1], "sensor_pos": self.frame.to_latlon(*self._sensor_pos(k))}
                          for k, v in tr.bearings.items() if now - v[0] <= 5},
