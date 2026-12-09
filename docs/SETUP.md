@@ -111,6 +111,19 @@ ODID_SRC=~/odid tools/odid_vectors/build.sh
 
 Results go to `docs/results/`. See [RESULTS.md](RESULTS.md).
 
+## 8. Website scenario (`web/`)
+
+The droned website replays a recorded scenario. It is produced by the real fusion engine
+with the real models on held-out videos and clips:
+
+```bash
+.venv/bin/python -I scripts/export_scenario.py data/runs/halmstad/weights/best.pt data/halmstad_yolo ~/halmstad ~/esc50
+cd web && npm install && npm test && npm run build
+```
+
+This writes `web/src/content/scenario.json`. The web tests check that file (privacy on every
+frame, and the use-case outcomes), so re-run them after each export.
+
 ## Hardware for a first pilot (suggestions, not tested here)
 
 | Sensor | Suggested hardware | Notes |

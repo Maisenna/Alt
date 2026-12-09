@@ -22,6 +22,7 @@ a police power. See [docs/RESEARCH.md § Law](docs/RESEARCH.md#7-law).
 * [docs/RESEARCH.md](docs/RESEARCH.md): standards, papers, datasets and their licences, open-source projects, products and prices, law, gaps.
 * [docs/RESULTS.md](docs/RESULTS.md): every check, with numbers and pass/fail.
 * [docs/SETUP.md](docs/SETUP.md): install, run, plugins, hardware.
+* [web/README.md](web/README.md): the **droned** website (Norwegian) with a replay dashboard of a stadium match-day scenario.
 
 ## Quick start (no hardware needed)
 
@@ -45,7 +46,8 @@ dronedetect/
   fusion/              Kalman tracks, association, alert levels, privacy masking
   server/              FastAPI: sensor ingest, WebSocket, SQLite alert log, dashboard
   replay/              simulated flights for demos and tests
-scripts/               dataset building, training, evaluations
+scripts/               dataset building, training, evaluations, scenario export for the website
+web/                   droned: Next.js website + demo dashboard (bokmål)
 tests/                 unit tests + reference vectors from opendroneid-core-c
 tools/odid_vectors/    C program that generates those vectors
 ```
