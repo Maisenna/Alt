@@ -132,6 +132,22 @@ counter-drone radars speak SAPIENT (BSI Flex 335); a SAPIENT-to-JSON adapter is 
 
 Results go to `docs/results/`. See [RESULTS.md](RESULTS.md).
 
+## 7b. Site survey: false alarms on your own recordings
+
+Before trusting alerts at a new site, record days of its normal background with the real
+microphones and cameras (no drones flying), then:
+
+```bash
+.venv/bin/python scripts/site_survey.py --site config/my_site.json \
+    --audio /recordings/audio --video /recordings/video --weights data/runs/halmstad/weights/best.pt \
+    --out survey.json
+```
+
+It prints WARNINGs and ALERTs per hour and writes every finding with the file and time it
+came from. Exit code 1 means at least one false ALERT. Clips that cause warnings are the
+best negatives to add to training for that site. Recordings of people are personal data:
+keep them on site and delete them when the survey is done.
+
 ## 8. Website scenario (`web/`)
 
 The droned website replays a recorded scenario. It is produced by the real fusion engine
