@@ -14,8 +14,11 @@ See [RESEARCH.md § Law](RESEARCH.md#law).
 | T2 | DJI **without** Remote ID | Older DJI, Remote ID switched off, or pre-2024 legacy drones | DJI DroneID inside the OcuSync/O4 link (serial, drone + pilot position) on 2.4/5.8 GHz | Common: large existing base |
 | T3 | Homemade / FPV | 5.8 GHz analog video FPV, ExpressLRS/Crossfire control, open-source flight controller | Control link (868/915 MHz or 2.4 GHz FHSS) and analog/digital video, **no ID, no position** | Growing; the class seen in Ukraine |
 | T4 | Autonomous / radio-silent | Pre-programmed GPS waypoints, radios off | Nothing on RF | Rare, but needs no skill beyond flashing firmware |
+| T5 | Fiber-optic FPV | FPV quadcopter that pays out an optical fiber (typically 5–20 km) carrying control and live video | **Nothing on RF**, but it is flown live by a pilot and trails a physical fiber back to that pilot | Not reported at civilian sites in the sources checked; widespread in Ukraine since 2024, also seen in Lebanon |
 
-T3 and T4 are the hard cases, and they are what a determined attacker would pick. T1 and T2
+T3, T4 and T5 are the hard cases, and they are what a determined attacker would pick.
+T5 is the worst of them: it is radio-silent like T4 but flown live by a pilot like T3, so it
+can aim at a moving target and react to what it sees. T1 and T2
 cover careless, curious and most rule-breaking flights. Those are by far the most common
 incidents at stadiums and schools, and also the ones most likely to be confused with an attack.
 
@@ -23,14 +26,14 @@ incidents at stadiums and schools, and also the ones most likely to be confused 
 
 `●` reliable · `◐` partial / conditions apply · `○` no
 
-| Sensor | T1 Remote ID | T2 DJI no RID | T3 FPV / DIY | T4 radio-silent | Gives position? | Gives pilot? | Status in this repo |
-|--------|:-:|:-:|:-:|:-:|---|---|---|
-| Remote ID receiver (Wi-Fi + BLE) | ● | ○ | ○ (◐ if an add-on RID module is fitted) | ○ | yes (self-reported) | yes (self-reported) | **Built, verified** against opendroneid-core-c |
-| DJI DroneID (SDR, 50 MS/s) | ● if DJI | ● | ○ | ○ | yes | yes | **Built** (wraps DroneSecurity), **verified** on its IQ captures |
-| RF spectrum classifier | ◐ | ◐ | ◐ (control + video links) | ○ | bearing only with a DF array | no | **Not built**: no usable training data reachable (see RESULTS) |
-| Camera + AI (visible) | ◐ | ◐ | ◐ | ◐ | bearing (+ range with 2 cameras) | no | **Built**, evaluated on held-out Halmstad videos |
-| Acoustic | ◐ | ◐ | ◐ | ◐ | bearing only with an array | no | **Built**, evaluated; too many false alarms to stand alone |
-| Radar (not in scope) | ● | ● | ● | ● | yes | no | Not built (hardware, licence) |
+| Sensor | T1 Remote ID | T2 DJI no RID | T3 FPV / DIY | T4 radio-silent | T5 fiber | Gives position? | Gives pilot? | Status in this repo |
+|--------|:-:|:-:|:-:|:-:|:-:|---|---|---|
+| Remote ID receiver (Wi-Fi + BLE) | ● | ○ | ○ (◐ if an add-on RID module is fitted) | ○ | ○ | yes (self-reported) | yes (self-reported) | **Built, verified** against opendroneid-core-c |
+| DJI DroneID (SDR, 50 MS/s) | ● if DJI | ● | ○ | ○ | ○ | yes | yes | **Built** (wraps DroneSecurity), **verified** on its IQ captures |
+| RF spectrum classifier | ◐ | ◐ | ◐ (control + video links) | ○ | ○ | bearing only with a DF array | no | **Not built**: no usable training data reachable (see RESULTS) |
+| Camera + AI (visible) | ◐ | ◐ | ◐ | ◐ | ◐ (flies low: aim cameras along low approach routes) | bearing (+ range with 2 cameras) | no | **Built**, evaluated on held-out Halmstad videos |
+| Acoustic | ◐ | ◐ | ◐ | ◐ | ◐ | bearing only with an array | no | **Built**, evaluated; too many false alarms to stand alone |
+| Radar (not in scope) | ● | ● | ● | ● | ● | yes | no | Not built (hardware, licence) |
 
 Main points:
 
@@ -43,6 +46,26 @@ Main points:
   that is not transmitting an ID. Both are short range compared with RF (this repo has not
   measured range; the Halmstad data only labels distance bins), and both confuse birds,
   planes and noise with drones.
+* **T5 (fiber) defeats every RF sensor, commercial ones included.** NATO, the UK and Israel
+  have all asked industry for counters to fiber FPV drones, and the proposed detection is
+  acoustic and optical ([drone-warfare.com](https://drone-warfare.com/counter-uas/electronic-warfare/)).
+  In Ukrainian field tests, wind hurt acoustic sensors and rain hurt optical ones, while
+  radar was barely affected ([mezha.ua](https://oboronka.mezha.ua/en/inzheneri-zasobi-proti-bezpilotnikiv-na-optovolokni-312791/)).
+  In this system a T5 drone can reach ALERT only through the camera: a camera track
+  sustained ≥ 3 s, or camera and microphone agreeing. Three things help a site:
+  * the fiber limits it: the drone tends to fly low so the fiber does not sag, and the
+    fiber can snag ([rifleconfigurator](https://www.rifleconfigurator.com/articles/fiber-optic-drones));
+    a Ukrainian brigade called fiber drones ineffective in dense urban settings (ISW, Oct
+    2024, cited on [Wikipedia](https://en.wikipedia.org/wiki/Fiber_optic_drone));
+  * the fiber leads back toward the pilot. That is information for the police; tracing or
+    cutting it is not a job for site staff;
+  * the parts are cheap and civilian: telecom fiber spools cost roughly $50–270
+    ([dronetrader](https://blog.dronetrader.com/fiber-optic-drone-explained/)), and a 10 km
+    fiber FPV was quoted at about $1,200 in Ukraine in May 2025 ([rifleconfigurator](https://www.rifleconfigurator.com/articles/fiber-optic-drones)).
+    So do not assume it stays on the battlefield.
+
+  The defence against T5 is cameras on low approach routes, thermal at night, and later a
+  small radar (see [RESEARCH.md § Gaps](RESEARCH.md#9-gaps-this-project-could-not-close)).
 * No single sensor covers every class. That is why fusion only raises an ALERT from a
   non-cooperative sensor when the evidence is sustained, or when **two independent sensor
   types agree**.

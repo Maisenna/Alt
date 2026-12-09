@@ -186,3 +186,5 @@ far, and FPV detection is where people are still experimenting.
 3. **Live DroneID capture loop:** the decoder works on files; streaming from an SDR is not
    written.
 4. **SAPIENT interface:** not implemented.
+5. **Fiber-optic drones (T5 in the threat model):** they emit nothing on RF, so only camera,
+   microphone and radar can find them. This repo has no radar input yet.
