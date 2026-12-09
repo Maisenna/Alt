@@ -29,3 +29,16 @@ test("Remote ID-referansetesten bruker 500 meldinger", () => {
   const lines = readFileSync(new URL("../../../tests/vectors/odid_beacon_vectors.jsonl", import.meta.url), "utf8").trim().split("\n");
   assert.equal(byId("rid-decode").number, `${lines.length} av ${lines.length}`);
 });
+
+test("kameratallene på siden er de som er målt", () => {
+  const b = load("end_to_end.json").B_camera;
+  const r = byId("camera");
+  assert.equal(r.number, `${b.drone_videos.reached_alert} av ${b.drone_videos.n}`);
+  assert.ok(r.text.includes(`advarsel i ${b.drone_videos.reached_warning} av ${b.drone_videos.n}`));
+  const neg = b.bird_videos.n + b.airplane_videos.n + b.helicopter_videos.n;
+  const falseWarn = b.bird_videos.false_warning_videos + b.airplane_videos.false_warning_videos + b.helicopter_videos.false_warning_videos;
+  assert.ok(r.text.includes(`${falseWarn} av ${neg} videoer`));
+  const f1 = b["frame_level_conf0.5_iou0.5"].drone.f1;
+  assert.ok(r.text.includes(`F1 på bildenivå er ${f1.toFixed(2).replace(".", ",")}`));
+  assert.notEqual(r.status, "pass", "under den publiserte F1 0,7849 skal ikke vises som bestått");
+});

@@ -7,7 +7,7 @@ It fuses four kinds of sensors into one map with tracks, pilot positions and ale
 |---|---|---|
 | Remote ID receiver (Wi-Fi Beacon/NAN, BLE) | Every EU/US drone that follows the Remote ID rules: ID, position, **pilot position** | Built. Decoding matches opendroneid-core-c on 500 random messages |
 | DJI DroneID (SDR) | DJI drones even with Remote ID off: serial, position, pilot position | Built (wraps the NDSS 2023 receiver). Matches its published ground truth exactly |
-| Camera + YOLO + tracker | Any drone in view, including homemade FPV and radio-silent drones | Built. Trained and tested on separate Halmstad videos |
+| Camera + YOLO + tracker | Any drone in view, including homemade FPV and radio-silent drones | Built. Tested on held-out Halmstad videos: no false alarms on birds/aircraft, but recall is low (drone F1 0.53, below the published 0.78) |
 | Microphone array | Any drone close enough to hear | Built. Too many false alarms to alert alone; corroboration only |
 
 **Detection only.** This software does not jam, spoof or take over drones. In Norway,

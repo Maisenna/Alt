@@ -41,6 +41,15 @@ export const RESULTS: Result[] = [
     source: "docs/results/end_to_end.json (A)",
   },
   {
+    id: "camera",
+    title: "Kameraet finner droner",
+    number: "15 av 29",
+    text: "Ekte dronevideoer på rundt 10 sekunder som modellen aldri har sett (Halmstad-datasettet). Kameraet ga advarsel i 28 av 29 og alarm i 15 før klippet var slutt. 0 av 42 videoer med fugl, fly eller helikopter ga varsel. Men modellen bommer på mange bilder der dronen er liten: F1 på bildenivå er 0,53, lavere enn de publiserte 0,78.",
+    status: "part",
+    statusLabel: "Må bli bedre",
+    source: "docs/results/end_to_end.json (B)",
+  },
+  {
     id: "mic-detect",
     title: "Mikrofonen hører droner",
     number: "29 av 30",

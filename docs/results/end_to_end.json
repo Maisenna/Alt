@@ -36,6 +36,97 @@
       "alerts_per_hour": 0.0,
       "alert_reasons": [],
       "pass_zero_alerts": true
+    },
+    "camera_footage_unique_hours": 0.116,
+    "camera_footage_repeats": 19.952380952380953,
+    "camera_only": {
+      "input_detections": 0,
+      "warnings": 0,
+      "alerts": 0,
+      "warnings_per_hour": 0.0,
+      "alerts_per_hour": 0.0,
+      "alert_reasons": [],
+      "pass_zero_alerts": true
+    },
+    "camera_plus_acoustic": {
+      "input_detections": 968,
+      "warnings": 205,
+      "alerts": 0,
+      "warnings_per_hour": 73.8,
+      "alerts_per_hour": 0.0,
+      "alert_reasons": [],
+      "pass_zero_alerts": true
+    }
+  },
+  "B_camera": {
+    "frame_level_conf0.5_iou0.5": {
+      "drone": {
+        "precision": 0.8327137546468402,
+        "recall": 0.38421955403087477,
+        "f1": 0.5258215962441314,
+        "tp": 224,
+        "fp": 45,
+        "fn": 359
+      },
+      "airplane": {
+        "precision": 0.9343065693430657,
+        "recall": 0.39263803680981596,
+        "f1": 0.5529157667386609,
+        "tp": 128,
+        "fp": 9,
+        "fn": 198
+      },
+      "bird": {
+        "precision": 0.75,
+        "recall": 0.20689655172413793,
+        "f1": 0.32432432432432434,
+        "tp": 36,
+        "fp": 12,
+        "fn": 138
+      },
+      "helicopter": {
+        "precision": 0.8663967611336032,
+        "recall": 0.6772151898734177,
+        "f1": 0.7602131438721136,
+        "tp": 214,
+        "fp": 33,
+        "fn": 102
+      },
+      "average_f1": 0.5408187077948076,
+      "frames": 1468
+    },
+    "drone_videos": {
+      "n": 29,
+      "reached_alert": 15,
+      "reached_warning": 28,
+      "alert_latency_s": {
+        "median": 3.166666666666667,
+        "p90": 7.246666666666666,
+        "max": 9.566666666666666
+      }
+    },
+    "bird_videos": {
+      "n": 12,
+      "seconds": 103.83333333333333,
+      "false_warning_videos": 0,
+      "false_alert_videos": 0
+    },
+    "airplane_videos": {
+      "n": 15,
+      "seconds": 159.06666666666666,
+      "false_warning_videos": 0,
+      "false_alert_videos": 0
+    },
+    "helicopter_videos": {
+      "n": 15,
+      "seconds": 154.7,
+      "false_warning_videos": 0,
+      "false_alert_videos": 0
+    },
+    "non_drone_footage": {
+      "hours": 0.116,
+      "false_alert_episodes": 0,
+      "false_alerts_per_hour": 0.0
     }
   }
 }

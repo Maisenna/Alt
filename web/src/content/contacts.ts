@@ -20,7 +20,7 @@ export function contactSources(s: Scenario) {
     {
       key: "C",
       title: "Drone som ikke sender ID (kamera og mikrofon)",
-      text: `Kamera: den trente modellen kjørt på en ekte dronevideo den aldri har sett (${cam("C").video}, Halmstad-datasettet). Mikrofon: lydklippet ${mic("C").clip}, vurdert av en modell som er trent uten dette klippet.`,
+      text: `Kamera: den trente modellen kjørt på en ekte dronevideo den aldri har sett (${cam("C").video}, Halmstad-datasettet). Mikrofon: lydklippet ${mic("C").clip}, vurdert av en modell som er trent uten dette klippet. Kameraet mister dronen i noen sekunder. Når det finner den igjen, har den flyttet seg så langt at systemet lager et nytt spor, så samme drone vises en stund som to kontakter.`,
     },
     {
       key: "D",

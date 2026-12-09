@@ -12,8 +12,8 @@ standard or a paper.
 | 3 | Remote ID end-to-end time to alert | Criterion set by us (see below) | 24/24 flights; ALERT on the zone-entry tick; ≤ 4 s with 30 % frame loss | **PASS** |
 | 4 | Acoustic detection | Halmstad audio (CC0), 5-fold CV; Svanström et al. 2020 as baseline | 29/30 drone clips; median 2.0 s to alarm | **PASS** (different protocol from baseline) |
 | 5 | Acoustic false alarms | ESC-50, 2.8 h with no drones | 79.9 alarm windows/h (gated model); 162.4/h without the gate | **FAIL** as a stand-alone alarm |
-| 6 | Camera detection | Held-out Halmstad videos; Svanström et al. 2020 visible-camera F1 0.7849 | *Filled in when training finishes* | *pending* |
-| 7 | Zero false ALERTs on drone-free data | Criterion from the task: zero false alarms over an hour of drone-free recordings | Microphone stream: 0 ALERT in 2.8 h. Camera stream: *pending* | *pending* |
+| 6 | Camera detection | Held-out Halmstad videos; Svanström et al. 2020 visible-camera F1 0.7849 | Frame-level drone F1 0.526 (precision 0.83, recall 0.38). Per video: 28/29 drone videos reach WARNING, 15/29 reach ALERT; 0 of 42 bird/airplane/helicopter videos raise anything | **FAIL** against the baseline F1 (different split and detector); no false alarms on confusers |
+| 7 | Zero false ALERTs on drone-free data | Criterion from the task: zero false alarms over an hour of drone-free recordings | 0 ALERTs in 2.8 h of microphone + camera stream. The camera part has only 7 min of unique drone-free footage | **PASS** for the microphone hour; camera part too short to count as an hour |
 | — | RF classifier for non-DJI / FPV drones | — | Not built: no openly licensed outdoor RF dataset was reachable | **NOT DONE** |
 
 ## 1. Remote ID vs opendroneid-core-c
@@ -90,21 +90,73 @@ The threshold is set for a 2 % window false-alarm rate on out-of-fold negatives.
 
 ## 6. Camera
 
-*Pending: training of YOLOv8n on the Halmstad training videos is still running. This
-section gets per-class precision/recall/F1 at conf 0.5 / IoU 0.5 on the held-out test
-videos, next to Svanström et al. (visible camera F1 0.7849, their own split). It also gets
-video-level results through the fusion engine: drone videos reaching ALERT and how fast,
-and false WARNING/ALERT on bird, airplane and helicopter videos.*
+**Setup.** YOLOv8n (Ultralytics, AGPL-3.0) fine-tuned for 12 epochs on the Halmstad
+visible-camera videos, 4 classes (drone, airplane, bird, helicopter). The split is by video,
+not by frame: per class 60 % train, 15 % validation, 25 % test, fixed seed. The test videos
+were never used for training or for choosing anything. Script: `scripts/eval_end_to_end.py B`.
+Raw output: `docs/results/end_to_end.json` (`B_camera`).
+
+Validation set (used during training only): mAP50 0.782 over all classes, drone 0.751, bird 0.624.
+
+**Frame level** (1,468 test frames, confidence ≥ 0.5, IoU ≥ 0.5; the 0.5 threshold was fixed
+before the run):
+
+| Class | Precision | Recall | F1 |
+|---|---|---|---|
+| drone | 0.833 | 0.384 | **0.526** |
+| airplane | 0.934 | 0.393 | 0.553 |
+| bird | 0.750 | 0.207 | 0.324 |
+| helicopter | 0.866 | 0.677 | 0.760 |
+| average | | | 0.541 |
+
+Svanström et al. (2020) report F1 0.7849 for their visible-camera detector (YOLOv2, their own
+split). Our drone F1 of 0.526 is **below that baseline: FAIL.** The splits and detectors
+differ, so this is not a like-for-like comparison, but we do not claim to match it.
+The weakness is recall: when the model says "drone" it is usually right, but at this
+threshold it misses most frames where the drone is small. Next steps, in order: choose the
+confidence threshold on the validation set (not the test set), train longer and at a higher
+input size (small targets), and add site footage.
+
+**Video level, through the fusion engine** (camera node at confidence 0.25, every 6th frame
+= 5 Hz, a fresh engine per video; ALERT needs a track held ≥ 3 s at ≥ 60 % hits):
+
+| Test videos | n | Result |
+|---|---|---|
+| Drone | 29 | 28 reach WARNING; 15 reach ALERT within the clip. Time to ALERT after the drone is first visible: median 3.2 s, p90 7.2 s, max 9.6 s |
+| Bird | 12 (104 s) | 0 WARNING, 0 ALERT |
+| Airplane | 15 (159 s) | 0 WARNING, 0 ALERT |
+| Helicopter | 15 (155 s) | 0 WARNING, 0 ALERT |
+
+The clips are about 10 s long, so a drone that only becomes trackable late in the clip
+cannot reach the 3 s ALERT rule before the clip ends. On a real site the camera sees the
+drone for longer. That is an argument, not a measurement.
 
 ## 7. Drone-free stream
 
-*Pending (camera part).* Microphone part: see 4–5.
+Script: `scripts/eval_end_to_end.py C`. The 2,000 ESC-50 clips (2.8 h, no drones; shuffled,
+seed 1) are played as one microphone stream, and the 42 non-drone test videos are laid over
+it as camera input, through one fusion engine.
+
+| Stream | Input detections | WARNINGs | ALERTs |
+|---|---|---|---|
+| Microphone only | 968 alarm windows | 205 (73.8 / h) | **0** |
+| Camera only | 0 drone detections | 0 | **0** |
+| Microphone + camera | 968 | 205 | **0** |
+
+**Verdict: PASS** for the criterion "zero false ALERTs over an hour of drone-free
+recordings" on the microphone stream (2.8 h). The camera part rests on only **7 minutes of
+unique footage** (0.116 h), repeated about 20 times to fill the timeline. Repeats add no new
+evidence, so the camera has **not** been shown false-alarm-free over an hour. That needs
+an hour or more of real site video with birds, flags, floodlights and aircraft.
+
+The 205 microphone WARNINGs are real noise for an operator: about one a minute on ESC-50.
+They are why the microphone is corroboration only.
 
 ## Not done
 
 * **RF spectrum classifier** (for non-DJI drones and FPV): DroneRF (CC BY 4.0) is on
   data.mendeley.com, which is blocked from this build environment. The other datasets found
   are non-commercial or have unclear licences. See RESEARCH.md § 4.
-* **Fiber-optic drones (T5):** no RF sensor can see them. They depend on the camera results
-  above and on a future radar input.
+* **Fiber-optic drones (T5):** no RF sensor can see them. They depend on the camera (whose
+  recall is the weakest result above) and on a future radar input.
 * **Live hardware tests:** nothing here has run on real sensors yet.
