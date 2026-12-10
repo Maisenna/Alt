@@ -18,6 +18,7 @@ standard or a paper.
 | 9 | Bearing from a microphone array | Real drone audio (Halmstad) and real noise (ESC-50), simulated array | Median error 0.5–2.0°, 90th pct ≤ 4.3° with array imperfections at 0 dB; a loud second sound from elsewhere wins about a third of the time | **Simulation only**; no criterion |
 | 10 | Position from two bearings | Monte Carlo, error models from row 9 | Camera pair 150 m apart: median 7 m at 200 m, 23 m at 400 m; short baselines give no position at long range | **Simulation only**; no criterion |
 | 11 | Acoustic v2: rotor-line features, leakage check | Halmstad, random vs block folds; ESC-50 | Block folds lower v1's AUC from 0.962 to 0.887 (leakage was inflating it). v2 raises block AUC to 0.945, but **more than doubles false alarms on ESC-50** (131.8/h vs 50.8/h) | **Not adopted**; v1 stays |
+| 12 | Camera: keep weak boxes on a confirmed track | Halmstad val (43) and test (71) videos; criteria set by us before the run | Val: 11/17 drone videos reach ALERT with or without it; test: 16/29 either way, 1 false ALERT either way | **FAIL** (no gain); setting stays off |
 
 ## 1. Remote ID vs opendroneid-core-c
 
@@ -325,6 +326,26 @@ sessions (EchoHawk warns that neighbouring clips from one session leak between t
   clips and 50.8 alarms/h on ESC-50 (counted as alarms, not as alarm windows like § 5, so
   not directly comparable). Whether to move the production threshold this way is a product
   decision **[VELG]**; nothing was changed.
+
+## 12. Camera: keeping weak boxes on a confirmed track
+
+Only 16 of 29 test drone videos reach ALERT (§ 6), because ALERT needs a camera track held
+3 s with ≥ 60 % of frames hit. The idea tested: once a ByteTrack id has a box at ≥ 0.30, keep
+later boxes on the same id down to a lower confidence (`CameraNode(keep_track_conf=...)`).
+Protocol: `scripts/eval_camera_keep.py` docstring (written before the run; 960 px inference
+dropped before any result, for compute time). Output: `docs/results/camera_keep.json`.
+
+| | Val drone videos to ALERT | Test drone videos to ALERT | Test false ALERT videos |
+|---|---|---|---|
+| Off (baseline) | 11 / 17 | 16 / 29 | 1 / 42 |
+| keep ≥ 0.10, 0.15 or 0.20 | 11 / 17 | 16 / 29 | 1 / 42 |
+
+**Verdict: FAIL** (no gain; the baseline reproduces § 6 exactly). The setting stays off.
+Why (checked on val only): in the videos that miss ALERT, the detector finds no box at all
+in most frames, not a weak one. The limit is the detector's recall on small drones, so the
+next step is a stronger model: training at 832 px was started but paused at epoch 6 of 24,
+because on this build machine's CPU it would take many more hours. It can be resumed from
+`data/runs/halmstad_832/weights/last.pt` on a GPU.
 
 ## Not done
 

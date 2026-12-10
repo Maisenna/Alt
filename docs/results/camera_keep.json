@@ -1,0 +1,96 @@
+{
+ "protocol": "Camera: does keeping weak boxes on an already confirmed track get more drones to ALERT?\n\nPROTOCOL (written before running; do not change after the test numbers are seen)\n\nProblem: in docs/results/end_to_end.json only 16 of 29 held-out drone videos reach ALERT.\nALERT needs a camera track sustained for 3 s with >= 60 % of frames hit; small drones flicker\nbelow the confidence threshold and break that.\n\nChange under test: CameraNode(keep_track_conf=...). Once a ByteTrack id has produced a box\nat >= drone_conf (0.30, chosen on validation earlier and not changed here), later boxes on the\nsame id are kept down to keep_track_conf. The tracker runs with conf 0.10 so weak boxes reach\nits second association stage.\n\nData: Halmstad drone-detection dataset videos, the same val (43) and test (71) videos as\nend_to_end.json (data/halmstad_yolo/splits.json). Detector: data/runs/halmstad/weights/best.pt,\n5 Hz (every 6th frame). Each video is one episode through a fresh fusion engine (as part B of\neval_end_to_end.py). Detector boxes are computed once per video and replayed for every variant.\n\nVariants: imgsz 640 x keep_track_conf in {off, 0.10, 0.15, 0.20}. (Amended before any\nresult was printed: imgsz 960 was dropped because CPU inference would have taken about three\nmore hours in this build environment.)\nSelection on VAL only: most drone videos reaching ALERT, subject to no more non-drone videos\nwith a false ALERT than the baseline (imgsz 640, off) on val; ties go to the stricter setting\n(off before any keep value, then higher keep_track_conf, then the smaller imgsz).\nTest: all variants are reported, but the claim is about the val-chosen one only.\nPass: the chosen variant brings more test drone videos to ALERT than the baseline, with no more\ntest non-drone videos with a false ALERT. False WARNING videos and ALERT latency are reported.\nOutput: docs/results/camera_keep.json (end_to_end.json is not changed).",
+ "weights": "data/runs/halmstad/weights/best.pt",
+ "variants": {
+  "imgsz640_keepoff": {
+   "val": {
+    "drone_videos": 17,
+    "drone_reached_alert": 11,
+    "drone_reached_warning": 16,
+    "alert_latency_s_median": 5.77,
+    "alert_latency_s_p90": 7.17,
+    "non_drone_videos": 26,
+    "false_alert_videos": 0,
+    "false_warning_videos": 0
+   },
+   "test": {
+    "drone_videos": 29,
+    "drone_reached_alert": 16,
+    "drone_reached_warning": 28,
+    "alert_latency_s_median": 3.67,
+    "alert_latency_s_p90": 7.17,
+    "non_drone_videos": 42,
+    "false_alert_videos": 1,
+    "false_warning_videos": 1
+   }
+  },
+  "imgsz640_keep0.1": {
+   "val": {
+    "drone_videos": 17,
+    "drone_reached_alert": 11,
+    "drone_reached_warning": 16,
+    "alert_latency_s_median": 5.17,
+    "alert_latency_s_p90": 7.17,
+    "non_drone_videos": 26,
+    "false_alert_videos": 0,
+    "false_warning_videos": 0
+   },
+   "test": {
+    "drone_videos": 29,
+    "drone_reached_alert": 16,
+    "drone_reached_warning": 28,
+    "alert_latency_s_median": 3.67,
+    "alert_latency_s_p90": 7.17,
+    "non_drone_videos": 42,
+    "false_alert_videos": 1,
+    "false_warning_videos": 1
+   }
+  },
+  "imgsz640_keep0.15": {
+   "val": {
+    "drone_videos": 17,
+    "drone_reached_alert": 11,
+    "drone_reached_warning": 16,
+    "alert_latency_s_median": 5.17,
+    "alert_latency_s_p90": 7.17,
+    "non_drone_videos": 26,
+    "false_alert_videos": 0,
+    "false_warning_videos": 0
+   },
+   "test": {
+    "drone_videos": 29,
+    "drone_reached_alert": 16,
+    "drone_reached_warning": 28,
+    "alert_latency_s_median": 3.67,
+    "alert_latency_s_p90": 7.17,
+    "non_drone_videos": 42,
+    "false_alert_videos": 1,
+    "false_warning_videos": 1
+   }
+  },
+  "imgsz640_keep0.2": {
+   "val": {
+    "drone_videos": 17,
+    "drone_reached_alert": 11,
+    "drone_reached_warning": 16,
+    "alert_latency_s_median": 5.17,
+    "alert_latency_s_p90": 7.17,
+    "non_drone_videos": 26,
+    "false_alert_videos": 0,
+    "false_warning_videos": 0
+   },
+   "test": {
+    "drone_videos": 29,
+    "drone_reached_alert": 16,
+    "drone_reached_warning": 28,
+    "alert_latency_s_median": 3.67,
+    "alert_latency_s_p90": 7.17,
+    "non_drone_videos": 42,
+    "false_alert_videos": 1,
+    "false_warning_videos": 1
+   }
+  }
+ },
+ "chosen_on_val": "imgsz640_keepoff",
+ "pass": false
+}
