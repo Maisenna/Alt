@@ -3,8 +3,8 @@ import { Button } from "@/components/Button";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { MapView } from "@/components/MapView";
-import { HeroVideo } from "@/components/HeroVideo";
-import { IllustrationTag, Picture } from "@/components/Picture";
+import { TrackingHero } from "@/components/TrackingHero";
+import { Picture } from "@/components/Picture";
 import { RevealObserver } from "@/components/RevealObserver";
 import { PACKAGES } from "@/content/packages";
 import { RESULTS } from "@/content/results";
@@ -30,83 +30,25 @@ const CLASSES: { name: string; sub: string; marks: Mark[] }[] = [
 const MARK_TEXT: Record<Mark, string> = { ja: "Ja", delvis: "Delvis", nei: "Nei" };
 const MARK_ICON: Record<Mark, string> = { ja: "●", delvis: "◐", nei: "○" };
 
-const STEPS = [
-  {
-    h: "Sensorene lytter og ser",
-    p: "En Remote ID-mottaker leser det dronene selv sender. En radiomottaker leser DJI DroneID. Et kamera med AI og en mikrofon finner droner som ikke sender noe.",
-  },
-  {
-    h: "Alt blir ett spor per drone",
-    p: "Fusjonsmotoren slår sammen det sensorene ser til ett spor per drone, med posisjon, retning og fart.",
-  },
-  {
-    h: "Tre nivåer",
-    p: "Info: drone langt unna. Advarsel: drone innenfor 1 km, eller én usikker sensor. Alarm: drone inne i sikringssonen, kameraet følger den i minst 3 sekunder, eller to ulike sensorer er enige.",
-  },
-  {
-    h: "Vakten handler",
-    p: "Dashbordet viser hvor dronen er, og ved alarm hvor piloten står. Vakten kan flytte folk i ly og ringe politiet. Systemet stopper ikke dronen.",
-  },
-];
-
 export default function Home() {
   const m = keyMoments(scenario);
-  const heroT = m.zoneAlarm ?? 0;
-  const ctaT = m.cameraAlarm ?? 0;
+  const ctaT = m.zoneAlarm ?? 0;
   return (
     <>
       <Header />
       <main id="innhold">
-        <section className="hero">
-          <div className="container hero-grid">
-            <div className="hero-copy">
-              <p className="eyebrow muted">Dronevarsling for skoler, kontorer og stadioner</p>
-              <h1 className="t-hero">Vit når en drone nærmer seg.</h1>
-              <p className="t-lead muted">
-                droned samler Remote ID, DJI DroneID, kamera og mikrofon i ett kart. Vakten får advarsel tidlig og alarm når det gjelder.
-                Systemet oppdager og varsler. Det stopper aldri dronen selv.
-              </p>
-              <div className="hero-actions">
-                <Button href="/dashbord">Se demoen</Button>
-                <Button href="/#dekning" variant="secondary">
-                  Hva den ser
-                </Button>
-              </div>
-            </div>
-            <figure className="hero-figure">
-              <MapView scenario={scenario} t={heroT} radius={2000} title="Planskisse av eksempelstadion med droner, sensorer og sikringssone" />
-              <figcaption>
-                Fra demoen, {mmss(heroT)} ut i kampen: en drone med Remote ID flyr inn i sikringssonen og gir alarm.
-              </figcaption>
-            </figure>
-          </div>
-        </section>
-
-        <section className="container" aria-label="Stadion i skumringen med en sensormast på taket">
-          <HeroVideo label="Illustrasjon: et stadion i skumringen med en liten sensormast på takkanten. Videoen har ikke lyd." />
-        </section>
-
-        <section className="section">
-          <ul className="container facts">
-            <li>Bare deteksjon, aldri jamming</li>
-            <li>Kjører på anleggets eget nettverk</li>
-            <li>Pilotposisjon vises grovt til det er alarm</li>
-            <li>Varsler slettes etter 30 dager</li>
-          </ul>
-        </section>
+        <TrackingHero />
 
         <section id="dekning" className="section">
-          <div className="spacer-l" />
           <div className="container">
-            <div className="section-head" data-reveal>
-              <p className="eyebrow muted">Hva den ser</p>
+            <div className="section-head">
               <h2 className="t-h2">Ingen sensor ser alle droner.</h2>
               <p className="t-sub muted">
                 Droner som sender ID er enkle å finne langt unna. Droner uten radio, også de som styres gjennom fiber, ser bare kamera,
                 mikrofon og radar. Derfor kombinerer vi sensorene.
               </p>
             </div>
-            <div className="table-wrap" data-reveal>
+            <div className="table-wrap">
               <table className="cover">
                 <caption className="sr-only">Hvilken sensor som finner hvilken type drone</caption>
                 <thead>
@@ -146,46 +88,26 @@ export default function Home() {
         </section>
 
         <section id="slik" className="section">
-          <div className="spacer-l" />
           <div className="container">
-            <div className="section-head" data-reveal>
-              <p className="eyebrow muted">Slik virker det</p>
+            <div className="section-head">
               <h2 className="t-h2">Fra sensor til vakt på sekunder.</h2>
             </div>
-            <ol className="steps">
-              {STEPS.map((s, i) => (
-                <li key={s.h} data-reveal data-delay={i * 80}>
-                  <span className="step-no">{String(i + 1).padStart(2, "0")}</span>
-                  <div>
-                    <h3>{s.h}</h3>
-                    <p>{s.p}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <Architecture />
             <div className="spacer-m" />
             <ExplainerVideo />
-            <div className="spacer-m" />
-            <Architecture />
           </div>
         </section>
 
         <section id="resultater" className="section">
-          <div className="spacer-l" />
           <div className="container">
-            <div className="section-head" data-reveal>
-              <p className="eyebrow muted">Målte resultater</p>
+            <div className="section-head">
               <h2 className="t-h2">Testet mot fasiter vi ikke har laget selv.</h2>
-              <p className="t-sub muted">
-                Hvert tall kommer fra en test i kodelageret, og vi viser det som ikke holder også.
-              </p>
+              <p className="t-sub muted">Hvert tall kommer fra en test i kodelageret, og vi viser det som ikke holder også.</p>
             </div>
             <div className="results">
               {RESULTS.map((r) => (
-                <div key={r.id} className="result" data-reveal>
-                  <div>
-                    <p className="result-num">{r.number}</p>
-                  </div>
+                <div key={r.id} className="result">
+                  <p className="result-num">{r.number}</p>
                   <div>
                     <h3>{r.title}</h3>
                     <p style={{ marginTop: 6 }}>{r.text}</p>
@@ -205,10 +127,8 @@ export default function Home() {
         </section>
 
         <section id="pakker" className="section" aria-labelledby="pakker-tittel">
-          <div className="spacer-l" />
           <div className="container">
-            <div className="section-head" data-reveal>
-              <p className="eyebrow muted">Pakker</p>
+            <div className="section-head">
               <h2 id="pakker-tittel" className="t-h2">
                 Skole, hovedkontor eller stadion.
               </h2>
@@ -216,81 +136,77 @@ export default function Home() {
             </div>
             <ul className="pkg-teaser">
               {PACKAGES.map((p) => (
-                <li key={p.key} data-reveal>
+                <li key={p.key}>
                   <Link href={`/pakker#pkg-${p.key}`} className="pkg-teaser-link">
-                    <figure className="pkg-media">
+                    <span className="frame brackets" data-reveal>
                       <Picture name={p.image} alt={p.imageAlt} sizes="(min-width: 900px) 33vw, 100vw" />
-                      <figcaption>
-                        <IllustrationTag />
-                      </figcaption>
-                    </figure>
+                    </span>
                     <h3 className="t-card">{p.name}</h3>
                     <p className="muted">{p.forWho}</p>
                   </Link>
                 </li>
               ))}
             </ul>
-            <p style={{ marginTop: 24 }}>
+            <p className="mono-cap" style={{ marginTop: 12 }}>
+              Illustrasjoner laget med AI. De viser ikke ekte utstyr eller installasjoner.
+            </p>
+            <p style={{ marginTop: 28 }}>
               <Button href="/pakker">Se pakkene og be om tilbud</Button>
             </p>
           </div>
         </section>
 
-        <div className="spacer-l" />
         <section className="dark" aria-labelledby="lov-tittel">
-          <div className="container">
-            <div className="dark-head">
-              <p className="eyebrow" style={{ color: "var(--on-dark-muted)" }}>
-                Lov og personvern
-              </p>
-              <h2 id="lov-tittel" className="t-h2" style={{ marginTop: 16 }}>
+          <div className="container law">
+            <div>
+              <h2 id="lov-tittel" className="t-h2">
                 Vi varsler. Politiet griper inn.
               </h2>
               <p className="dark-intro">
                 I Norge er det forbudt for andre enn myndighetene å ha eller bruke jammere. Å stoppe en drone er en oppgave for politiet.
               </p>
+              <p style={{ marginTop: 24 }}>
+                <Link href="/sikkerhet" className="dark-link">
+                  Les mer om personvern og lov
+                </Link>
+              </p>
             </div>
-            <div className="cells cells-4">
+            <ul className="law-list">
               {[
-                ["Bare deteksjon", "Systemet sender ingenting som forstyrrer, jammer eller tar over droner."],
-                ["Grov pilotposisjon", "Pilotens posisjon rundes av til 500 meter, og operatør-ID skjules, til det er alarm."],
-                ["Kort lagring", "Bare varsler lagres, og de slettes etter 30 dager."],
-                ["Rådata blir lokalt", "Video og lyd blir på sensoren. Bare retning og sikkerhet sendes videre."],
+                ["Bare deteksjon.", "Systemet sender ingenting som forstyrrer, jammer eller tar over droner."],
+                ["Grov pilotposisjon.", "Pilotens posisjon rundes av til 500 meter, og operatør-ID skjules, til det er alarm."],
+                ["Kort lagring.", "Bare varsler lagres, og de slettes etter 30 dager."],
+                ["Rådata blir lokalt.", "Video og lyd blir på sensoren. Bare retning og sikkerhet sendes videre."],
               ].map(([h, p]) => (
-                <div className="cell" key={h}>
-                  <div>
-                    <h3>{h}</h3>
-                    <p>{p}</p>
-                  </div>
-                </div>
+                <li key={h}>
+                  <strong>{h}</strong> {p}
+                </li>
               ))}
-            </div>
-            <p style={{ marginTop: 32 }}>
-              <a href="/sikkerhet" className="read-more" style={{ color: "var(--on-dark-soft)" }}>
-                ↳ Les mer om personvern og lov
-              </a>
-            </p>
+            </ul>
           </div>
         </section>
 
-        <div className="cta-wrap">
-          <div className="cta-card">
-            <div className="cta-copy">
-              <h2 className="t-h2b">Se en kampdag i dashbordet.</h2>
-              <p style={{ color: "var(--on-dark-soft)" }}>
+        <section className="section closing" aria-labelledby="demo-tittel">
+          <div className="container closing-grid">
+            <div className="closing-copy">
+              <h2 id="demo-tittel" className="t-h2">
+                Se en kampdag i dashbordet.
+              </h2>
+              <p className="t-sub muted">
                 Fem kontakter på fem minutter: to droner med Remote ID, én uten ID, en fugl og en falsk lyd. Laget av ekte opptak.
               </p>
+              <p style={{ marginTop: 24 }}>
+                <Button href="/dashbord">Åpne dashbordet</Button>
+              </p>
             </div>
-            <div className="cta-media">
-              <MapView scenario={scenario} t={ctaT} radius={600} title="Nærbilde fra demoen: kamera og mikrofon er enige om en drone uten ID" />
-            </div>
-            <div className="cta-action">
-              <Button href="/dashbord" variant="secondary">
-                Åpne dashbordet
-              </Button>
-            </div>
+            <figure className="closing-map frame brackets" data-reveal>
+              <MapView scenario={scenario} t={ctaT} radius={2000} title="Planskisse av eksempelstadion med droner, sensorer og sikringssone" />
+              <figcaption className="mono-cap">
+                Fra demoen, {mmss(ctaT)} ut i kampen: en drone med Remote ID flyr inn i sikringssonen og gir alarm.
+              </figcaption>
+            </figure>
           </div>
-        </div>
+        </section>
       </main>
       <Footer />
       <RevealObserver />

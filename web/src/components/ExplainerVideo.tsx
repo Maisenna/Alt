@@ -2,6 +2,7 @@
 export function ExplainerVideo() {
   return (
     <figure className="explainer">
+      <div className="frame brackets" data-reveal>
       <video
         className="explainer-video"
         controls
@@ -15,6 +16,7 @@ export function ExplainerVideo() {
         <source src="/video/forklaring.mp4" type="video/mp4" />
         <source src="/video/forklaring.webm" type="video/webm" />
       </video>
+      </div>
       <figcaption>
         <p className="chart-note">
           36 sekunder, uten lyd. Bildene er laget med AI og viser ikke ekte installasjoner. Kartet er forenklet.

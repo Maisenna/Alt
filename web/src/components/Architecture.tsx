@@ -1,63 +1,35 @@
-const SENSORS = ["Remote ID-mottaker", "Radiomottaker (DJI DroneID)", "Kamera med AI", "Mikrofon", "Radar (valgfri)"];
+const STAGES = [
+  {
+    h: "Sensorene",
+    p: "En Remote ID-mottaker og en radiomottaker leser det dronene sender. Kamera med AI og mikrofon finner droner som ikke sender noe. Radar kan kobles til.",
+  },
+  {
+    h: "Den lokale serveren",
+    p: "Slår funnene sammen til ett spor per drone. Info når den er langt unna, advarsel innenfor 1 km, alarm inne i sikringssonen eller når to ulike sensorer er enige.",
+  },
+  {
+    h: "Vakten",
+    p: "Ser kartet i kontrollrommet og hører alarmen. Ved alarm vises hvor piloten står. Vakten kan flytte folk i ly og ringe politiet.",
+  },
+];
 
-function Arrow({ label }: { label?: string }) {
-  return (
-    <div className="arch-arrow" aria-hidden={label ? undefined : true}>
-      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-        <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-      {label && <span>{label}</span>}
-    </div>
-  );
-}
-
-/** Hvordan dataene går fra sensorene til vakten, og hva som eventuelt sendes ut. */
+/** Én flyt fra sensor til vakt, og hva som eventuelt sendes ut. */
 export function Architecture() {
   return (
-    <figure className="arch" aria-labelledby="arch-cap">
-      <div className="arch-site">
-        <p className="arch-zone">På stedet, i deres eget nettverk</p>
-        <div className="arch-row">
-          <div className="arch-node">
-            <h3>Sensorer</h3>
-            <ul>
-              {SENSORS.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ul>
-          </div>
-          <Arrow label="Funn" />
-          <div className="arch-node arch-main">
-            <h3>Lokal server</h3>
-            <ul>
-              <li>Slår funn sammen til ett spor per drone</li>
-              <li>Info, advarsel eller alarm</li>
-              <li>Lagrer varsler i 30 dager</li>
-            </ul>
-          </div>
-          <Arrow label="Spor og varsler" />
-          <div className="arch-node">
-            <h3>Dashbord i kontrollrommet</h3>
-            <ul>
-              <li>Kart, spor og alarmlyd</li>
-              <li>Pilotens nøyaktige posisjon bare ved alarm</li>
-            </ul>
-          </div>
-        </div>
-        <p className="arch-keep">Rå lyd, video og radiosignaler blir på stedet.</p>
-      </div>
-      <div className="arch-out">
-        <Arrow label="Valgfritt: bare maskerte spor og varsler, kryptert" />
-        <div className="arch-node">
-          <h3>droned på nett (EU)</h3>
-          <ul>
-            <li>Bare innloggede brukere fra deres anlegg</li>
-            <li>Pilotens posisjon avrundet til 500 m, unntatt ved alarm</li>
-          </ul>
-        </div>
-      </div>
-      <figcaption id="arch-cap" className="chart-note">
-        Systemet oppdager og varsler. Det stopper ikke droner. Uten nettkobling sendes ingenting ut.
+    <figure className="flow" aria-label="Fra sensor til vakt">
+      <ol className="flow-steps">
+        {STAGES.map((s) => (
+          <li key={s.h}>
+            <span className="flow-node brackets" aria-hidden="true" />
+            <h3>{s.h}</h3>
+            <p>{s.p}</p>
+          </li>
+        ))}
+      </ol>
+      <figcaption className="flow-note">
+        Alt dette skjer på stedet, i deres eget nettverk. Rå lyd, video og radiosignaler blir der. Vil dere se anlegget på nett,
+        sendes bare maskerte spor og varsler, kryptert, til en server i EU. Der vises pilotens posisjon avrundet til 500 m,
+        unntatt ved alarm.
       </figcaption>
     </figure>
   );

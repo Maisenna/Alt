@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import { brand } from "@/brand";
 import "./globals.css";
 
@@ -23,7 +24,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="nb" className={GeistSans.variable}>
+    <html lang="nb" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <head>
         {/* Skjuler innhold som skal tones inn bare når JavaScript kjører. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
