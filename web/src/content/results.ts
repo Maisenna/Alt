@@ -43,8 +43,8 @@ export const RESULTS: Result[] = [
   {
     id: "camera",
     title: "Kameraet finner droner",
-    number: "15 av 29",
-    text: "Ekte dronevideoer på rundt 10 sekunder som modellen aldri har sett (Halmstad-datasettet). Kameraet ga advarsel i 28 av 29 og alarm i 15 før klippet var slutt. 0 av 42 videoer med fugl, fly eller helikopter ga varsel. Men modellen bommer på mange bilder der dronen er liten: F1 på bildenivå er 0,53, lavere enn de publiserte 0,78.",
+    number: "16 av 29",
+    text: "Ekte dronevideoer på rundt 10 sekunder som modellen aldri har sett (Halmstad-datasettet). Kameraet ga advarsel i 28 av 29 og alarm i 16 før klippet var slutt. 1 av 42 videoer med fugl, fly eller helikopter ga varsel: et fly ga feilaktig alarm. Terskelen er valgt på egne valideringsdata. F1 på bildenivå er 0,780, like under de publiserte 0,785.",
     status: "part",
     statusLabel: "Må bli bedre",
     source: "docs/results/end_to_end.json (B)",

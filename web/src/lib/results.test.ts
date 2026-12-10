@@ -38,7 +38,10 @@ test("kameratallene på siden er de som er målt", () => {
   const neg = b.bird_videos.n + b.airplane_videos.n + b.helicopter_videos.n;
   const falseWarn = b.bird_videos.false_warning_videos + b.airplane_videos.false_warning_videos + b.helicopter_videos.false_warning_videos;
   assert.ok(r.text.includes(`${falseWarn} av ${neg} videoer`));
-  const f1 = b["frame_level_conf0.5_iou0.5"].drone.f1;
-  assert.ok(r.text.includes(`F1 på bildenivå er ${f1.toFixed(2).replace(".", ",")}`));
+  const f1 = b["frame_level_valthr_iou0.5"].drone.f1;
+  assert.ok(r.text.includes(`F1 på bildenivå er ${f1.toFixed(3).replace(".", ",")}`));
+  const falseAlert = b.bird_videos.false_alert_videos + b.airplane_videos.false_alert_videos + b.helicopter_videos.false_alert_videos;
+  assert.equal(falseAlert, 1);
+  assert.ok(r.text.includes("et fly ga feilaktig alarm") === (b.airplane_videos.false_alert_videos === 1));
   assert.notEqual(r.status, "pass", "under den publiserte F1 0,7849 skal ikke vises som bestått");
 });

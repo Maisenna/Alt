@@ -12,7 +12,7 @@ standard or a paper.
 | 3 | Remote ID end-to-end time to alert | Criterion set by us (see below) | 24/24 flights; ALERT on the zone-entry tick; ≤ 4 s with 30 % frame loss | **PASS** |
 | 4 | Acoustic detection | Halmstad audio (CC0), 5-fold CV; Svanström et al. 2020 as baseline | 29/30 drone clips; median 2.0 s to alarm | **PASS** (different protocol from baseline) |
 | 5 | Acoustic false alarms | ESC-50, 2.8 h with no drones | 79.9 alarm windows/h (gated model); 162.4/h without the gate | **FAIL** as a stand-alone alarm |
-| 6 | Camera detection | Held-out Halmstad videos; Svanström et al. 2020 visible-camera F1 0.7849 | Frame-level drone F1 0.526 (precision 0.83, recall 0.38). Per video: 28/29 drone videos reach WARNING, 15/29 reach ALERT; 0 of 42 bird/airplane/helicopter videos raise anything | **FAIL** against the baseline F1 (different split and detector); no false alarms on confusers |
+| 6 | Camera detection | Held-out Halmstad videos; Svanström et al. 2020 visible-camera F1 0.7849 | Fixed threshold 0.5: drone F1 0.526. Threshold 0.30 chosen on the validation split: drone F1 **0.780** (precision 0.76, recall 0.80). Per video at 0.30: 28/29 drone videos reach WARNING, 16/29 reach ALERT; 1 of 42 bird/airplane/helicopter videos raises a WARNING and an ALERT (an airplane) | **FAIL**, narrowly (0.780 vs 0.785; different split and detector). The lower threshold traded one false ALERT on an airplane for recall |
 | 7 | Zero false ALERTs on drone-free data | Criterion from the task: zero false alarms over an hour of drone-free recordings | 0 ALERTs in 2.8 h of microphone + camera stream. The camera part has only 7 min of unique drone-free footage | **PASS** for the microphone hour; camera part too short to count as an hour |
 | — | RF classifier for non-DJI / FPV drones | — | Not built: no openly licensed outdoor RF dataset was reachable | **NOT DONE** |
 
@@ -130,6 +130,42 @@ input size (small targets), and add site footage.
 The clips are about 10 s long, so a drone that only becomes trackable late in the clip
 cannot reach the 3 s ALERT rule before the clip ends. On a real site the camera sees the
 drone for longer. That is an argument, not a measurement.
+
+### 6b. Threshold chosen on the validation split (same 640 px model)
+
+The 0.5 threshold above was fixed before the first run. A detector's threshold is normally chosen
+on validation data, so the second run picks the drone confidence with the best drone F1 on the
+**validation** videos (grid 0.05 to 0.90), then reports the **test** videos once at that value.
+The test split played no part in the choice. Raw output: `end_to_end.json` key `B_camera_640_valthr`.
+
+Validation drone F1 by threshold: 0.20 → 0.796, 0.25 → 0.803, **0.30 → 0.808**, 0.35 → 0.797,
+0.40 → 0.758, 0.50 → 0.529. Chosen: **0.30**.
+
+| Class (test, conf ≥ 0.30, IoU ≥ 0.5) | Precision | Recall | F1 |
+|---|---|---|---|
+| drone | 0.761 | 0.801 | **0.780** |
+| airplane | 0.831 | 0.574 | 0.679 |
+| bird | 0.534 | 0.540 | 0.537 |
+| helicopter | 0.792 | 0.769 | 0.780 |
+| average | | | 0.694 |
+
+Drone F1 0.780 is still **below** the published 0.7849, by 0.005: **FAIL**, narrowly, with
+the same caveat about different splits and detectors.
+
+Video level at the chosen threshold (camera node: drone confidence 0.30):
+
+| Test videos | n | Result |
+|---|---|---|
+| Drone | 29 | 28 reach WARNING; **16** reach ALERT. Time to ALERT: median 3.7 s, p90 7.2 s, max 9.4 s |
+| Bird | 12 | 0 WARNING, 0 ALERT |
+| Airplane | 15 | **1 video raises a WARNING and an ALERT** (false alarm) |
+| Helicopter | 15 | 0 WARNING, 0 ALERT |
+
+The trade-off is real: recall roughly doubled on frames, one more drone video reached ALERT,
+and one airplane video now raises a false ALERT where the 0.5 threshold raised none. A site
+should choose its threshold from its own recordings with `scripts/site_survey.py`, not from
+this number. A second training run (more epochs, 832 px input for small targets) is under way;
+its results will be added here as a separate row, not replace these.
 
 ## 7. Drone-free stream
 
