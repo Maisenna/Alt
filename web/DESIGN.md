@@ -27,7 +27,7 @@
 | Resultatrad | Tall stort i tabelltall, tittel, tekst, kilde, og statusmerke |
 
 ## Sider
-1. **Forsiden:** kunngjøringslinje → meny → hero med kartbilde fra demoen → videobånd (stille løkke, merket «Illustrasjon», pauseknapp, stillbilde ved redusert bevegelse) → fire fakta → «Hva den ser» (T1–T5) → «Slik virker det» (4 steg) → «Målte resultater» → «Pakker» (tre kort med bilde) → mørk seksjon «Lov og personvern» → CTA-kort med nærbilde → bunntekst.
+1. **Forsiden:** kunngjøringslinje → meny → hero med kartbilde fra demoen → videobånd (stille løkke, merket «Illustrasjon», pauseknapp, stillbilde ved redusert bevegelse) → fire fakta → «Hva den ser» (T1–T5) → «Slik virker det» (4 steg, forklaringsvideo, arkitekturtegning) → «Målte resultater» (med to diagrammer) → «Pakker» (tre kort med bilde) → mørk seksjon «Lov og personvern» → CTA-kort med nærbilde → bunntekst.
 2. **/pakker:** tre pakkekort (bilde, innhold, hva den ser, grenser, «Be om tilbud») → «I alle pakker» → tre stedsbilder → tilbudsskjema.
 3. **/dashbord:** innlogget kunde med anlegg: live. Alle andre: demo-avspilling av kampdag-scenariet.
 4. **/logg-inn:** lenke på e-post, bare for inviterte.
@@ -35,6 +35,8 @@
 
 ## Bilder
 - Laget med Higgsfield (GPT Image 2.6; video: Seedance 2.5). Rå filer i `design/retningsbilder/`, WebP og AVIF i tre bredder i `public/bilder` (`scripts/optimize_images.py`), video i `public/video`.
+- Forklaringsvideoen (36 s, uten lyd) lages i `video/` i rotmappa med Remotion. Spilles bare når brukeren trykker, og har tekstversjon.
+- Diagrammer tegnes i kode. Ett hovedtall i aksentgrønt, resten grått. Hvert diagram har tabellvisning, og tallene sjekkes av `src/lib/charts.test.ts`.
 - Alle AI-bilder har merket «Illustrasjon» og alt-tekst som starter med «Illustrasjon». De viser ikke ekte installasjoner.
 - Ingen tekst, logoer eller merkenavn i bildene. Palett: varm offwhite, steingrå, mørkegrønn (`--accent`).
 

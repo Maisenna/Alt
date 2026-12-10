@@ -1905,3 +1905,26 @@ picture img {
   border-bottom: 1px solid var(--line);
   font-variant-numeric: tabular-nums;
 }
+
+/* ---------- Forklaringsvideo ---------- */
+.explainer {
+  max-width: 960px;
+}
+.explainer-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-card);
+  background: var(--ink);
+}
+.explainer figcaption {
+  margin-top: 8px;
+}
+.explainer-text {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 4px;
+  font-size: 1rem;
+  color: var(--ink-body);
+}

@@ -10,6 +10,7 @@ import { PACKAGES } from "@/content/packages";
 import { RESULTS } from "@/content/results";
 import { Architecture } from "@/components/Architecture";
 import { ResultCharts } from "@/components/ResultCharts";
+import { ExplainerVideo } from "@/components/ExplainerVideo";
 import { scenario } from "@/content/scenario";
 import { mmss } from "@/lib/format";
 import { keyMoments } from "@/lib/scenarioMoments";
@@ -162,6 +163,8 @@ export default function Home() {
                 </li>
               ))}
             </ol>
+            <div className="spacer-m" />
+            <ExplainerVideo />
             <div className="spacer-m" />
             <Architecture />
           </div>
