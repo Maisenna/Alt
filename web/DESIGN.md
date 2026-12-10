@@ -27,14 +27,23 @@
 | Resultatrad | Tall stort i tabelltall, tittel, tekst, kilde, og statusmerke |
 
 ## Sider
-1. **Forsiden:** kunngjøringslinje → meny → hero med kartbilde fra demoen → fire fakta → «Hva den ser» (T1–T5) → «Slik virker det» (4 steg) → «Målte resultater» → mørk seksjon «Lov og personvern» → CTA-kort med nærbilde → bunntekst.
-2. **/dashbord:** demo-avspilling av kampdag-scenariet.
-3. **/sikkerhet:** personvern, lov, grenser.
+1. **Forsiden:** kunngjøringslinje → meny → hero med kartbilde fra demoen → videobånd (stille løkke, merket «Illustrasjon», pauseknapp, stillbilde ved redusert bevegelse) → fire fakta → «Hva den ser» (T1–T5) → «Slik virker det» (4 steg) → «Målte resultater» → «Pakker» (tre kort med bilde) → mørk seksjon «Lov og personvern» → CTA-kort med nærbilde → bunntekst.
+2. **/pakker:** tre pakkekort (bilde, innhold, hva den ser, grenser, «Be om tilbud») → «I alle pakker» → tre stedsbilder → tilbudsskjema.
+3. **/dashbord:** innlogget kunde med anlegg: live. Alle andre: demo-avspilling av kampdag-scenariet.
+4. **/logg-inn:** lenke på e-post, bare for inviterte.
+5. **/sikkerhet:** personvern (også live-data og tilbud), lov, grenser.
+
+## Bilder
+- Laget med Higgsfield (GPT Image 2.6; video: Seedance 2.5). Rå filer i `design/retningsbilder/`, WebP og AVIF i tre bredder i `public/bilder` (`scripts/optimize_images.py`), video i `public/video`.
+- Alle AI-bilder har merket «Illustrasjon» og alt-tekst som starter med «Illustrasjon». De viser ikke ekte installasjoner.
+- Ingen tekst, logoer eller merkenavn i bildene. Palett: varm offwhite, steingrå, mørkegrønn (`--accent`).
 
 ## Åpne valg
-- **[VELG]** Bilder: ingen fotografier ennå. Rettvis bruker Higgsfield-bilder. Skal droned ha det (f.eks. tribune, skolegård)?
 - **[VELG]** Endelig navn og domene (`droned` er arbeidsnavn).
-- **[VELG]** Live-data senere: lokal server eller Supabase EU.
+- **[VELG]** Antall enheter i hver pakke og «I alle pakker» (`src/content/packages.ts`) er forslag.
+- **[VELG]** Hvor lenge tilbudsforespørsler lagres. Forslag: 12 måneder (`supabase/migrations/0001_init.sql`, skjemateksten og /sikkerhet).
+- **[VELG]** E-postvarsel når et tilbud kommer inn (Resend eller Postmark). Nå lagres forespørselen bare i Supabase.
+- Valgt: live-data via Supabase EU, der anleggsserveren sender maskerte data. Bilder fra Higgsfield.
 
 ## Forbud
 Som Rettvis (AI-Look Ban): ingen lilla gradienter, glødende knapper, fire tallkort på rad, eller serif-overskrift med ett kursivt ord. Ingen tall uten kilde.
