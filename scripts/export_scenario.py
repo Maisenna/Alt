@@ -30,6 +30,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from dronedetect.cloud.frames import compact_track, site_geometry  # noqa: E402
 from dronedetect.acoustic.detector import AcousticModel, InputGate, make_model, smooth_alarms  # noqa: E402
 from dronedetect.acoustic.features import HOP_S, WIN_S  # noqa: E402
 from dronedetect.core import Detection  # noqa: E402
@@ -144,23 +145,8 @@ def mic_detections(halmstad, esc50):
                   "E": {"clip": esc["filename"], "category": esc["category"], "alarm_windows": len(dets) - n_c}}
 
 
-def ne(lat, lon):
-    n, e = FR.to_ne(lat, lon)
-    return [round(n, 1), round(e, 1)]
-
-
 def compact(s):
-    p = s["position"]
-    pilot = s["pilot"]
-    return {
-        "id": s["id"], "level": s["level"], "reasons": s["reasons"], "drone_id": s["drone_id"],
-        "model": s["model"], "sensors": s["sensors"], "operator_id": s["operator_id"], "emergency": s["emergency"],
-        "pos": ne(p["lat"], p["lon"]) if p else None,
-        "alt_m": round(p["alt_m"], 1) if p and p["alt_m"] is not None else None,
-        "speed_ms": round(p["speed_ms"], 1) if p else None,
-        "pilot": {"pos": ne(pilot["lat"], pilot["lon"]), "precision_m": pilot["precision_m"]} if pilot else None,
-        "bearings": [{"sensor_id": k, "deg": round(v["deg"], 1)} for k, v in s["bearings"].items()],
-    }
+    return compact_track(s, FR)
 
 
 def main(weights, yolo_dir, halmstad, esc50):
@@ -177,14 +163,10 @@ def main(weights, yolo_dir, halmstad, esc50):
         frames.append({"t": s, "tracks": [compact(x) for x in eng.snapshots(float(s))]})
     alerts = [{"t": round(e.t, 2), "track_id": e.track_id, "level": e.level, "reasons": e.reasons}
               for e in events if e.kind == "alert"]
-    zone = [ne(la, lo) for la, lo in SITE.protected_zone]
-    sensors = [{"id": x.sensor_id, "type": x.sensor_type, "pos": ne(x.lat, x.lon), "heading_deg": x.heading_deg,
-                "fov_deg": x.fov_deg} for x in SITE.sensors]
     doc = {
         "version": 1,
         "generated_by": "scripts/export_scenario.py",
-        "site": {"name": "Eksempelstadion", "warning_radius_m": SITE.warning_radius_m,
-                 "pilot_precision_m": SITE.pilot_precision_m_default, "zone": zone, "sensors": sensors},
+        "site": site_geometry(SITE, FR, "Eksempelstadion"),
         "duration_s": DURATION,
         "contacts": {
             "A": {"kind": "remote_id", "start_s": 0, "speed_ms": 10, "closest_m": 1500},

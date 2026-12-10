@@ -139,8 +139,15 @@ function connect() {
   ws.onclose = () => { conn.textContent = "offline"; conn.className = "conn off"; setTimeout(connect, 2000); };
   ws.onmessage = (ev) => {
     const m = JSON.parse(ev.data);
-    if (m.type === "tracks") { tracks = m.tracks; render(); }
+    if (m.type === "tracks") { tracks = m.tracks; render(); renderHealth(m.health || []); }
     else if (m.type === "alert") addAlert(m);
   };
+}
+function renderHealth(list) {
+  // A sensor that has not been heard for 60 s is shown, so a dead node is not mistaken for a quiet sky.
+  const off = list.filter(s => !s.online).map(s => s.id);
+  const el = document.getElementById("health");
+  el.hidden = off.length === 0;
+  el.textContent = off.length ? `no contact: ${off.join(", ")}` : "";
 }
 init();

@@ -58,14 +58,36 @@ def http_poster(server: str, token: str, timeout: float = 5.0) -> Callable[[list
     return post
 
 
+def http_heartbeat(server: str, sensor_id: str, token: str, timeout: float = 5.0) -> Callable[[], None]:
+    url = server.rstrip("/") + "/api/heartbeat"
+
+    def beat():
+        req = urllib.request.Request(url, data=json.dumps({"sensor_id": sensor_id}).encode(), method="POST",
+                                     headers={"Content-Type": "application/json", "X-Sensor-Token": token})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            r.read()
+
+    return beat
+
+
 def run(lines: Iterable[str], sensor_id: str, post: Callable[[list[dict]], dict],
-        clock: Callable[[], float] = time.time, batch_s: float = 0.5, max_batch: int = 100) -> int:
+        clock: Callable[[], float] = time.time, batch_s: float = 0.5, max_batch: int = 100,
+        heartbeat: Callable[[], None] | None = None, heartbeat_s: float = 10.0) -> int:
     """Read lines until the iterable ends; post batches. Returns the number of frames sent.
     A failed post is logged and the batch is dropped: Remote ID repeats every second, so a
-    fresh frame is better than a late one."""
-    batch, last, sent = [], clock(), 0
+    fresh frame is better than a late one. Any line from the board (the firmware prints
+    "# alive" every 10 s) proves it is working, and is passed on as a heartbeat; a dead board
+    or cable therefore shows up as an offline sensor on the dashboard."""
+    batch, last, sent, last_beat = [], clock(), 0, None
     for line in lines:
-        f = parse_line(line, sensor_id, clock())
+        now = clock()
+        if heartbeat is not None and (last_beat is None or now - last_beat >= heartbeat_s):
+            last_beat = now
+            try:
+                heartbeat()
+            except Exception as e:  # noqa: BLE001 - the receiver must keep running
+                log.warning("heartbeat failed (%s)", e)
+        f = parse_line(line, sensor_id, now)
         if f is not None:
             batch.append(f)
         if batch and (clock() - last >= batch_s or len(batch) >= max_batch):
@@ -105,7 +127,8 @@ def main(argv=None):
     logging.basicConfig(level=logging.INFO)
     while True:
         try:
-            run(_serial_lines(a.port, a.baud), a.sensor_id, http_poster(a.server, a.token))
+            run(_serial_lines(a.port, a.baud), a.sensor_id, http_poster(a.server, a.token),
+                heartbeat=http_heartbeat(a.server, a.sensor_id, a.token))
         except OSError as e:
             log.warning("serial error (%s); retrying in 2 s", e)
             time.sleep(2)

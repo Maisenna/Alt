@@ -29,10 +29,14 @@ a police power. See [docs/RESEARCH.md § Law](docs/RESEARCH.md#7-law).
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/pytest -q
-DD_DASHBOARD_TOKEN=demo .venv/bin/uvicorn --factory dronedetect.server.app:create_app --port 8000 &
+DD_ALLOW_INSECURE_DEMO=1 DD_DASHBOARD_TOKEN=demo .venv/bin/uvicorn --factory dronedetect.server.app:create_app --port 8000 &
 .venv/bin/python -m dronedetect.replay.simulate --speedup 4
 # open http://127.0.0.1:8000/?token=demo
 ```
+
+The demo site uses `change-me` tokens, so the server only starts with `DD_ALLOW_INSECURE_DEMO=1`.
+For a real site, run `python -m dronedetect.doctor --site config/your_site.json` first: the server
+refuses to start until it reports no errors.
 
 ## Layout
 

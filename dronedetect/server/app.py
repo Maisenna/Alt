@@ -1,6 +1,11 @@
 """Central server: receives sensor detections, runs fusion, serves the operator dashboard.
 
-Run:  DD_SITE=config/demo_site.json DD_DASHBOARD_TOKEN=... uvicorn --factory dronedetect.server.app:create_app
+Run:  DD_SITE=config/my_site.json DD_DASHBOARD_TOKEN=... uvicorn --factory dronedetect.server.app:create_app
+
+The server refuses to start while the site has weak secrets (python -m dronedetect.doctor lists them).
+For the bundled demo site only: DD_ALLOW_INSECURE_DEMO=1.
+
+Optional cloud uplink (droned website): DD_CLOUD_URL=https://.../api/ingest DD_SITE_KEY=dd_live_...
 
 Security / privacy
   * Sensor nodes authenticate with a per-sensor token (X-Sensor-Token).
@@ -26,12 +31,16 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
+from ..cloud.frames import compact_track, site_geometry
+from ..cloud.uplink import Outbox, Uplink, http_post
 from ..core import Detection
+from ..doctor import check_env, check_site
 from ..fusion.engine import Event, FusionEngine
 from ..fusion.site import SiteConfig
 from ..radar import RadarPlot, plot_to_detection
 from ..remoteid.tracker import RemoteIdTracker
 from ..remoteid.transports import parse_ble_advertisement, parse_wifi_frame
+from .health import SensorHealth
 
 log = logging.getLogger("dronedetect")
 STATIC = Path(__file__).parent / "static"
@@ -83,11 +92,18 @@ class Store:
         return cur.rowcount
 
 
+class Heartbeat(BaseModel):
+    sensor_id: str
+
+
 class State:
     def __init__(self, site: SiteConfig, db_path: str, dashboard_token: str | None, clock=time.time):
         self.site = site
         self.engine = FusionEngine(site)
+        self.health = SensorHealth(site)
+        self.uplink: Uplink | None = None
         self.store = Store(db_path, site.retention_days)
+        self.store_path = db_path
         self.dashboard_token = dashboard_token
         self.clients: set[WebSocket] = set()
         self.rid_trackers: dict[str, RemoteIdTracker] = {}
@@ -108,17 +124,50 @@ class State:
         for ev in events:
             if ev.kind == "alert":
                 self.store.add(ev)
+                if self.uplink is not None:
+                    self.uplink.add_alert({"t": ev.t, "track_id": ev.track_id, "level": ev.level,
+                                           "reasons": ev.reasons,
+                                           "track": compact_track(ev.snapshot, self.engine.frame)})
                 await self.broadcast({"type": "alert", "t": ev.t, "track_id": ev.track_id,
                                       "level": ev.level, "reasons": ev.reasons, "snapshot": ev.snapshot})
 
 
+class InsecureConfig(RuntimeError):
+    pass
+
+
 def create_app(site_path: str | None = None, db_path: str | None = None,
-               dashboard_token: str | None = None, tick_s: float = 1.0) -> FastAPI:
+               dashboard_token: str | None = None, tick_s: float = 1.0, allow_insecure: bool | None = None,
+               cloud_post=None, uplink_s: float | None = None) -> FastAPI:
     site = SiteConfig.load(site_path or os.environ.get("DD_SITE", "config/demo_site.json"))
     token = dashboard_token if dashboard_token is not None else os.environ.get("DD_DASHBOARD_TOKEN")
-    if not token:
-        log.warning("DD_DASHBOARD_TOKEN is not set: dashboard and read APIs are open. Do not run like this on a network.")
+    if allow_insecure is None:
+        allow_insecure = os.environ.get("DD_ALLOW_INSECURE_DEMO") == "1"
+    env = dict(os.environ, DD_DASHBOARD_TOKEN=token or "")
+    errors = [f.text for f in check_site(site) + check_env(env) if f.level == "error"]
+    if errors and not allow_insecure:
+        raise InsecureConfig("refusing to start; fix these (python -m dronedetect.doctor):\n  - " + "\n  - ".join(errors))
+    for e in errors:
+        log.warning("INSECURE DEMO MODE: %s", e)
     st = State(site, db_path or os.environ.get("DD_DB", "dronedetect.sqlite"), token)
+    cloud_url, site_key = env.get("DD_CLOUD_URL"), env.get("DD_SITE_KEY")
+    if cloud_post is not None or (cloud_url and site_key):
+        post = cloud_post or http_post(cloud_url, site_key)
+        st.uplink = Uplink(post, Outbox(os.environ.get("DD_OUTBOX", str(Path(st.store_path).with_suffix(".outbox.sqlite")))),
+                           clock=st.clock, retention_s=site.retention_days * 86400)
+    geometry = site_geometry(site, st.engine.frame, os.environ.get("DD_SITE_DISPLAY_NAME"))
+    uplink_every = uplink_s if uplink_s is not None else float(os.environ.get("DD_UPLINK_S", "2"))
+
+    def cloud_state(now: float) -> dict:
+        return {"t": now, "tracks": [compact_track(x, st.engine.frame) for x in st.engine.snapshots(now)],
+                "health": st.health.report(now)}
+
+    async def uplinker():
+        while True:
+            async with st.lock:
+                state = cloud_state(st.clock())
+            await asyncio.to_thread(st.uplink.send, state, geometry)
+            await asyncio.sleep(uplink_every)
 
     async def ticker():
         while True:
@@ -126,7 +175,8 @@ def create_app(site_path: str | None = None, db_path: str | None = None,
             async with st.lock:
                 now = st.clock()
                 await st.handle_events(st.engine.tick(now))
-                await st.broadcast({"type": "tracks", "t": now, "tracks": st.engine.snapshots(now)})
+                await st.broadcast({"type": "tracks", "t": now, "tracks": st.engine.snapshots(now),
+                                    "health": st.health.report(now)})
 
     async def purger():
         while True:
@@ -138,12 +188,16 @@ def create_app(site_path: str | None = None, db_path: str | None = None,
     @asynccontextmanager
     async def lifespan(app):
         tasks = [asyncio.create_task(ticker()), asyncio.create_task(purger())]
+        if st.uplink is not None:
+            tasks.append(asyncio.create_task(uplinker()))
         yield
         for t in tasks:
             t.cancel()
 
     app = FastAPI(title="dronedetect", lifespan=lifespan)
     app.state.dd = st
+    app.state.cloud_state = cloud_state
+    app.state.geometry = geometry
 
     def require_dashboard(authorization: str | None, token_q: str | None):
         if not st.dashboard_token:
@@ -158,6 +212,7 @@ def create_app(site_path: str | None = None, db_path: str | None = None,
             raise HTTPException(403, f"unknown sensor {sensor_id}")
         if not s.token or not token or not hmac.compare_digest(token.encode(), s.token.encode()):
             raise HTTPException(403, "bad sensor token")
+        st.health.seen(sensor_id, st.clock())
         return s
 
     @app.get("/")
@@ -184,6 +239,18 @@ def create_app(site_path: str | None = None, db_path: str | None = None,
     def get_alerts(limit: int = 100, authorization: str | None = Header(None), token: str | None = Query(None)):
         require_dashboard(authorization, token)
         return st.store.recent(min(limit, 1000))
+
+    @app.get("/api/health")
+    def get_health(authorization: str | None = Header(None), token: str | None = Query(None)):
+        require_dashboard(authorization, token)
+        return {"sensors": st.health.report(st.clock()),
+                "uplink": st.uplink.status() if st.uplink is not None else None}
+
+    @app.post("/api/heartbeat")
+    def post_heartbeat(hb: Heartbeat, x_sensor_token: str | None = Header(None)):
+        """Nodes call this every ~10 s so that a quiet sky is not mistaken for a dead sensor."""
+        require_sensor(hb.sensor_id, x_sensor_token)
+        return {"ok": True}
 
     @app.post("/api/detections")
     async def post_detections(request: Request, x_sensor_token: str | None = Header(None)):

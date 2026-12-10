@@ -1,0 +1,23 @@
+# systemd unit for the on-site server. See docs/SETUP.md section 9.
+[Unit]
+Description=dronedetect fusion server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=dronedetect
+WorkingDirectory=/opt/dronedetect
+EnvironmentFile=/etc/dronedetect.env
+# Refuses to start on weak secrets; the reason is in journalctl.
+ExecStartPre=/opt/dronedetect/.venv/bin/python -m dronedetect.doctor --site ${DD_SITE}
+ExecStart=/opt/dronedetect/.venv/bin/uvicorn --factory dronedetect.server.app:create_app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/dronedetect/data
+
+[Install]
+WantedBy=multi-user.target

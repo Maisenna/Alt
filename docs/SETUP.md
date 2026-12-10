@@ -15,7 +15,7 @@ python3 -m venv .venv
 
 ```bash
 export DD_DASHBOARD_TOKEN=$(python3 -c "import secrets;print(secrets.token_urlsafe(24))")
-DD_SITE=config/demo_site.json .venv/bin/uvicorn --factory dronedetect.server.app:create_app --port 8000
+DD_ALLOW_INSECURE_DEMO=1 DD_SITE=config/demo_site.json .venv/bin/uvicorn --factory dronedetect.server.app:create_app --port 8000
 # second terminal: two Remote ID drones and one simulated camera/mic contact, 4x speed
 .venv/bin/python -m dronedetect.replay.simulate --server http://127.0.0.1:8000 --speedup 4
 ```
@@ -29,11 +29,30 @@ Environment variables:
 | Variable | Default | Meaning |
 |---|---|---|
 | `DD_SITE` | `config/demo_site.json` | Site file: centre, protected-zone polygon, warning radius, sensors, retention |
-| `DD_DASHBOARD_TOKEN` | *unset* (open, with a warning in the log) | Token for the dashboard, read APIs and WebSocket |
+| `DD_DASHBOARD_TOKEN` | *required* | Token for the dashboard, read APIs and WebSocket (16+ characters) |
 | `DD_DB` | `dronedetect.sqlite` | Alert store (alerts only; purged after `retention_days`) |
+| `DD_ALLOW_INSECURE_DEMO` | unset | `1` lets the server start with the demo site's weak secrets. Never on a real site |
+| `DD_CLOUD_URL` | unset | Website ingest URL, e.g. `https://<site>/api/ingest` (section 9) |
+| `DD_SITE_KEY` | unset | The site key the website issued (`dd_live_...`) |
+| `DD_UPLINK_S` | `2` | Seconds between state uploads |
+| `DD_SITE_DISPLAY_NAME` | site file `name` | Name shown on the website |
+| `DD_OUTBOX` | next to `DD_DB` | Disk queue for alerts not yet confirmed by the website |
 
-**Before real use:** replace every `change-me-*` sensor token in the site file, run the server
-behind a TLS reverse proxy (Caddy, nginx), and keep it on the site's own network.
+**Before real use:** run the doctor. The server will not start until it passes:
+
+```bash
+python3 -c "import secrets;print(secrets.token_urlsafe(24))"   # one per sensor, and one for the dashboard
+.venv/bin/python -m dronedetect.doctor --site config/my_site.json            # add --online to test the website link
+```
+
+It checks for weak or shared tokens (including every `change-me-*`), swapped latitude/longitude,
+cameras without a heading, a missing dashboard token, and an http (not https) cloud URL.
+Then run the server behind a TLS reverse proxy (Caddy, nginx) on the site's own network.
+
+Sensor health: every node that posts, or calls `POST /api/heartbeat {"sensor_id": ...}` with its
+token, is marked online for 60 s. `GET /api/health` lists each sensor as online or not, with the
+seconds since it was last heard. The ESP32 bridge sends a heartbeat on the board's `# alive` line
+every 10 s, so an unplugged board shows as offline instead of as a quiet sky.
 
 ### Site file
 
@@ -199,3 +218,30 @@ frame, and the use-case outcomes), so re-run them after each export.
 | DJI DroneID | USRP B205mini/B210 + 2.4/5.8 GHz antenna + a small PC | Needs ≥ 50 MS/s |
 | Camera | 4K PoE camera, fixed, narrow field of view toward approach routes; GPU box for the detector | Night needs thermal (the Halmstad IR set can train it) |
 | Acoustic | 4+ microphone array (e.g. ReSpeaker class) | Only as corroboration; record each site's background first |
+
+## 9. Live on the droned website (optional)
+
+The on-site server can send what its dashboard shows to the droned website, so the customer can
+log in from anywhere. Only masked tracks, alerts and sensor health leave the site:
+positions in metres from the site centre, pilot positions coarsened to `pilot_precision_m_default`
+and operator IDs hidden unless the track is an ALERT (the website masks again on arrival). Raw
+audio, video, radio captures and sensor tokens never leave the site.
+
+1. The website operator creates the site and a site key (`web/README.md`, "Live data").
+2. On the site server:
+   ```bash
+   export DD_CLOUD_URL=https://<website>/api/ingest DD_SITE_KEY=dd_live_...
+   .venv/bin/python -m dronedetect.doctor --site config/my_site.json --online
+   ```
+3. Install the service (Debian/Ubuntu):
+   ```bash
+   sudo useradd --system --home /opt/dronedetect dronedetect
+   sudo cp deploy/dronedetect.service /etc/systemd/system/
+   sudo install -m 600 -o dronedetect deploy/dronedetect.env.example /etc/dronedetect.env   # then edit it
+   sudo systemctl daemon-reload && sudo systemctl enable --now dronedetect
+   journalctl -u dronedetect -f
+   ```
+
+The uplink sends the state every 2 s. If the network drops, alerts wait in a disk queue and are
+sent when it returns (2, 4, 8 ... 300 s between tries); duplicates are ignored by the website. The
+website shows "no contact with the site" when it has heard nothing for 30 s, instead of an empty map.
