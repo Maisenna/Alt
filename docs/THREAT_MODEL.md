@@ -30,9 +30,9 @@ incidents at stadiums and schools, and also the ones most likely to be confused 
 |--------|:-:|:-:|:-:|:-:|:-:|---|---|---|
 | Remote ID receiver (Wi-Fi + BLE) | ● | ○ | ○ (◐ if an add-on RID module is fitted) | ○ | ○ | yes (self-reported) | yes (self-reported) | **Built, verified** against opendroneid-core-c |
 | DJI DroneID (SDR, 50 MS/s) | ● if DJI | ● | ○ | ○ | ○ | yes | yes | **Built** (wraps DroneSecurity), **verified** on its IQ captures |
-| RF spectrum classifier | ◐ | ◐ | ◐ (control + video links) | ○ | ○ | bearing only with a DF array | no | **Not built**: no usable training data reachable (see RESULTS) |
-| Camera + AI (visible) | ◐ | ◐ | ◐ | ◐ | ◐ (flies low: aim cameras along low approach routes) | bearing (+ range with 2 cameras) | no | **Built**, evaluated on held-out Halmstad videos |
-| Acoustic | ◐ | ◐ | ◐ | ◐ | ◐ | bearing only with an array | no | **Built**, evaluated; too many false alarms to stand alone |
+| FPV / RC radio-link detector (SDR, 2.4 GHz) | ◐ | ◐ | ◐ (control + video links) | ○ | ○ | bearing only with a directional antenna | says a pilot's radio is near, not where | **Built** (`rf/fhss.py`), tested on 24 held-out RC transmitters: finds 12; Bluetooth audio is a confuser (RESULTS § 8) |
+| Camera + AI (visible) | ◐ | ◐ | ◐ | ◐ | ◐ (flies low: aim cameras along low approach routes) | bearing; position when two sensors cross (RESULTS § 10) | no | **Built**, evaluated on held-out Halmstad videos |
+| Acoustic | ◐ | ◐ | ◐ | ◐ | ◐ | bearing with an array (`AcousticArrayDetector`, simulated accuracy in RESULTS § 9) | no | **Built**, evaluated; too many false alarms to stand alone |
 | Radar | ● | ● | ● | ● | ● | yes | no | Input and fusion rules built (`dronedetect/radar/`, `POST /api/radar/plots`); not tested on a real radar |
 
 Main points:
@@ -77,8 +77,14 @@ Main points:
 | Level | Raised when |
 |---|---|
 | INFO | Cooperative drone (RID/DroneID) seen, but outside the warning radius (default 1,000 m) |
-| WARNING | Cooperative drone inside the warning radius · any camera detection · any acoustic detection · cooperative ID with no drone position fix · radar track inside the warning radius (or inside the zone but not yet held 3 s / not classified as a drone) |
+| WARNING | Cooperative drone inside the warning radius · any camera detection · any acoustic detection · any drone-like radio link (FPV/RC control or video) · cooperative ID with no drone position fix · radar track inside the warning radius (or inside the zone but not yet held 3 s / not classified as a drone) |
 | ALERT | Cooperative drone **inside the protected zone** polygon · drone declares emergency within the radius · camera track sustained ≥ 3 s with ≥ 60 % hit rate · radar track the radar classifies as a drone, held ≥ 3 s inside the zone · **two independent sensor types** on the same track within 10 s |
+
+The FPV radio detector (`rf_spectrum`) alone can never cause an ALERT either: Bluetooth
+audio links hop in the same way (docs/RESULTS.md § 8). Without a bearing it does not count as
+an independent sensor for the two-sensor ALERT rule, because an omni receiver's hit joins
+whatever other track is nearby; with a directional antenna whose bearing matched the track, it
+counts.
 
 The acoustic sensor alone can never cause an ALERT. That rule follows from its measured
 false-alarm rate (see RESULTS).

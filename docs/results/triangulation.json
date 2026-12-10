@@ -1,0 +1,414 @@
+{
+ "protocol": "Position from two bearings: how accurate, by distance and sensor pair (simulation).\n\nEverything here is simulated and labelled as such. Two sensors stand BASELINE_M apart. A\ndrone is placed at a random direction (uniform over the half-plane in front of the pair) and a\ngiven distance from the midpoint. Each sensor reports a bearing with an error drawn from that\nsensor type's error model; fusion/geo.intersect_bearings intersects them (the same call the\nfusion engine makes). One pair of rays, no Kalman smoothing over time, so this is the\nsingle-update error; the engine's filter averages several updates.\n\nBearing error models\n  camera:     Gaussian, sigma 1.0 deg (pinhole bearing plus mounting; assumed, not measured)\n  microphone: taken from docs/results/acoustic_doa.json, 4-mic 35 cm array, imperfect array\n              at 0 dB: with probability (1 - within_10deg) a uniform outlier over 360 deg,\n              otherwise Gaussian with sigma = rms_of_errors_within_30deg; plus a 1.0 deg\n              Gaussian mounting error (assumed).\nGrid: distances 100, 200, 400, 800, 1500 m; baselines 50, 150, 300 m; pairs camera-camera,\ncamera-microphone, microphone-microphone; 4000 draws each, seed 0.\nReported per cell: share of draws that give a position (intersect_bearings refuses rays that\nare near-parallel, behind a sensor or beyond 3 km), and median and 90th percentile of the\nposition error among those.\nOutput: docs/results/triangulation.json",
+ "microphone_model": {
+  "sigma_deg": 2.5,
+  "outlier_p": 0.008000000000000007
+ },
+ "cells": [
+  {
+   "pair": "camera-camera",
+   "baseline_m": 50,
+   "distance_m": 100,
+   "draws": 4000,
+   "share_with_position": 0.874,
+   "median_error_m": 4.7,
+   "p90_error_m": 12.2
+  },
+  {
+   "pair": "camera-camera",
+   "baseline_m": 50,
+   "distance_m": 200,
+   "draws": 4000,
+   "share_with_position": 0.569,
+   "median_error_m": 14.5,
+   "p90_error_m": 35.0
+  },
+  {
+   "pair": "camera-camera",
+   "baseline_m": 50,
+   "distance_m": 400,
+   "draws": 4000,
+   "share_with_position": 0.006,
+   "median_error_m": 136.3,
+   "p90_error_m": 154.7
+  },
+  {
+   "pair": "camera-camera",
+   "baseline_m": 50,
+   "distance_m": 800,
+   "draws": 4000,
+   "share_with_position": 0.0,
+   "median_error_m": null,
+   "p90_error_m": null
+  },
+  {
+   "pair": "camera-camera",
+   "baseline_m": 50,
+   "distance_m": 1500,
+   "draws": 4000,
+   "share_with_position": 0.0,
+   "median_error_m": null,
+   "p90_error_m": null
+  },
+  {
+   "pair": "camera-camera",
+   "baseline_m": 150,
+   "distance_m": 100,
+   "draws": 4000,
+   "share_with_position": 1.0,
+   "median_error_m": 2.6,
+   "p90_error_m": 5.6
+  },
+  {
+   "pair": "camera-camera",
+   "baseline_m": 150,
+   "distance_m": 200,
+   "draws": 4000,
+   "share_with_position": 0.978,
+   "median_error_m": 7.2,
+   "p90_error_m": 18.7
+  },
+  {
+   "pair": "camera-camera",
+   "baseline_m": 150,
+   "distance_m": 400,
+   "draws": 4000,
+   "share_with_position": 0.783,
+   "median_error_m": 22.6,
+   "p90_error_m": 58.4
+  },
+  {
+   "pair": "camera-camera",
+   "baseline_m": 150,
+   "distance_m": 800,
+   "draws": 4000,
+   "share_with_position": 0.238,
+   "median_error_m": 72.7,
+   "p90_error_m": 171.8
+  },
+  {
+   "pair": "camera-camera",
+   "baseline_m": 150,
+   "distance_m": 1500,
+   "draws": 4000,
+   "share_with_position": 0.0,
+   "median_error_m": 722.1,
+   "p90_error_m": 722.1
+  },
+  {
+   "pair": "camera-camera",
+   "baseline_m": 300,
+   "distance_m": 100,
+   "draws": 4000,
+   "share_with_position": 1.0,
+   "median_error_m": 4.1,
+   "p90_error_m": 9.2
+  },
+  {
+   "pair": "camera-camera",
+   "baseline_m": 300,
+   "distance_m": 200,
+   "draws": 4000,
+   "share_with_position": 1.0,
+   "median_error_m": 5.2,
+   "p90_error_m": 11.2
+  },
+  {
+   "pair": "camera-camera",
+   "baseline_m": 300,
+   "distance_m": 400,
+   "draws": 4000,
+   "share_with_position": 0.979,
+   "median_error_m": 14.3,
+   "p90_error_m": 38.3
+  },
+  {
+   "pair": "camera-camera",
+   "baseline_m": 300,
+   "distance_m": 800,
+   "draws": 4000,
+   "share_with_position": 0.789,
+   "median_error_m": 46.2,
+   "p90_error_m": 118.0
+  },
+  {
+   "pair": "camera-camera",
+   "baseline_m": 300,
+   "distance_m": 1500,
+   "draws": 4000,
+   "share_with_position": 0.336,
+   "median_error_m": 116.6,
+   "p90_error_m": 278.2
+  },
+  {
+   "pair": "camera-microphone",
+   "baseline_m": 50,
+   "distance_m": 100,
+   "draws": 4000,
+   "share_with_position": 0.876,
+   "median_error_m": 9.4,
+   "p90_error_m": 24.7
+  },
+  {
+   "pair": "camera-microphone",
+   "baseline_m": 50,
+   "distance_m": 200,
+   "draws": 4000,
+   "share_with_position": 0.534,
+   "median_error_m": 28.6,
+   "p90_error_m": 62.3
+  },
+  {
+   "pair": "camera-microphone",
+   "baseline_m": 50,
+   "distance_m": 400,
+   "draws": 4000,
+   "share_with_position": 0.071,
+   "median_error_m": 169.8,
+   "p90_error_m": 224.2
+  },
+  {
+   "pair": "camera-microphone",
+   "baseline_m": 50,
+   "distance_m": 800,
+   "draws": 4000,
+   "share_with_position": 0.008,
+   "median_error_m": 570.5,
+   "p90_error_m": 752.1
+  },
+  {
+   "pair": "camera-microphone",
+   "baseline_m": 50,
+   "distance_m": 1500,
+   "draws": 4000,
+   "share_with_position": 0.003,
+   "median_error_m": 1405.2,
+   "p90_error_m": 1501.0
+  },
+  {
+   "pair": "camera-microphone",
+   "baseline_m": 150,
+   "distance_m": 100,
+   "draws": 4000,
+   "share_with_position": 0.994,
+   "median_error_m": 4.6,
+   "p90_error_m": 11.4
+  },
+  {
+   "pair": "camera-microphone",
+   "baseline_m": 150,
+   "distance_m": 200,
+   "draws": 4000,
+   "share_with_position": 0.959,
+   "median_error_m": 14.5,
+   "p90_error_m": 37.6
+  },
+  {
+   "pair": "camera-microphone",
+   "baseline_m": 150,
+   "distance_m": 400,
+   "draws": 4000,
+   "share_with_position": 0.782,
+   "median_error_m": 46.5,
+   "p90_error_m": 119.9
+  },
+  {
+   "pair": "camera-microphone",
+   "baseline_m": 150,
+   "distance_m": 800,
+   "draws": 4000,
+   "share_with_position": 0.291,
+   "median_error_m": 155.0,
+   "p90_error_m": 315.7
+  },
+  {
+   "pair": "camera-microphone",
+   "baseline_m": 150,
+   "distance_m": 1500,
+   "draws": 4000,
+   "share_with_position": 0.032,
+   "median_error_m": 795.3,
+   "p90_error_m": 1143.2
+  },
+  {
+   "pair": "camera-microphone",
+   "baseline_m": 300,
+   "distance_m": 100,
+   "draws": 4000,
+   "share_with_position": 0.994,
+   "median_error_m": 7.2,
+   "p90_error_m": 18.1
+  },
+  {
+   "pair": "camera-microphone",
+   "baseline_m": 300,
+   "distance_m": 200,
+   "draws": 4000,
+   "share_with_position": 0.995,
+   "median_error_m": 9.4,
+   "p90_error_m": 22.5
+  },
+  {
+   "pair": "camera-microphone",
+   "baseline_m": 300,
+   "distance_m": 400,
+   "draws": 4000,
+   "share_with_position": 0.965,
+   "median_error_m": 28.7,
+   "p90_error_m": 76.0
+  },
+  {
+   "pair": "camera-microphone",
+   "baseline_m": 300,
+   "distance_m": 800,
+   "draws": 4000,
+   "share_with_position": 0.779,
+   "median_error_m": 91.7,
+   "p90_error_m": 240.4
+  },
+  {
+   "pair": "camera-microphone",
+   "baseline_m": 300,
+   "distance_m": 1500,
+   "draws": 4000,
+   "share_with_position": 0.331,
+   "median_error_m": 250.6,
+   "p90_error_m": 545.6
+  },
+  {
+   "pair": "microphone-microphone",
+   "baseline_m": 50,
+   "distance_m": 100,
+   "draws": 4000,
+   "share_with_position": 0.858,
+   "median_error_m": 12.9,
+   "p90_error_m": 33.6
+  },
+  {
+   "pair": "microphone-microphone",
+   "baseline_m": 50,
+   "distance_m": 200,
+   "draws": 4000,
+   "share_with_position": 0.516,
+   "median_error_m": 36.0,
+   "p90_error_m": 77.3
+  },
+  {
+   "pair": "microphone-microphone",
+   "baseline_m": 50,
+   "distance_m": 400,
+   "draws": 4000,
+   "share_with_position": 0.122,
+   "median_error_m": 189.7,
+   "p90_error_m": 254.9
+  },
+  {
+   "pair": "microphone-microphone",
+   "baseline_m": 50,
+   "distance_m": 800,
+   "draws": 4000,
+   "share_with_position": 0.031,
+   "median_error_m": 598.8,
+   "p90_error_m": 740.6
+  },
+  {
+   "pair": "microphone-microphone",
+   "baseline_m": 50,
+   "distance_m": 1500,
+   "draws": 4000,
+   "share_with_position": 0.015,
+   "median_error_m": 1317.1,
+   "p90_error_m": 1478.1
+  },
+  {
+   "pair": "microphone-microphone",
+   "baseline_m": 150,
+   "distance_m": 100,
+   "draws": 4000,
+   "share_with_position": 0.991,
+   "median_error_m": 7.3,
+   "p90_error_m": 15.4
+  },
+  {
+   "pair": "microphone-microphone",
+   "baseline_m": 150,
+   "distance_m": 200,
+   "draws": 4000,
+   "share_with_position": 0.952,
+   "median_error_m": 19.1,
+   "p90_error_m": 49.7
+  },
+  {
+   "pair": "microphone-microphone",
+   "baseline_m": 150,
+   "distance_m": 400,
+   "draws": 4000,
+   "share_with_position": 0.766,
+   "median_error_m": 62.5,
+   "p90_error_m": 153.8
+  },
+  {
+   "pair": "microphone-microphone",
+   "baseline_m": 150,
+   "distance_m": 800,
+   "draws": 4000,
+   "share_with_position": 0.315,
+   "median_error_m": 216.0,
+   "p90_error_m": 415.3
+  },
+  {
+   "pair": "microphone-microphone",
+   "baseline_m": 150,
+   "distance_m": 1500,
+   "draws": 4000,
+   "share_with_position": 0.073,
+   "median_error_m": 874.8,
+   "p90_error_m": 1126.2
+  },
+  {
+   "pair": "microphone-microphone",
+   "baseline_m": 300,
+   "distance_m": 100,
+   "draws": 4000,
+   "share_with_position": 0.987,
+   "median_error_m": 10.9,
+   "p90_error_m": 24.4
+  },
+  {
+   "pair": "microphone-microphone",
+   "baseline_m": 300,
+   "distance_m": 200,
+   "draws": 4000,
+   "share_with_position": 0.988,
+   "median_error_m": 14.0,
+   "p90_error_m": 30.4
+  },
+  {
+   "pair": "microphone-microphone",
+   "baseline_m": 300,
+   "distance_m": 400,
+   "draws": 4000,
+   "share_with_position": 0.946,
+   "median_error_m": 39.3,
+   "p90_error_m": 101.2
+  },
+  {
+   "pair": "microphone-microphone",
+   "baseline_m": 300,
+   "distance_m": 800,
+   "draws": 4000,
+   "share_with_position": 0.77,
+   "median_error_m": 122.6,
+   "p90_error_m": 307.6
+  },
+  {
+   "pair": "microphone-microphone",
+   "baseline_m": 300,
+   "distance_m": 1500,
+   "draws": 4000,
+   "share_with_position": 0.354,
+   "median_error_m": 339.8,
+   "p90_error_m": 694.4
+  }
+ ]
+}

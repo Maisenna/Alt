@@ -65,8 +65,15 @@ class UltralyticsBackend:
 
 
 class CameraNode:
+    """keep_track_conf: once a tracker id has produced a detection at >= drone_conf, later
+    boxes on the same track are reported down to keep_track_conf. Small drones flicker
+    below the threshold for a frame or two; the tracker already ties those weak boxes to the
+    confirmed track (ByteTrack's second association stage), so they are kept instead of
+    dropped. None turns this off. The backend's own conf must be <= keep_track_conf."""
+
     def __init__(self, backend: Backend, sensor_id: str, heading_deg: float, hfov_deg: float,
-                 vfov_deg: float | None = None, drone_conf: float = 0.4, tilt_deg: float = 0.0):
+                 vfov_deg: float | None = None, drone_conf: float = 0.4, tilt_deg: float = 0.0,
+                 keep_track_conf: float | None = None):
         self.backend = backend
         self.sensor_id = sensor_id
         self.heading = heading_deg
@@ -74,13 +81,30 @@ class CameraNode:
         self.vfov = vfov_deg
         self.tilt = tilt_deg
         self.drone_conf = drone_conf
+        self.keep_track_conf = keep_track_conf
+        self._confirmed: set[int] = set()
+
+    def reset(self):
+        self._confirmed.clear()
+        if hasattr(self.backend, "reset"):
+            self.backend.reset()
+
+    def _accept(self, b: Box) -> bool:
+        if b.cls != "drone":
+            return False
+        if b.conf >= self.drone_conf:
+            if b.track_id is not None:
+                self._confirmed.add(b.track_id)
+            return True
+        return (self.keep_track_conf is not None and b.track_id is not None
+                and b.track_id in self._confirmed and b.conf >= self.keep_track_conf)
 
     def process(self, frame: np.ndarray, t: float) -> list[Detection]:
         h, w = frame.shape[:2]
         vfov = self.vfov if self.vfov else self.hfov * h / w
         out = []
         for b in self.backend.detect(frame):
-            if b.cls != "drone" or b.conf < self.drone_conf:
+            if not self._accept(b):
                 continue
             cx = (b.x1 + b.x2) / 2 / w
             cy = (b.y1 + b.y2) / 2 / h

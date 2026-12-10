@@ -73,7 +73,9 @@ detections with commercial C-UAS sensors. It is **not implemented** yet.
 | [Halmstad drone dataset](https://github.com/DroneDetectionThesis/Drone-detection-dataset) | 285 visible and 365 IR videos (drone, airplane, bird, helicopter), 90 audio clips (drone, helicopter, background), MATLAB labels | **CC0** (LICENSE file) | **Yes**: vision training/test (split by video), audio training |
 | [ESC-50](https://github.com/karolpiczak/esc-50) | 2,000 × 5 s environmental sounds, 50 classes, no drones | **CC BY-NC** (README badge; ESC-10 subset CC BY) | **Yes, evaluation only**: acoustic false alarms |
 | [DroneSecurity IQ samples](https://github.com/RUB-SysSec/DroneSecurity) | Raw IQ captures of DJI Mini 2 and Mavic Air 2 with the decoded ground truth in the README | AGPL-3.0 repo | **Yes**: DroneID check |
-| [DroneRF](https://data.mendeley.com/datasets/f4c2b4n755/1) | 227 RF segments of 3 drones + background, NI-USRP2943R, Qatar University; 3.75 GB | CC BY 4.0 | **No**: data.mendeley.com is blocked from this build environment |
+| [DroneRF](https://data.mendeley.com/datasets/f4c2b4n755/1) | 227 RF segments of 3 drones + background, NI-USRP2943R, Qatar University; 3.75 GB | CC BY 4.0 | **Yes, background only**: the 82 drone-free segments, read through the Hugging Face mirror [Goorm-AI-04/DroneRF](https://huggingface.co/datasets/Goorm-AI-04/DroneRF) (Mendeley is blocked here). False-alarm test for the FPV radio detector |
+| [RFUAV](https://huggingface.co/datasets/kitofrank/RFUAV) | Raw IQ, 100 MS/s, USRP X310, 37 devices: 31 RC transmitters (FrSky, FlySky, Futaba, RadioMaster, Jumper, SIYI, Skydroid, WFLY, YunZhuo, Radiolink, JR, Herelink, Devention) and 6 DJI/Autel drones | **Apache-2.0** | **Yes**: FPV radio detector development and test (first second of every pack) |
+| [DREGON](http://dregon.inria.fr/) | 8-mic array on a drone, with source directions | "personal, educational and academic use only" | **No**: non-commercial |
 | [KU Leuven / RMA Drone RF Dataset](https://rdr.kuleuven.be/dataset.xhtml?persistentId=doi:10.48804/HZRVNZ) | IQ at 100 MS/s, 2.44 GHz, USRP X310, anechoic chamber, 7 m | **CC BY-NC 4.0** | No: non-commercial, and lab-only |
 | [DroneRFa](https://www.scidb.cn/en/detail?dataSetId=34f0a91e8a544904998b8fdc44477380) | Large RF dataset, Zhejiang University | Not shown in the search result | No: licence unknown |
 | [DroneRF2025](https://ieee-dataport.org/documents/dronerf2025) | 6 UAV types + background | Not checked | No |
@@ -85,6 +87,12 @@ detections with commercial C-UAS sensors. It is **not implemented** yet.
 dataset that covers FPV control links (ExpressLRS, Crossfire) and analog video. Without
 one, the RF spectrum classifier for non-DJI drones cannot be trained or validated. It is
 **not built**.
+
+Papers used for the FPV radio detector and the microphone array (added in the second build round):
+* Kaplan et al. 2020, *FHSS-type drone controller detection at 2.4 GHz: an STFT approach*, [arXiv 2003.03614](https://arxiv.org/abs/2003.03614): burst detection plus hop timing, the basis of `rf/fhss.py`.
+* EchoHawk ([arXiv 2606.29589](https://arxiv.org/abs/2606.29589)): acoustic drone pipeline; warns that random splits of clips from the same recording session leak, which is why `eval_acoustic_v2.py` also uses block folds.
+* DiBiase 2000 (SRP-PHAT), the standard steered-response method used in `acoustic/doa.py`.
+* Drone-vs-Bird challenge reports (2025): small-object tricks (multi-scale inference, tiling, tracking to bridge missed frames); the tracking idea is tested in `eval_camera_keep.py`.
 
 ## 5. Open-source projects
 

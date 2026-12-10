@@ -1,0 +1,714 @@
+{
+ "chosen": {
+  "thr_db": 10.0,
+  "min_period_score": 0.95,
+  "min_freqs": 3,
+  "min_presence": 0.5
+ },
+ "grid": [
+  {
+   "params": {
+    "thr_db": 8.0,
+    "min_period_score": 0.7,
+    "min_freqs": 3,
+    "min_presence": 0.5
+   },
+   "bg_fhss": 16,
+   "bg_windows": 21,
+   "controllers_detected": 6,
+   "controllers": 7,
+   "window_rate": 0.8,
+   "per_device": {
+    "DEVENTION DEVO": [
+     5,
+     5
+    ],
+    "FLYSKY FS I6X": [
+     5,
+     5
+    ],
+    "FRSKY X14": [
+     5,
+     5
+    ],
+    "FUTABA T14SG": [
+     3,
+     10
+    ],
+    "RadioMaster TX16S": [
+     3,
+     5
+    ],
+    "SIYI MK15": [
+     10,
+     10
+    ],
+    "YUNZHUO H16": [
+     9,
+     10
+    ]
+   }
+  },
+  {
+   "params": {
+    "thr_db": 8.0,
+    "min_period_score": 0.7,
+    "min_freqs": 3,
+    "min_presence": 0.85
+   },
+   "bg_fhss": 8,
+   "bg_windows": 21,
+   "controllers_detected": 6,
+   "controllers": 7,
+   "window_rate": 0.78,
+   "per_device": {
+    "DEVENTION DEVO": [
+     5,
+     5
+    ],
+    "FLYSKY FS I6X": [
+     5,
+     5
+    ],
+    "FRSKY X14": [
+     5,
+     5
+    ],
+    "FUTABA T14SG": [
+     3,
+     10
+    ],
+    "RadioMaster TX16S": [
+     3,
+     5
+    ],
+    "SIYI MK15": [
+     10,
+     10
+    ],
+    "YUNZHUO H16": [
+     8,
+     10
+    ]
+   }
+  },
+  {
+   "params": {
+    "thr_db": 8.0,
+    "min_period_score": 0.8,
+    "min_freqs": 3,
+    "min_presence": 0.5
+   },
+   "bg_fhss": 8,
+   "bg_windows": 21,
+   "controllers_detected": 5,
+   "controllers": 7,
+   "window_rate": 0.64,
+   "per_device": {
+    "DEVENTION DEVO": [
+     5,
+     5
+    ],
+    "FLYSKY FS I6X": [
+     5,
+     5
+    ],
+    "FRSKY X14": [
+     5,
+     5
+    ],
+    "FUTABA T14SG": [
+     2,
+     10
+    ],
+    "RadioMaster TX16S": [
+     3,
+     5
+    ],
+    "SIYI MK15": [
+     8,
+     10
+    ],
+    "YUNZHUO H16": [
+     4,
+     10
+    ]
+   }
+  },
+  {
+   "params": {
+    "thr_db": 8.0,
+    "min_period_score": 0.8,
+    "min_freqs": 3,
+    "min_presence": 0.85
+   },
+   "bg_fhss": 1,
+   "bg_windows": 21,
+   "controllers_detected": 5,
+   "controllers": 7,
+   "window_rate": 0.62,
+   "per_device": {
+    "DEVENTION DEVO": [
+     5,
+     5
+    ],
+    "FLYSKY FS I6X": [
+     5,
+     5
+    ],
+    "FRSKY X14": [
+     5,
+     5
+    ],
+    "FUTABA T14SG": [
+     2,
+     10
+    ],
+    "RadioMaster TX16S": [
+     3,
+     5
+    ],
+    "SIYI MK15": [
+     8,
+     10
+    ],
+    "YUNZHUO H16": [
+     3,
+     10
+    ]
+   }
+  },
+  {
+   "params": {
+    "thr_db": 8.0,
+    "min_period_score": 0.9,
+    "min_freqs": 3,
+    "min_presence": 0.5
+   },
+   "bg_fhss": 1,
+   "bg_windows": 21,
+   "controllers_detected": 4,
+   "controllers": 7,
+   "window_rate": 0.42,
+   "per_device": {
+    "DEVENTION DEVO": [
+     5,
+     5
+    ],
+    "FLYSKY FS I6X": [
+     5,
+     5
+    ],
+    "FRSKY X14": [
+     5,
+     5
+    ],
+    "FUTABA T14SG": [
+     1,
+     10
+    ],
+    "RadioMaster TX16S": [
+     3,
+     5
+    ],
+    "SIYI MK15": [
+     2,
+     10
+    ],
+    "YUNZHUO H16": [
+     0,
+     10
+    ]
+   }
+  },
+  {
+   "params": {
+    "thr_db": 8.0,
+    "min_period_score": 0.9,
+    "min_freqs": 3,
+    "min_presence": 0.85
+   },
+   "bg_fhss": 1,
+   "bg_windows": 21,
+   "controllers_detected": 4,
+   "controllers": 7,
+   "window_rate": 0.42,
+   "per_device": {
+    "DEVENTION DEVO": [
+     5,
+     5
+    ],
+    "FLYSKY FS I6X": [
+     5,
+     5
+    ],
+    "FRSKY X14": [
+     5,
+     5
+    ],
+    "FUTABA T14SG": [
+     1,
+     10
+    ],
+    "RadioMaster TX16S": [
+     3,
+     5
+    ],
+    "SIYI MK15": [
+     2,
+     10
+    ],
+    "YUNZHUO H16": [
+     0,
+     10
+    ]
+   }
+  },
+  {
+   "params": {
+    "thr_db": 8.0,
+    "min_period_score": 0.95,
+    "min_freqs": 3,
+    "min_presence": 0.5
+   },
+   "bg_fhss": 0,
+   "bg_windows": 21,
+   "controllers_detected": 4,
+   "controllers": 7,
+   "window_rate": 0.38,
+   "per_device": {
+    "DEVENTION DEVO": [
+     5,
+     5
+    ],
+    "FLYSKY FS I6X": [
+     5,
+     5
+    ],
+    "FRSKY X14": [
+     5,
+     5
+    ],
+    "FUTABA T14SG": [
+     1,
+     10
+    ],
+    "RadioMaster TX16S": [
+     3,
+     5
+    ],
+    "SIYI MK15": [
+     0,
+     10
+    ],
+    "YUNZHUO H16": [
+     0,
+     10
+    ]
+   }
+  },
+  {
+   "params": {
+    "thr_db": 8.0,
+    "min_period_score": 0.95,
+    "min_freqs": 3,
+    "min_presence": 0.85
+   },
+   "bg_fhss": 0,
+   "bg_windows": 21,
+   "controllers_detected": 4,
+   "controllers": 7,
+   "window_rate": 0.38,
+   "per_device": {
+    "DEVENTION DEVO": [
+     5,
+     5
+    ],
+    "FLYSKY FS I6X": [
+     5,
+     5
+    ],
+    "FRSKY X14": [
+     5,
+     5
+    ],
+    "FUTABA T14SG": [
+     1,
+     10
+    ],
+    "RadioMaster TX16S": [
+     3,
+     5
+    ],
+    "SIYI MK15": [
+     0,
+     10
+    ],
+    "YUNZHUO H16": [
+     0,
+     10
+    ]
+   }
+  },
+  {
+   "params": {
+    "thr_db": 10.0,
+    "min_period_score": 0.7,
+    "min_freqs": 3,
+    "min_presence": 0.5
+   },
+   "bg_fhss": 17,
+   "bg_windows": 21,
+   "controllers_detected": 7,
+   "controllers": 7,
+   "window_rate": 0.84,
+   "per_device": {
+    "DEVENTION DEVO": [
+     5,
+     5
+    ],
+    "FLYSKY FS I6X": [
+     5,
+     5
+    ],
+    "FRSKY X14": [
+     5,
+     5
+    ],
+    "FUTABA T14SG": [
+     5,
+     10
+    ],
+    "RadioMaster TX16S": [
+     5,
+     5
+    ],
+    "SIYI MK15": [
+     9,
+     10
+    ],
+    "YUNZHUO H16": [
+     8,
+     10
+    ]
+   }
+  },
+  {
+   "params": {
+    "thr_db": 10.0,
+    "min_period_score": 0.7,
+    "min_freqs": 3,
+    "min_presence": 0.85
+   },
+   "bg_fhss": 9,
+   "bg_windows": 21,
+   "controllers_detected": 6,
+   "controllers": 7,
+   "window_rate": 0.72,
+   "per_device": {
+    "DEVENTION DEVO": [
+     5,
+     5
+    ],
+    "FLYSKY FS I6X": [
+     5,
+     5
+    ],
+    "FRSKY X14": [
+     5,
+     5
+    ],
+    "FUTABA T14SG": [
+     3,
+     10
+    ],
+    "RadioMaster TX16S": [
+     5,
+     5
+    ],
+    "SIYI MK15": [
+     6,
+     10
+    ],
+    "YUNZHUO H16": [
+     7,
+     10
+    ]
+   }
+  },
+  {
+   "params": {
+    "thr_db": 10.0,
+    "min_period_score": 0.8,
+    "min_freqs": 3,
+    "min_presence": 0.5
+   },
+   "bg_fhss": 14,
+   "bg_windows": 21,
+   "controllers_detected": 5,
+   "controllers": 7,
+   "window_rate": 0.64,
+   "per_device": {
+    "DEVENTION DEVO": [
+     5,
+     5
+    ],
+    "FLYSKY FS I6X": [
+     5,
+     5
+    ],
+    "FRSKY X14": [
+     5,
+     5
+    ],
+    "FUTABA T14SG": [
+     2,
+     10
+    ],
+    "RadioMaster TX16S": [
+     5,
+     5
+    ],
+    "SIYI MK15": [
+     4,
+     10
+    ],
+    "YUNZHUO H16": [
+     6,
+     10
+    ]
+   }
+  },
+  {
+   "params": {
+    "thr_db": 10.0,
+    "min_period_score": 0.8,
+    "min_freqs": 3,
+    "min_presence": 0.85
+   },
+   "bg_fhss": 6,
+   "bg_windows": 21,
+   "controllers_detected": 5,
+   "controllers": 7,
+   "window_rate": 0.56,
+   "per_device": {
+    "DEVENTION DEVO": [
+     5,
+     5
+    ],
+    "FLYSKY FS I6X": [
+     5,
+     5
+    ],
+    "FRSKY X14": [
+     5,
+     5
+    ],
+    "FUTABA T14SG": [
+     0,
+     10
+    ],
+    "RadioMaster TX16S": [
+     5,
+     5
+    ],
+    "SIYI MK15": [
+     3,
+     10
+    ],
+    "YUNZHUO H16": [
+     5,
+     10
+    ]
+   }
+  },
+  {
+   "params": {
+    "thr_db": 10.0,
+    "min_period_score": 0.9,
+    "min_freqs": 3,
+    "min_presence": 0.5
+   },
+   "bg_fhss": 1,
+   "bg_windows": 21,
+   "controllers_detected": 4,
+   "controllers": 7,
+   "window_rate": 0.44,
+   "per_device": {
+    "DEVENTION DEVO": [
+     5,
+     5
+    ],
+    "FLYSKY FS I6X": [
+     5,
+     5
+    ],
+    "FRSKY X14": [
+     5,
+     5
+    ],
+    "FUTABA T14SG": [
+     1,
+     10
+    ],
+    "RadioMaster TX16S": [
+     5,
+     5
+    ],
+    "SIYI MK15": [
+     1,
+     10
+    ],
+    "YUNZHUO H16": [
+     0,
+     10
+    ]
+   }
+  },
+  {
+   "params": {
+    "thr_db": 10.0,
+    "min_period_score": 0.9,
+    "min_freqs": 3,
+    "min_presence": 0.85
+   },
+   "bg_fhss": 1,
+   "bg_windows": 21,
+   "controllers_detected": 4,
+   "controllers": 7,
+   "window_rate": 0.42,
+   "per_device": {
+    "DEVENTION DEVO": [
+     5,
+     5
+    ],
+    "FLYSKY FS I6X": [
+     5,
+     5
+    ],
+    "FRSKY X14": [
+     5,
+     5
+    ],
+    "FUTABA T14SG": [
+     0,
+     10
+    ],
+    "RadioMaster TX16S": [
+     5,
+     5
+    ],
+    "SIYI MK15": [
+     1,
+     10
+    ],
+    "YUNZHUO H16": [
+     0,
+     10
+    ]
+   }
+  },
+  {
+   "params": {
+    "thr_db": 10.0,
+    "min_period_score": 0.95,
+    "min_freqs": 3,
+    "min_presence": 0.5
+   },
+   "bg_fhss": 0,
+   "bg_windows": 21,
+   "controllers_detected": 4,
+   "controllers": 7,
+   "window_rate": 0.42,
+   "per_device": {
+    "DEVENTION DEVO": [
+     5,
+     5
+    ],
+    "FLYSKY FS I6X": [
+     5,
+     5
+    ],
+    "FRSKY X14": [
+     5,
+     5
+    ],
+    "FUTABA T14SG": [
+     1,
+     10
+    ],
+    "RadioMaster TX16S": [
+     5,
+     5
+    ],
+    "SIYI MK15": [
+     0,
+     10
+    ],
+    "YUNZHUO H16": [
+     0,
+     10
+    ]
+   }
+  },
+  {
+   "params": {
+    "thr_db": 10.0,
+    "min_period_score": 0.95,
+    "min_freqs": 3,
+    "min_presence": 0.85
+   },
+   "bg_fhss": 0,
+   "bg_windows": 21,
+   "controllers_detected": 4,
+   "controllers": 7,
+   "window_rate": 0.4,
+   "per_device": {
+    "DEVENTION DEVO": [
+     5,
+     5
+    ],
+    "FLYSKY FS I6X": [
+     5,
+     5
+    ],
+    "FRSKY X14": [
+     5,
+     5
+    ],
+    "FUTABA T14SG": [
+     0,
+     10
+    ],
+    "RadioMaster TX16S": [
+     5,
+     5
+    ],
+    "SIYI MK15": [
+     0,
+     10
+    ],
+    "YUNZHUO H16": [
+     0,
+     10
+    ]
+   }
+  }
+ ],
+ "dev_drones": {
+  "DJI MINI3": {
+   "windows": 5,
+   "fhss_windows": 0,
+   "video_windows": 0,
+   "any_windows": 0,
+   "detected": false
+  },
+  "DAUTEL EVO NANO": {
+   "windows": 5,
+   "fhss_windows": 0,
+   "video_windows": 0,
+   "any_windows": 0,
+   "detected": false
+  }
+ }
+}

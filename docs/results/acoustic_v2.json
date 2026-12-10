@@ -1,0 +1,81 @@
+{
+  "protocol": "Acoustic detector v2: rotor-line features, and a check for session leakage.\n\nProtocol (written before the run; same data, model family and alarm rule as eval_acoustic.py):\n  * Features: v1 (log-mel, comb, flatness, centroid, RMS) plus 4 rotor-line features\n    (dronedetect/acoustic/features.py, window_features_v2).\n  * Model: histogram gradient boosting with the same input gate as v1.\n  * Two cross-validation schemes on the 90 Halmstad clips (CC0):\n      random  - stratified 5-fold over clips, shuffled (what eval_acoustic.py does)\n      blocks  - 5 folds of consecutive clip numbers per class (clips 1-6, 7-12, ...).\n    Clips cut from one long recording sit next to each other, so random folds can put\n    neighbours from the same session in train and test, which inflates scores (EchoHawk,\n    arXiv 2606.29589). Block folds reduce that leakage. Halmstad does not publish session\n    ids, so blocks are a proxy, not a guarantee.\n  * Threshold: chosen on the BLOCK scheme's out-of-fold negatives, window false-alarm rate\n    <= 2 %, never below 0.5. The final model (all 90 clips) runs once on ESC-50 at that\n    threshold. ESC-50 (CC BY-NC) is evaluation only.\n  * v1 is re-run under the block scheme too, so v1 and v2 compare like for like.\nOutput: docs/results/acoustic_v2.json (acoustic.json from v1 is left as it was).",
+  "v1_random": {
+    "window_auc": 0.9623,
+    "threshold": 0.8773311158884217,
+    "drone_clips_detected": "29/30",
+    "drone_window_alarm_rate": 0.6684210526315789,
+    "median_time_to_first_alarm_s": 2.0,
+    "false_alarms": 2,
+    "negative_hours": 0.16666666666666666,
+    "false_alarms_per_hour": 12.0
+  },
+  "v1_blocks": {
+    "window_auc": 0.8866,
+    "threshold": 0.9635867638561497,
+    "drone_clips_detected": "25/30",
+    "drone_window_alarm_rate": 0.45087719298245615,
+    "median_time_to_first_alarm_s": 2.5,
+    "false_alarms": 2,
+    "negative_hours": 0.16666666666666666,
+    "false_alarms_per_hour": 12.0
+  },
+  "v1_esc50_at_blocks_threshold": {
+    "drone_clips_detected": "0/0",
+    "drone_window_alarm_rate": 0.0,
+    "median_time_to_first_alarm_s": null,
+    "false_alarms": 141,
+    "negative_hours": 2.7777777777777777,
+    "false_alarms_per_hour": 50.760000000000005,
+    "clips_with_alarm": 141,
+    "worst_categories (clips alarmed of 40)": {
+      "rain": 19,
+      "brushing_teeth": 18,
+      "chainsaw": 14,
+      "vacuum_cleaner": 13,
+      "toilet_flush": 12,
+      "clock_alarm": 7,
+      "engine": 6,
+      "siren": 5
+    }
+  },
+  "v2_random": {
+    "window_auc": 0.9685,
+    "threshold": 0.928373297496082,
+    "drone_clips_detected": "29/30",
+    "drone_window_alarm_rate": 0.6526315789473685,
+    "median_time_to_first_alarm_s": 2.0,
+    "false_alarms": 3,
+    "negative_hours": 0.16666666666666666,
+    "false_alarms_per_hour": 18.0
+  },
+  "v2_blocks": {
+    "window_auc": 0.945,
+    "threshold": 0.9661489779616932,
+    "drone_clips_detected": "26/30",
+    "drone_window_alarm_rate": 0.4842105263157895,
+    "median_time_to_first_alarm_s": 2.5,
+    "false_alarms": 2,
+    "negative_hours": 0.16666666666666666,
+    "false_alarms_per_hour": 12.0
+  },
+  "v2_esc50_at_blocks_threshold": {
+    "drone_clips_detected": "0/0",
+    "drone_window_alarm_rate": 0.0,
+    "median_time_to_first_alarm_s": null,
+    "false_alarms": 366,
+    "negative_hours": 2.7777777777777777,
+    "false_alarms_per_hour": 131.76,
+    "clips_with_alarm": 362,
+    "worst_categories (clips alarmed of 40)": {
+      "glass_breaking": 28,
+      "door_wood_knock": 23,
+      "sneezing": 22,
+      "rooster": 19,
+      "can_opening": 18,
+      "coughing": 18,
+      "car_horn": 17,
+      "brushing_teeth": 16
+    }
+  }
+}

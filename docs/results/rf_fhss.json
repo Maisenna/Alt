@@ -1,0 +1,293 @@
+{
+ "protocol": "scripts/eval_rf_fhss.py docstring (pre-registered)",
+ "settings": {
+  "thr_db": 10.0,
+  "min_period_score": 0.95,
+  "min_freqs": 3,
+  "min_presence": 0.5
+ },
+ "data": {
+  "rfuav": "kitofrank/RFUAV, Apache-2.0, first second of each pack",
+  "dronerf_background": "DroneRF (CC BY 4.0) background segments via HF mirror Goorm-AI-04/DroneRF; frequency scale assumed (real-valued 40 MS/s)"
+ },
+ "test_controllers": {
+  "n": 24,
+  "missing_data": [],
+  "detected": 12,
+  "detected_share": 0.5,
+  "detected_share_ci95": [
+   0.3143,
+   0.6857
+  ],
+  "window_rate": 0.3931,
+  "windows": 145,
+  "per_device": {
+   "FLYSKY EL 18": {
+    "windows": 5,
+    "fhss_windows": 5,
+    "video_windows": 0,
+    "any_windows": 5,
+    "detected": true
+   },
+   "FLYSKY NV 14": {
+    "windows": 5,
+    "fhss_windows": 5,
+    "video_windows": 0,
+    "any_windows": 5,
+    "detected": true
+   },
+   "FRSKY X20R": {
+    "windows": 5,
+    "fhss_windows": 3,
+    "video_windows": 0,
+    "any_windows": 3,
+    "detected": true
+   },
+   "FRSKY X9DP2019": {
+    "windows": 5,
+    "fhss_windows": 4,
+    "video_windows": 0,
+    "any_windows": 4,
+    "detected": true
+   },
+   "FUTABA T10J": {
+    "windows": 5,
+    "fhss_windows": 5,
+    "video_windows": 0,
+    "any_windows": 5,
+    "detected": true
+   },
+   "FUTABA T16IZ": {
+    "windows": 5,
+    "fhss_windows": 0,
+    "video_windows": 0,
+    "any_windows": 0,
+    "detected": false
+   },
+   "FUTABA T18SZ": {
+    "windows": 5,
+    "fhss_windows": 5,
+    "video_windows": 0,
+    "any_windows": 5,
+    "detected": true
+   },
+   "Herelink Hx4": {
+    "windows": 10,
+    "fhss_windows": 0,
+    "video_windows": 0,
+    "any_windows": 0,
+    "detected": false
+   },
+   "JR PROPO XG14": {
+    "windows": 5,
+    "fhss_windows": 3,
+    "video_windows": 0,
+    "any_windows": 3,
+    "detected": true
+   },
+   "JR PROPO XG7": {
+    "windows": 5,
+    "fhss_windows": 0,
+    "video_windows": 0,
+    "any_windows": 0,
+    "detected": false
+   },
+   "JUMPER T14": {
+    "windows": 5,
+    "fhss_windows": 0,
+    "video_windows": 0,
+    "any_windows": 0,
+    "detected": false
+   },
+   "JUMPER TProV2": {
+    "windows": 5,
+    "fhss_windows": 4,
+    "video_windows": 0,
+    "any_windows": 4,
+    "detected": true
+   },
+   "RadioMaster BOXER": {
+    "windows": 5,
+    "fhss_windows": 0,
+    "video_windows": 2,
+    "any_windows": 2,
+    "detected": false
+   },
+   "Radiolink AT10 II": {
+    "windows": 5,
+    "fhss_windows": 0,
+    "video_windows": 0,
+    "any_windows": 0,
+    "detected": false
+   },
+   "Radiolink AT9S Pro": {
+    "windows": 5,
+    "fhss_windows": 0,
+    "video_windows": 0,
+    "any_windows": 0,
+    "detected": false
+   },
+   "SIYI FT24": {
+    "windows": 5,
+    "fhss_windows": 0,
+    "video_windows": 0,
+    "any_windows": 0,
+    "detected": false
+   },
+   "SIYI MK32": {
+    "windows": 15,
+    "fhss_windows": 2,
+    "video_windows": 0,
+    "any_windows": 2,
+    "detected": false
+   },
+   "SKYDROID H12": {
+    "windows": 5,
+    "fhss_windows": 5,
+    "video_windows": 0,
+    "any_windows": 5,
+    "detected": true
+   },
+   "SKYDROID T10": {
+    "windows": 5,
+    "fhss_windows": 3,
+    "video_windows": 0,
+    "any_windows": 3,
+    "detected": true
+   },
+   "WFLY ET10": {
+    "windows": 5,
+    "fhss_windows": 5,
+    "video_windows": 0,
+    "any_windows": 5,
+    "detected": true
+   },
+   "WFLY ET16S": {
+    "windows": 5,
+    "fhss_windows": 1,
+    "video_windows": 5,
+    "any_windows": 5,
+    "detected": false
+   },
+   "WFLY WFT09SII": {
+    "windows": 5,
+    "fhss_windows": 0,
+    "video_windows": 0,
+    "any_windows": 0,
+    "detected": false
+   },
+   "YUNZHUO H12": {
+    "windows": 10,
+    "fhss_windows": 0,
+    "video_windows": 0,
+    "any_windows": 0,
+    "detected": false
+   },
+   "YUNZHUO H30": {
+    "windows": 10,
+    "fhss_windows": 7,
+    "video_windows": 0,
+    "any_windows": 7,
+    "detected": true
+   }
+  }
+ },
+ "test_drones": {
+  "DJI AVATA2": {
+   "windows": 20,
+   "fhss_windows": 9,
+   "video_windows": 1,
+   "any_windows": 9,
+   "detected": false
+  },
+  "DJI FPV COMBO": {
+   "windows": 15,
+   "fhss_windows": 0,
+   "video_windows": 0,
+   "any_windows": 0,
+   "detected": false
+  },
+  "DJI MAVIC3 PRO": {
+   "windows": 10,
+   "fhss_windows": 0,
+   "video_windows": 0,
+   "any_windows": 0,
+   "detected": false
+  },
+  "DJI MINI4 PRO": {
+   "windows": 10,
+   "fhss_windows": 2,
+   "video_windows": 1,
+   "any_windows": 2,
+   "detected": false
+  }
+ },
+ "test_background": {
+  "windows": 61,
+  "fhss_windows": 1,
+  "video_windows": 0,
+  "fhss_rate_ci95": [
+   0.0029,
+   0.0872
+  ]
+ },
+ "criteria": {
+  "P1_controllers_detected_ge_90pct": false,
+  "P2_background_fhss_windows_le_1": true
+ },
+ "attenuation": {
+  "6dB": {
+   "detected": 13,
+   "of": 24,
+   "window_rate": 0.4621
+  },
+  "12dB": {
+   "detected": 14,
+   "of": 24,
+   "window_rate": 0.5034
+  },
+  "18dB": {
+   "detected": 13,
+   "of": 24,
+   "window_rate": 0.4759
+  }
+ },
+ "synthetic_bluetooth": {
+  "ble_interval_7.5ms": {
+   "windows": 5,
+   "fhss_windows": 1
+  },
+  "ble_interval_15ms": {
+   "windows": 5,
+   "fhss_windows": 0
+  },
+  "ble_interval_30ms": {
+   "windows": 5,
+   "fhss_windows": 1
+  },
+  "ble_interval_50ms": {
+   "windows": 5,
+   "fhss_windows": 0
+  },
+  "ble_interval_100ms": {
+   "windows": 5,
+   "fhss_windows": 0
+  },
+  "bt_classic_busy_dh1": {
+   "windows": 5,
+   "fhss_windows": 0
+  },
+  "bt_classic_audio_dh5": {
+   "windows": 5,
+   "fhss_windows": 5
+  },
+  "rc_fhss_reference": {
+   "windows": 5,
+   "fhss_windows": 5
+  }
+ },
+ "notes": [
+  "DJI AVATA2 pack 1 was viewed during development.",
+  "Synthetic Bluetooth results come from simplified models, not recordings."
+ ]
+}

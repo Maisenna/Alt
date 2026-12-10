@@ -14,7 +14,10 @@ standard or a paper.
 | 5 | Acoustic false alarms | ESC-50, 2.8 h with no drones | 79.9 alarm windows/h (gated model); 162.4/h without the gate | **FAIL** as a stand-alone alarm |
 | 6 | Camera detection | Held-out Halmstad videos; Svanström et al. 2020 visible-camera F1 0.7849 | Fixed threshold 0.5: drone F1 0.526. Threshold 0.30 chosen on the validation split: drone F1 **0.780** (precision 0.76, recall 0.80). Per video at 0.30: 28/29 drone videos reach WARNING, 16/29 reach ALERT; 1 of 42 bird/airplane/helicopter videos raises a WARNING and an ALERT (an airplane) | **FAIL**, narrowly (0.780 vs 0.785; different split and detector). The lower threshold traded one false ALERT on an airplane for recall |
 | 7 | Zero false ALERTs on drone-free data | Criterion from the task: zero false alarms over an hour of drone-free recordings | 0 ALERTs in 2.8 h of microphone + camera stream. The camera part has only 7 min of unique drone-free footage | **PASS** for the microphone hour; camera part too short to count as an hour |
-| — | RF classifier for non-DJI / FPV drones | — | Not built: no openly licensed outdoor RF dataset was reachable | **NOT DONE** |
+| 8 | FPV / RC radio-link detector | RFUAV (Apache-2.0), 24 held-out RC transmitters; DroneRF (CC BY 4.0) drone-free background, 61 held-out windows; criteria set by us before the test run | 12/24 transmitters found (P1 needed 22); 1/61 background windows flagged (P2 allowed 1) | **FAIL** on P1, **PASS** on P2 |
+| 9 | Bearing from a microphone array | Real drone audio (Halmstad) and real noise (ESC-50), simulated array | Median error 0.5–2.0°, 90th pct ≤ 4.3° with array imperfections at 0 dB; a loud second sound from elsewhere wins about a third of the time | **Simulation only**; no criterion |
+| 10 | Position from two bearings | Monte Carlo, error models from row 9 | Camera pair 150 m apart: median 7 m at 200 m, 23 m at 400 m; short baselines give no position at long range | **Simulation only**; no criterion |
+| 11 | Acoustic v2: rotor-line features, leakage check | Halmstad, random vs block folds; ESC-50 | Block folds lower v1's AUC from 0.962 to 0.887 (leakage was inflating it). v2 raises block AUC to 0.945, but **more than doubles false alarms on ESC-50** (131.8/h vs 50.8/h) | **Not adopted**; v1 stays |
 
 ## 1. Remote ID vs opendroneid-core-c
 
@@ -192,11 +195,141 @@ an hour or more of real site video with birds, flags, floodlights and aircraft.
 The 205 microphone WARNINGs are real noise for an operator: about one a minute on ESC-50.
 They are why the microphone is corroboration only.
 
+## 8. FPV / RC radio-link detector (`dronedetect/rf/fhss.py`)
+
+FPV and DIY drones send no Remote ID and no DroneID, but the pilot's remote control hops
+between narrow channels with a fixed packet rate. The detector finds bursts in a spectrogram,
+groups similar ones and checks that their start times follow one fixed period, use several
+frequencies and last through the window (after Kaplan et al. 2020). No training data needed.
+
+Protocol: `scripts/eval_rf_fhss.py` docstring, written before the test run, with one
+amendment before the test run (also in the docstring). Data: RFUAV, first second of every pack
+(Apache-2.0, 100 MS/s); DroneRF background (no drone; Wi-Fi, Bluetooth). Dev set: 7 RC
+transmitters, 2 drones, 21 background segments. Test set: 24 RC transmitters, 4 drones,
+61 background segments. Output: `docs/results/rf_fhss.json`.
+
+What tuning found (dev only): the background holds a narrowband emitter that hops every
+~10.25 ms, almost certainly Bluetooth. With the first grid, every setting flagged 4–21 of 21
+dev background windows. Only near-perfect timing (≥ 95 % of gaps a whole number of periods)
+gave zero; that setting found 4 of 7 dev transmitters. Chosen: threshold 10 dB, period score
+≥ 0.95, ≥ 3 frequencies, present in ≥ half the window.
+
+Test (run once):
+
+| | Result |
+|---|---|
+| RC transmitters found (≥ half of 0.2 s windows) | **12 / 24** (95 % CI 31–69 %); window rate 39 % |
+| Found | FlySky EL18, NV14; FrSky X20R, X9D+ 2019; Futaba T10J, T18SZ; JR XG14; Jumper T-Pro V2; Skydroid H12, T10; WFLY ET10; YunZhuo H30 |
+| Missed | Futaba T16IZ; Herelink Hx4; JR XG7; Jumper T14; RadioMaster Boxer; Radiolink AT10 II, AT9S Pro; SIYI FT24, MK32; WFLY ET16S, WFT09SII; YunZhuo H12 |
+| Drone-free background windows flagged | **1 / 61** (95 % CI 0.3–8.7 %) |
+| DJI drones (Avata 2, FPV Combo, Mavic 3 Pro, Mini 4 Pro) | none reaches half of its windows; Avata 2 9/20, Mini 4 Pro 2/10 |
+| Synthetic Bluetooth (5 windows each) | BLE 7.5 ms 1/5, 15 ms 0/5, 30 ms 1/5, 50 and 100 ms 0/5; Classic busy 0/5; **Classic audio streaming 5/5** |
+| Simulated attenuation 6 / 12 / 18 dB | 13 / 14 / 13 of 24 found: barely changes, so (within this simple attenuation model) the misses are about timing, not signal strength |
+
+**Verdict: FAIL on P1** (needed ≥ 22 of 24), **PASS on P2** (≤ 1 of 61). What it means:
+
+* The detector reliably finds transmitters with a strict timer (FlySky, FrSky, WFLY ET10,
+  Skydroid, Futaba T10J and T18SZ). Transmitters whose bursts are not strictly
+  periodic in a 0.2 s window (several SIYI, Herelink and RadioMaster links, some Futaba,
+  Radiolink) are missed. Catching them without catching Bluetooth needs more than timing,
+  for example demodulating the link's own packet format. That is not built.
+* **Bluetooth audio (headphones streaming music) looks the same to it** in the synthetic
+  test. In a stadium full of phones this will happen. That is why the fusion engine treats
+  this sensor as corroboration only: alone it gives at most WARNING, and without a bearing it
+  never counts towards ALERT (`fusion/engine.py`, THREAT_MODEL.md).
+* DJI's own links (OcuSync) are not what this looks for; DJI drones are covered by the
+  DroneID decoder (row 2).
+* Limits of the data: RFUAV captures are close-range and high-SNR, one second per pack. The
+  DroneRF background is real-valued at an assumed 40 MS/s, so its frequency axis is an
+  assumption (timing is not). During development, test segments L_22 and L_25 were printed
+  once by mistake, and DJI Avata 2 pack 1 was viewed; all stayed in the test set.
+
+Live use: `python -m dronedetect.rf.fhss_live` reads cf32 IQ from any SDR tool on stdin and
+posts `rf_spectrum` detections after 2 of 3 windows agree (that persistence rule was not part
+of the test). Not run on hardware.
+
+## 9. Bearing from a microphone array (`dronedetect/acoustic/doa.py`)
+
+SRP-PHAT over all microphone pairs, 200–4000 Hz, 2° azimuth grid. Real drone recordings
+(Halmstad DRONE clips) arrive as a simulated plane wave from a random direction; real
+everyday noise (ESC-50) is added per microphone. 120 cases per condition.
+Output: `docs/results/acoustic_doa.json`.
+
+| Azimuth error (median / 90th pct / share within 10°) | 6 mics, 4.6 cm radius | 4 mics, 35 cm radius |
+|---|---|---|
+| Ideal array, SNR 0 dB | 0.5° / 1.1° / 100 % | 0.5° / 0.9° / 99 % |
+| Ideal array, SNR −10 dB | 0.7° / 2.0° / 100 % | 0.6° / 9.3° / 90 % |
+| Imperfect array (3 mm position error, ±1 dB gain, ground reflection), 0 dB | 1.6° / 4.2° / 100 % | 0.5° / 1.1° / 99 % |
+| Second sound at equal level from another direction | 1.6° / 122° / **68 %** | 0.9° / 158° / **62 %** |
+
+* In free field the array finds the drone within a few degrees even below the noise.
+* **A second loud sound from another direction wins the bearing about a third of the
+  time.** A crowd or a PA speaker will do this. A rotor-line mask (steer only on the drone's
+  harmonics) was tried as a fix and **did not help** (it found usable lines in only 24–38 % of
+  real clips; side-by-side numbers in the same file). It is kept in the code, unused.
+* Simulation only: no reverberation, no wind, far field. Treat as an upper bound.
+
+`AcousticArrayDetector` sends a bearing only when the steered-power peak ratio is ≥ 3. With
+noise alone the ratio's 90th percentile was 2.5 (6 mics) and 2.4 (4 mics); with a drone in
+diffuse noise its 10th percentile was 4.4 or more at 0 dB (imperfect array) and 3.1 or more
+at −10 dB.
+
+Also new: rotor-line features (blade-pass frequency, harmonicity, pitch stability) for the
+acoustic classifier, § 11.
+
+## 10. Position from two bearings (`fusion/geo.intersect_bearings`)
+
+When two sensors at least 20 m apart see the same track, the fusion engine intersects their
+bearings and shows a position with its uncertainty on the map (position source
+"triangulated"). This never changes the alert level. Simulation: `scripts/eval_triangulation.py`,
+camera bearing σ 1° (assumed), microphone error model from § 9 (4 mics, imperfect, 0 dB)
+plus 1° mounting error; one pair of rays, no smoothing over time.
+Output: `docs/results/triangulation.json`.
+
+| Median / 90th pct error, share with a position | 200 m away | 400 m | 800 m |
+|---|---|---|---|
+| Camera + camera, 150 m apart | 7 m / 19 m, 98 % | 23 m / 58 m, 78 % | 73 m / 172 m, 24 % |
+| Camera + camera, 300 m apart | 5 m / 11 m, 100 % | 14 m / 38 m, 98 % | 46 m / 118 m, 79 % |
+| Camera + microphone, 300 m apart | 9 m / 23 m, 99.5 % | 29 m / 76 m, 97 % | 92 m / 240 m, 78 % |
+| Microphone + microphone, 300 m apart | 14 m / 30 m, 99 % | 39 m / 101 m, 95 % | 123 m / 308 m, 77 % |
+
+Rule of thumb from this: **place sensor pairs at least a third of the detection range
+apart.** Where the share with a position is low (short baseline, long range), the few positions
+that do come through are biased towards the sensors: the rays only cross widely enough when
+the noise happened to widen them. With several drones at once, crossing rays can also make
+ghost points; the engine does not resolve that.
+
+## 11. Acoustic v2: rotor-line features and a leakage check
+
+Protocol: `scripts/eval_acoustic_v2.py` docstring (written before the run).
+Output: `docs/results/acoustic_v2.json`; `acoustic.json` (v1) is left as it was.
+
+Four features were added per window: the rotor's blade-pass frequency is tracked over
+60–500 Hz with a harmonic sum, and the window gets its harmonicity (median and 25th
+percentile) and how steady the pitch is. Both versions are scored with two kinds of folds:
+shuffled clips (as in § 4) and blocks of consecutive clip numbers, a proxy for recording
+sessions (EchoHawk warns that neighbouring clips from one session leak between train and test).
+
+| | v1 random | v1 blocks | v2 random | v2 blocks |
+|---|---|---|---|---|
+| Window AUC | 0.962 | **0.887** | 0.969 | **0.945** |
+| Drone clips alarmed (of 30) | 29 | 25 | 29 | 26 |
+| False alarms on ESC-50 at the block-chosen threshold | | 50.8 / h | | **131.8 / h** |
+
+* **Leakage is real:** v1 loses 0.075 AUC when neighbouring clips cannot share folds. The
+  § 4 numbers are optimistic for the same reason.
+* v2 is better on Halmstad but much worse on sounds it never saw (glass breaking, knocks,
+  sneezing, roosters: sharp harmonic sounds look like rotor lines to it). **v1 stays the
+  production model.** The v2 model file is not used.
+* Side finding: chosen on block folds, v1's threshold comes out at 0.96, with 25/30 drone
+  clips and 50.8 alarms/h on ESC-50 (counted as alarms, not as alarm windows like § 5, so
+  not directly comparable). Whether to move the production threshold this way is a product
+  decision **[VELG]**; nothing was changed.
+
 ## Not done
 
-* **RF spectrum classifier** (for non-DJI drones and FPV): DroneRF (CC BY 4.0) is on
-  data.mendeley.com, which is blocked from this build environment. The other datasets found
-  are non-commercial or have unclear licences. See RESEARCH.md § 4.
+* **FPV radio detector for the transmitters it misses** (§ 8): needs protocol-level
+  decoding, not built. 5.8 GHz video links were only checked on RFUAV's DJI captures.
 * **Fiber-optic drones (T5):** no RF sensor can see them. They depend on the camera (whose
   recall is the weakest result above) and on a future radar input.
 * **Live hardware tests:** nothing here has run on real sensors yet.

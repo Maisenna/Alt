@@ -116,3 +116,47 @@ class AcousticDetector:
                                      extra={"p_window": p, "k_of_n": f"{sum(self._hits)}/{self.m.n}"}))
             self._buf = self._buf[hop:]
         return out
+
+
+class AcousticArrayDetector:
+    """Microphone array: the same k-of-n alarm on the mean of the channels, plus a bearing.
+
+    When the alarm fires, the last second of all channels goes through SRP-PHAT
+    (doa.SrpPhat.estimate). The bearing sent to fusion is the array's mounting
+    heading plus the measured azimuth. If the steered-power peak is not clearly above the rest
+    (peak_ratio < min_peak_ratio) no bearing is sent, so a vague direction cannot pull the
+    detection onto the wrong track. Measured bearing accuracy: docs/results/acoustic_doa.json.
+    Default 3.0: in the simulation of scripts/eval_doa.py (real drone audio, ESC-50 noise),
+    noise alone gave peak ratios with a 90th percentile near 2.5, a drone at 0 dB well above 3
+    (docs/results/acoustic_doa.json, "rotor_mask" section). A second loud sound from another
+    direction still wins the bearing; check the value on the site's own recordings.
+
+    mic_xyz: microphone positions in metres in the array frame (x right, y forward, z up).
+    """
+
+    def __init__(self, model: AcousticModel, sensor_id: str, mic_xyz, heading_deg: float = 0.0,
+                 min_peak_ratio: float = 3.0):
+        from .doa import SrpPhat
+        self.det = AcousticDetector(model, sensor_id)
+        self.srp = SrpPhat(mic_xyz, SR)
+        self.n_mics = len(self.srp.mics)
+        self.heading = heading_deg
+        self.min_peak_ratio = min_peak_ratio
+        self._multi = np.zeros((self.n_mics, 0), dtype=np.float32)
+
+    def feed(self, block: np.ndarray, t_end: float) -> list[Detection]:
+        """block: (n_mics, n_samples) at SR."""
+        block = np.asarray(block, dtype=np.float32)
+        if block.ndim != 2 or block.shape[0] != self.n_mics:
+            raise ValueError(f"expected ({self.n_mics}, n) samples")
+        self._multi = np.concatenate([self._multi, block], axis=1)[:, -SR:]
+        dets = self.det.feed(block.mean(axis=0), t_end)
+        if not dets or self._multi.shape[1] < self.srp.n_fft:
+            return dets
+        res = self.srp.estimate(self._multi)
+        for d in dets:
+            d.extra.update({"azimuth_deg": res.azimuth_deg, "elevation_deg": res.elevation_deg,
+                            "peak_ratio": round(res.peak_ratio, 2)})
+            if res.peak_ratio >= self.min_peak_ratio:
+                d.bearing_deg = (self.heading + res.azimuth_deg) % 360
+        return dets

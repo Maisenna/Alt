@@ -1,14 +1,15 @@
 # dronedetect
 
 Open-source drone **detection and alerting** for schools, headquarters and stadiums.
-It fuses four kinds of sensors into one map with tracks, pilot positions and alerts:
+It fuses several kinds of sensors into one map with tracks, pilot positions and alerts:
 
 | Sensor | What it catches | Status |
 |---|---|---|
 | Remote ID receiver (Wi-Fi Beacon/NAN, BLE) | Every EU/US drone that follows the Remote ID rules: ID, position, **pilot position** | Built. Decoding matches opendroneid-core-c on 500 random messages |
 | DJI DroneID (SDR) | DJI drones even with Remote ID off: serial, position, pilot position | Built (wraps the NDSS 2023 receiver). Matches its published ground truth exactly |
 | Camera + YOLO + tracker | Any drone in view, including homemade FPV and radio-silent drones | Built. Tested on held-out Halmstad videos: no false alarms on birds/aircraft, but recall is low (drone F1 0.53, below the published 0.78) |
-| Microphone array | Any drone close enough to hear | Built. Too many false alarms to alert alone; corroboration only |
+| FPV / RC radio-link detector (SDR, 2.4 GHz) | Hopping remote controls of FPV and DIY drones, which send no ID | Built, no training data needed. Found 12 of 24 held-out RC transmitters (RFUAV); 1 of 61 drone-free windows flagged; Bluetooth audio fools it. Corroboration only |
+| Microphone array | Any drone close enough to hear, and its bearing | Built. Too many false alarms to alert alone; corroboration only. Bearing within a few degrees in simulation, but a louder sound elsewhere can win |
 
 **Detection only.** This software does not jam, spoof or take over drones. In Norway,
 private parties may not own or use jammers (ekomloven § 13-2), and neutralising drones is
@@ -45,9 +46,10 @@ dronedetect/
   core.py              Detection: the one message every sensor sends
   remoteid/            ASTM F3411 / EN 4709-002 codec, Wi-Fi + BLE parsing, per-drone tracker
   rf/droneid.py        DJI DroneID via the DroneSecurity receiver (separate AGPL process)
+  rf/fhss.py           FPV / RC hopping control links and video links in a spectrogram (+ fhss_live.py)
   vision/              YOLO + ByteTrack -> bearing detections
-  acoustic/            log-mel + harmonic features, classifier, input gate, k-of-n alarm
-  fusion/              Kalman tracks, association, alert levels, privacy masking
+  acoustic/            log-mel + harmonic features, classifier, input gate, k-of-n alarm, SRP-PHAT bearing
+  fusion/              Kalman tracks, association, position from crossing bearings, alert levels, privacy masking
   server/              FastAPI: sensor ingest, WebSocket, SQLite alert log, dashboard
   replay/              simulated flights for demos and tests
 scripts/               dataset building, training, evaluations, scenario export for the website
