@@ -49,6 +49,28 @@ position, and for cameras `heading_deg` and `fov_deg`.
   `[{"sensor_id": "...", "kind": "wifi"|"ble", "hex": "...", "address": "...", "rssi": -70}]`.
   The server parses them. Use this for an ESP32 or a Raspberry Pi in monitor mode.
 
+## 2b. Remote ID receiver on an ESP32 (live)
+
+`firmware/esp32-rid-receiver` is PlatformIO firmware for an ESP32, ESP32-S3 or ESP32-C3 board.
+It listens (receive only) for Remote ID in Wi-Fi beacons and NAN frames on one channel
+(default 6) and in Bluetooth LE legacy advertising, and writes each frame as a line on USB
+serial. A host next to it (a Raspberry Pi or PC) forwards the lines to the server, which does
+all decoding:
+
+```bash
+cd firmware/esp32-rid-receiver && pio run -e esp32s3 -t upload      # or -e esp32c3 / -e esp32
+pip install pyserial
+python -m dronedetect.remoteid.serial_bridge --port /dev/ttyACM0 \
+    --server http://SERVER:8000 --sensor-id rid-north --token change-me-rid
+```
+
+Status: the frame filter (`src/rid_filter.h`) is compiled on the host and tested against the
+500 opendroneid-core-c beacon and NAN frames (`tests/test_firmware_filter.py`), and the bridge is
+tested into the real server endpoint. The full firmware has **not been compiled or run on a
+board here** (the PlatformIO package registry was not reachable). Limits: one Wi-Fi channel at
+a time, and no Bluetooth 5 long-range (coded PHY) advertising yet; that needs an S3/C3 with
+extended scanning.
+
 ## 3. DJI DroneID plugin (optional, AGPL-3.0)
 
 The decoder is the NDSS 2023 receiver from RUB-SysSec. It is not vendored, because it is
@@ -64,8 +86,16 @@ export DRONEID_RECEIVER=~/dronesecurity DRONEID_PYTHON=~/.venv-droneid/bin/pytho
 
 Live use needs an SDR that streams at least 50 MS/s at 2.4/5.8 GHz (for example a USRP
 B205mini or B210). An RTL-SDR (≈2.4 MS/s) or HackRF (20 MS/s max) is too slow to capture a
-DroneID burst. The upstream receiver works offline on recorded IQ files; a live capture
-loop that writes files for it is not yet written.
+DroneID burst. Upstream also has a live receiver for the USRP; our bridge runs it and posts
+CRC-valid payloads to the server. UHD does not work inside a virtualenv (upstream README):
+
+```bash
+sudo apt install libuhd-dev uhd-host python3-uhd
+DRONEID_RECEIVER=~/dronesecurity DRONEID_PYTHON=python3 \
+  python3 -m dronedetect.rf.droneid_live --server http://SERVER:8000 --sensor-id sdr-roof --token ...
+```
+
+Upstream warns that 50 MHz live capture needs a powerful machine. Not run on hardware here.
 
 ## 4. Vision (optional, Ultralytics is AGPL-3.0)
 
