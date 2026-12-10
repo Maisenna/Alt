@@ -74,7 +74,7 @@ export default function SikkerhetPage() {
             <h2 id="grenser">Hva systemet ikke gjør</h2>
             <ul>
               <li>Det jammer, forfalsker signaler eller tar over droner aldri.</li>
-              <li>Det finner ikke alle droner. Droner uten radio, også fiberstyrte, ser bare kamera, mikrofon og radar. Radar er ikke bygget ennå.</li>
+              <li>Det finner ikke alle droner. Droner uten radio, også fiberstyrte, ser bare kamera, mikrofon og radar. Systemet kan ta imot data fra en radar, men det er ikke testet med en ekte radar ennå.</li>
               <li>Mikrofonen gir mange falske advarsler, og kan derfor aldri gi alarm alene.</li>
               <li>Det sporer ikke opp piloten for deg. Pilotens posisjon er informasjon til politiet.</li>
             </ul>

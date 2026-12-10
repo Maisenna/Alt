@@ -104,7 +104,7 @@ export default function Home() {
                     {SENSORS.map((s) => (
                       <th key={s} scope="col">
                         {s}
-                        {s === "Radar" && <span className="sub">ikke bygget ennå</span>}
+                        {s === "Radar" && <span className="sub">kan kobles til, ikke testet</span>}
                       </th>
                     ))}
                   </tr>
