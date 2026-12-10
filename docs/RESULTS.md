@@ -164,8 +164,12 @@ Video level at the chosen threshold (camera node: drone confidence 0.30):
 The trade-off is real: recall roughly doubled on frames, one more drone video reached ALERT,
 and one airplane video now raises a false ALERT where the 0.5 threshold raised none. A site
 should choose its threshold from its own recordings with `scripts/site_survey.py`, not from
-this number. A second training run (more epochs, 832 px input for small targets) is under way;
-its results will be added here as a separate row, not replace these.
+this number. A second training run (24 epochs, 832 px input for small targets, started from
+these weights) was stopped after 4 epochs when the machine restarted, so there is no result
+from it. Its validation mAP50 after epoch 4 was 0.640 (`data/runs/halmstad_832/results.csv`,
+not committed). To finish it: `scripts/train_vision.py data/halmstad_yolo/halmstad.yaml 24 832
+data/runs/halmstad/weights/best.pt halmstad_832`, about 10–12 minutes per epoch on this CPU,
+then `scripts/eval_end_to_end.py B ... --imgsz 832`, added here as its own row.
 
 ## 7. Drone-free stream
 
