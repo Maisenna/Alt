@@ -8,6 +8,8 @@ import { IllustrationTag, Picture } from "@/components/Picture";
 import { RevealObserver } from "@/components/RevealObserver";
 import { PACKAGES } from "@/content/packages";
 import { RESULTS } from "@/content/results";
+import { Architecture } from "@/components/Architecture";
+import { ResultCharts } from "@/components/ResultCharts";
 import { scenario } from "@/content/scenario";
 import { mmss } from "@/lib/format";
 import { keyMoments } from "@/lib/scenarioMoments";
@@ -160,6 +162,8 @@ export default function Home() {
                 </li>
               ))}
             </ol>
+            <div className="spacer-m" />
+            <Architecture />
           </div>
         </section>
 
@@ -192,6 +196,8 @@ export default function Home() {
                 </div>
               ))}
             </div>
+            <div className="spacer-m" />
+            <ResultCharts />
           </div>
         </section>
 

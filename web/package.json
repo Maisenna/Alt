@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test src/lib/replay.test.ts src/lib/scenario.test.ts src/lib/format.test.ts src/lib/results.test.ts src/lib/quote.test.ts src/lib/ingest.test.ts src/lib/live.test.ts src/lib/packages.test.ts"
+    "test": "node --test src/lib/replay.test.ts src/lib/scenario.test.ts src/lib/format.test.ts src/lib/results.test.ts src/lib/quote.test.ts src/lib/ingest.test.ts src/lib/live.test.ts src/lib/packages.test.ts src/lib/charts.test.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
