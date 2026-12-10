@@ -1,8 +1,12 @@
+import Link from "next/link";
 import { Button } from "@/components/Button";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { MapView } from "@/components/MapView";
+import { HeroVideo } from "@/components/HeroVideo";
+import { IllustrationTag, Picture } from "@/components/Picture";
 import { RevealObserver } from "@/components/RevealObserver";
+import { PACKAGES } from "@/content/packages";
 import { RESULTS } from "@/content/results";
 import { scenario } from "@/content/scenario";
 import { mmss } from "@/lib/format";
@@ -73,6 +77,10 @@ export default function Home() {
               </figcaption>
             </figure>
           </div>
+        </section>
+
+        <section className="container" aria-label="Stadion i skumringen med en sensormast på taket">
+          <HeroVideo label="Illustrasjon: et stadion i skumringen med en liten sensormast på takkanten. Videoen har ikke lyd." />
         </section>
 
         <section className="section">
@@ -184,6 +192,38 @@ export default function Home() {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section id="pakker" className="section" aria-labelledby="pakker-tittel">
+          <div className="spacer-l" />
+          <div className="container">
+            <div className="section-head" data-reveal>
+              <p className="eyebrow muted">Pakker</p>
+              <h2 id="pakker-tittel" className="t-h2">
+                Skole, hovedkontor eller stadion.
+              </h2>
+              <p className="t-sub muted">Ferdige pakker med sensorer, server og oppsett. Pris etter befaring.</p>
+            </div>
+            <ul className="pkg-teaser">
+              {PACKAGES.map((p) => (
+                <li key={p.key} data-reveal>
+                  <Link href={`/pakker#pkg-${p.key}`} className="pkg-teaser-link">
+                    <figure className="pkg-media">
+                      <Picture name={p.image} alt={p.imageAlt} sizes="(min-width: 900px) 33vw, 100vw" />
+                      <figcaption>
+                        <IllustrationTag />
+                      </figcaption>
+                    </figure>
+                    <h3 className="t-card">{p.name}</h3>
+                    <p className="muted">{p.forWho}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p style={{ marginTop: 24 }}>
+              <Button href="/pakker">Se pakkene og be om tilbud</Button>
+            </p>
           </div>
         </section>
 

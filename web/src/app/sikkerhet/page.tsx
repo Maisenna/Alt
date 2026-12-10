@@ -35,13 +35,36 @@ export default function SikkerhetPage() {
               <li>Pilotens posisjon rundes av til 500 meter, og operatør-ID skjules, helt til dronen har utløst alarm.</li>
               <li>Bare varsler lagres. Standard lagringstid er 30 dager, og eldre varsler slettes automatisk hver time.</li>
               <li>Video og lyd blir på sensoren. Bare retning og sikkerhet sendes til serveren.</li>
-              <li>Serveren kjører på anleggets eget nettverk. Ingen data sendes til en skytjeneste.</li>
+              <li>Serveren kjører på anleggets eget nettverk. Som standard sendes ingenting ut.</li>
             </ul>
             <p>
               Hvert anlegg må likevel ha sitt eget rettslige grunnlag (som regel berettiget interesse, med en dokumentert
               interesseavveining) og skilting av kameraer. Programvaren erstatter ikke den vurderingen.
             </p>
             <p>Demoen på denne nettsiden bruker oppdiktede drone-ID-er og operatør-ID-er. Ingen ekte personer er med.</p>
+
+            <h2 id="live">Hvis dere vil se anlegget på nett</h2>
+            <p>Dette er valgfritt og må slås på hos dere. Da gjelder dette:</p>
+            <ul>
+              <li>
+                Anleggsserveren sender bare det kartet viser: hvor dronene er i meter fra anlegget, nivå, begrunnelse, drone-ID og om
+                sensorene svarer. Lyd, video, radioopptak og passord sendes aldri.
+              </li>
+              <li>
+                Pilotens posisjon rundes av og operatør-ID fjernes før lagring, også om anleggsserveren skulle sende mer. Unntaket er
+                spor som har utløst alarm.
+              </li>
+              <li>Dataene lagres i en database i EU. Bare personer dere har gitt tilgang kan logge inn og se dem.</li>
+              <li>Varsler slettes etter 30 dager, én gang i døgnet. Kartet overskrives hvert par sekunder.</li>
+            </ul>
+
+            <h2 id="tilbud">Når du ber om tilbud</h2>
+            <ul>
+              <li>Vi lagrer det du skriver i skjemaet: pakke, navn, organisasjon, e-post, og telefon, sted og melding hvis du fyller dem ut.</li>
+              <li>Vi bruker det bare til å svare deg og avtale befaring. Det deles ikke med andre.</li>
+              <li>Det lagres i en database i EU og slettes automatisk etter 12 måneder.</li>
+              <li>Vil du se eller slette det du har sendt, kontakt oss på PLASSHOLDER e-post.</li>
+            </ul>
 
             <h2 id="lov">Hva loven tillater</h2>
             <ul>

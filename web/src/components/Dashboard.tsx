@@ -191,7 +191,7 @@ export function Dashboard({ scenario }: { scenario: Scenario }) {
   );
 }
 
-function TrackItem({ tr }: { tr: Track }) {
+export function TrackItem({ tr }: { tr: Track }) {
   const kind = tr.drone_id ? "Remote ID" : tr.sensors.map(sensorLabel).join(" + ");
   return (
     <li>

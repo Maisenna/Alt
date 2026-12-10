@@ -7,6 +7,7 @@ const SENSOR_LABEL: Record<SensorType, string> = {
   rf_spectrum: "Radiospekter",
   vision: "Kamera",
   acoustic: "Mikrofon",
+  radar: "Radar",
 };
 
 export function levelLabel(l: Level) {

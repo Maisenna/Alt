@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Dashboard } from "@/components/Dashboard";
+import { DashboardSwitch } from "@/components/DashboardSwitch";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { scenario } from "@/content/scenario";
@@ -14,7 +14,7 @@ export default function DashbordPage() {
     <>
       <Header current="/dashbord" />
       <main id="innhold">
-        <Dashboard scenario={scenario} />
+        <DashboardSwitch scenario={scenario} />
       </main>
       <Footer />
     </>

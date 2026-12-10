@@ -6,6 +6,7 @@ const LINKS = [
   { href: "/#dekning", label: "Hva den ser" },
   { href: "/#slik", label: "Slik virker det" },
   { href: "/#resultater", label: "Målte resultater" },
+  { href: "/pakker", label: "Pakker" },
   { href: "/sikkerhet", label: "Personvern og lov" },
 ];
 

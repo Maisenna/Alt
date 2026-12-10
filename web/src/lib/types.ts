@@ -1,7 +1,7 @@
 /** Formatet som scripts/export_scenario.py skriver. Posisjoner er [nord, øst] i meter fra anleggets sentrum. */
 
 export type Level = "NONE" | "INFO" | "WARNING" | "ALERT";
-export type SensorType = "remote_id" | "rf_droneid" | "rf_spectrum" | "vision" | "acoustic";
+export type SensorType = "remote_id" | "rf_droneid" | "rf_spectrum" | "vision" | "acoustic" | "radar";
 export type NE = [number, number];
 
 export type Track = {
