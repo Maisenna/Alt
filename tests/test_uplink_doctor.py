@@ -227,3 +227,38 @@ def test_server_queues_alerts_for_the_cloud_with_masked_tracks(tmp_path):
     assert "token" not in json.dumps(p["site"]) and p["site"]["sensors"][0]["id"] == "rid-north"
     rid = next(s for s in p["state"]["health"] if s["id"] == "rid-north")
     assert rid["online"] is True
+
+
+def test_website_accepts_what_the_uplink_sends(tmp_path):
+    """Contract test across languages: a real uplink message through web/src/lib/ingest.ts."""
+    import shutil
+    import subprocess
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("node not installed")
+    sent = []
+    app = create_app(str(DEMO), str(tmp_path / "t.sqlite"), dashboard_token="dash",
+                     cloud_post=lambda p: sent.append(p) or {"ok": True})
+    c = TestClient(app)
+    t0 = 1_700_000_000.0
+    for i, n in enumerate(range(1500, -1, -150)):  # into the zone: WARNING then ALERT
+        c.post("/api/remoteid/frames", headers={"X-Sensor-Token": "change-me-rid"},
+               json=[{"sensor_id": "rid-north", "kind": "wifi", "hex": beacon_hex(n, 0, i), "t": t0 + i}])
+    app.state.dd.clock = lambda: t0 + 11
+    assert app.state.dd.uplink.send(app.state.cloud_state(t0 + 11), app.state.geometry)
+    msg = tmp_path / "msg.json"
+    msg.write_text(json.dumps(sent[0]))
+    web = Path(__file__).parents[1] / "web" / "src" / "lib" / "ingest.ts"
+    script = (f"import {{ parseIngest, maskPayload }} from {json.dumps(str(web))};"
+              "import fs from 'node:fs';"
+              f"const r = parseIngest(JSON.parse(fs.readFileSync({json.dumps(str(msg))}, 'utf8')));"
+              "if (!r.ok) { console.error(r.error); process.exit(1); }"
+              "const m = maskPayload(r.value);"
+              "console.log(JSON.stringify({levels: m.alerts.map(a => a.level),"
+              " op: m.alerts.map(a => a.track && a.track.operator_id)}));")
+    out = subprocess.run([node, "--experimental-strip-types", "--no-warnings", "--input-type=module", "-e", script],
+                         capture_output=True, text=True, timeout=60)
+    assert out.returncode == 0, out.stderr
+    res = json.loads(out.stdout)
+    assert res["levels"] == ["WARNING", "ALERT"]
+    assert res["op"] == [None, "NOR87astrdge12k8"]  # operator ID only kept for the ALERT
