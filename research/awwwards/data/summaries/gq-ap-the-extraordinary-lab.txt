@@ -1,0 +1,17 @@
+## gq-ap-the-extraordinary-lab https://www.gq.com/sponsored/story/the-extraordinary-lab
+perf: load 1.9s LCP 825ms CLS 0 longtasks 1779ms | req 222 JS 12.4MB CSS 50KB img 8.7MB media 12.8MB font 128KB
+libs: lenis,nuxt,react,shopify,vue,gsap,scrolltrigger,three,theatre,splittext | globals: __NUXT__ | canvas>30%vp:1 video:0 docH:900 sticky:0 cursorNone:false
+h1text: The Extraordinary Lab | type: EB Garamond:30, helvetica:28, Helvetica Neue:26, GT-America:5 | nav Adobe Garamond Pro 20 400 1.50 | btn EB Garamond 16 600 1.50
+sizes(px:chars): 12:28 14:27 22:26 11:5 16:3
+palette: 255,255,255 0,0,0,0.25 0,0,0 247,250,252 173,216,230 43,46,53
+intro: first visual change 0.3s, motion until 6.0s (load event 1.9s), mean energy 1.50
+waapi@1s: CSS|700ms|linear|opacity|d500 | @6s: same | scroll: same
+bundle eases: sine.inOut×13; power2.inOut×4; power1.in×2; power1.out×2; quad.out; power1.inOut; sine.in | bezier: 0,0.59,0.32,1×26; 0.23,1,0.32,1×18; 0.45,0.05,0.55,0.95×11; 0.42,0,1,1×7; 0.29,0,0.34,1×6 | css dur ms: 300×74; 1000×39; 200×23; 500×20; 400×11; 800×11; 1300×6; 600×5 | smooth: lerp:.15
+wheel: no movement from wheel (scroll-jacked: page is a click/sound-gated WebGL story, docH 900)
+scroll: 8 steps travel 0px native=false tracked 2 | no scroll choreography (non-scrolling experience)
+links transition: all×64 | color/background/text-shadow 0.2s ease-in-out×25 | opacity 0.2s linear×4 | opacity 0.5s×3 | opacity 1.3s×1
+hover anims: 700ms linear×4 | cursor: none
+keyboard(12 tabs): button- a- button- button- a- button- a- button- button- body button- a-   (0/12 visible focus)
+transition: / spa=true motion-settle≈9.4s
+reduced-motion: waapi 1 vs 1 normal; rm-rules in code 27
+mobile(iPhone13): load 1.8s LCP 573 CLS 0 overflowX false small<12px 0/5 tinyTaps 3/10 canvas 1 docH 664

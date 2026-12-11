@@ -1,0 +1,18 @@
+## antioni-spirits https://santionispirits.com/
+perf: load 0.3s LCP 133ms CLS 0 longtasks 0ms | req 12 JS 562KB CSS 0KB img 0KB media 0KB font 32KB
+libs: splittext,lottie,react,scrolltrigger,three,shopify | globals:  | canvas>30%vp:0 video:0 docH:900 sticky:0 cursorNone:false
+h1text: YOUR BROWSER IS NOT SUPPORTED | type: Charles Rosie Regular:29 | h1 Charles Rosie Regular 32 400 1.00 0.16px uppercase | h2 null | p null | nav null | btn null
+sizes(px:chars): 32:29
+palette: 18,18,18 255,255,255
+intro: first visual change 0.0s, motion until 0.5s (load event 0.3s), mean energy 1.33
+waapi@1s:  | @6s:  | scroll: 
+bundle eases:  | bezier: 0.22,1,0.36,1×2; 0.21,0.61,0.35,1; 0.25,0.46,0.45,0.94; 0.17,0.84,0.44,1; 0.23,1,0.32,1 | css dur ms: 100×4; 300×2; 200; 400 | smooth:  | custom: 
+wheel: no movement from wheel (scroll-jacked/blocked?)
+scroll: 8 steps travel 0px native=false tracked 1 | parallax {} pinned 0 horiz 0 | fadeReveals 0 dist~nullpx start@null%vh | scaleAnim 0 clip 0 energy 0.00
+links transition: 
+hover anims:  | cursor: {"followers":0}
+keyboard(12 tabs): body body body body body body body body body body body body
+transition: no internal link found
+reduced-motion: waapi 0 vs 0 normal; gsap null vs -; rm-rules in code 0
+mobile(iPhone13): load 0.2s LCP 35 CLS 0.002 overflowX false small<12px 0/0 tinyTaps 0/0 canvas 0 docH 664
+a11y: lowContrastText 0/0 lang=en imgs 0 noAlt 0

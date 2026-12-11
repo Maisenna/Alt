@@ -1,0 +1,19 @@
+## a-residence https://www.era-residence.com/
+perf: load 1.3s LCP 511ms CLS 0.018 longtasks 92ms | req 120 JS 1.4MB CSS 129KB img 24.1MB media 38.4MB font 146KB
+libs: gsap,scrolltrigger,splittext,lenis,barba,lottie,next,react,webflow,howler,shopify,nuxt | globals: gsap,ScrollTrigger,lenis,Lenis,barba,Webflow,lottie | canvas>30%vp:0 video:8 docH:21670 sticky:5 cursorNone:false
+h1text: ERA Residence — Contemporary Mediterranean Residences in Estepona | type: Maison Neue Extended:2648, ambroise-francois-std:1111, sloop-script-three:19 | h1 null | h2 Maison Neue Extended 9.9 700 1.45 0.4752px uppercase | p Maison Neue Extended 9.9 700 1.45 0.4752px uppercase | nav null | btn Maison Neue Extended 14.4 400 1.00 normal none
+sizes(px:chars): 12:1386 10:1214 36:565 57:271 173:84 86:75 25:64 8:48 122:40 23:26
+palette: 52,12,36 243,243,236 181,206,219 23,35,59 255,255,255
+intro: first visual change 0.6s, motion until 5.2s (load event 1.3s), mean energy 1.11
+gsap 3.15.1: 86 tweens; 0.50s|expo|totalProgress×11; 0.50s|none|yPercent+translateZ|ST×9; 0.50s|none|yPercent|ST×8; 0.80s|InOut|strokeDasharray×6; 0.00s|fn|onReverseCompleteParams×5; 0.25s|expo|totalProgress×5; 0.50s|none|clipPath×3; 1.40s|In|opacity+width+height|st0.2×3; 0.60s|Ease|y×2; 0.50s|none|opacity+scale×2; 0.50s|none|xPercent|ST×2; 0.10s|none| | ST n=178 pins=0 scrub=0.5,true,0.25 top bottom→ bottom bottom→bottom top top bottom→bottom bottom top 125%→bottom -25% top top→bottom bottom top bottom→bott
+waapi@1s: CSS|32000ms|linear|transform|d0×3 | @6s: CSS|32000ms|linear|transform|d0×3 | scroll: CSS|32000ms|linear|transform|d0×3
+bundle eases: power4.out×2; quad.out; power1.inOut; elastic.out | bezier: 0.76,0,0.24,1; 0.25,1,0.5,1; 0.5,0,0.75,0; 0.25,0.1,0.25,1; 0.33,0,0.67,1 | css dur ms: 100×2; 1; 300; 800 | smooth: duration:1.2; duration:.6 | custom: 0.75,0,0.25,1 0.25,1,0.5,1
+wheel: no movement from wheel (scroll-jacked/blocked?)
+scroll: 60 steps travel 4540px native=true tracked 160 | parallax {"<0.5":16,"~1":12} pinned 6 horiz 8 | fadeReveals 0 dist~nullpx start@null%vh | scaleAnim 2 clip 1 energy 1.42
+links transition: all×29 | 0.8s cb(0.25, 1, 0.5, 1)×7 | 0.8s cb(0.76, 0, 0.24, 1)×4 | 0.4s cb(0.25, 1, 0.5, 1)×2
+hover anims: 32000ms linear×12 | cursor: {"followers":0}
+keyboard(12 tabs): a+ a+ a+ a+ a+ a+ a+ a+ a+ a+ a+ a+
+transition: /apartments spa=true urlΔ=144ms motion-settle≈2.8s
+reduced-motion: waapi 3 vs 3 normal; gsap 36 vs 86; rm-rules in code 1
+mobile(iPhone13): load 0.8s LCP 191 CLS 0 overflowX false small<12px 29/49 tinyTaps 1/19 canvas 0 docH 14425
+a11y: lowContrastText 1/15 lang=en imgs 41 noAlt 0

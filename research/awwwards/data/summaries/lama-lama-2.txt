@@ -1,0 +1,20 @@
+## -lama-2 https://lamalama.com/
+perf: load 0.7s LCP 191ms CLS 0 longtasks 647ms | req 188 JS 849KB CSS 14KB img 1.7MB media 0KB font 133KB
+libs: swup,react,shopify,gsap,scrolltrigger,lenis,vue | globals:  | canvas>30%vp:2 video:24 docH:900 sticky:3 cursorNone:false
+h1text: A CREATIVE DIGITAL
+AGENCY THAT GOES
+ALL IN OR NOT AT ALL. | type: SuisseBPIntl:3206, Sometype:71 | h1 null | h2 null | p SuisseBPIntl 20.04 400 1.20 -0.4008px none | nav Sometype 16 400 1.00 normal none | btn Sometype 16 400 1.00 normal none
+sizes(px:chars): 16:2296 20:263 32:222 40:196 48:123 10:71 72:45 14:35 80:26
+palette: 249,244,235 26,28,28 0,0,0 0,0,0,0.8 249,244,235,0.1 255,255,255,0.1 1,1,1
+intro: first visual change 0.2s, motion until 6.6s (load event 0.7s), mean energy 1.32
+waapi@1s:  | @6s:  | scroll: 
+bundle eases: power4.out×129; expo.out×78; power4.inOut×8; power2.out×5; sine.out×4; power3.out×4; power4.in×3 | bezier: 0.4,0,0.2,1×5; 0,0,0.2,1×3; 0.4,0,0.6,1×2; 0.8,0,1,1; 0.4,0,1,1 | css dur ms: 150; 1000 | smooth:  | custom: 
+wheel: no movement from wheel (scroll-jacked/blocked?)
+scroll: 50 steps travel 5069px native=false tracked 160 | parallax {"<0.5":7,"~1":153} pinned 7 horiz 0 | fadeReveals 10 dist~233px start@97%vh | scaleAnim 0 clip 0 energy 2.20
+links transition: all×94
+hover anims:  | cursor: {"followers":1,"dist":783,"t50":228,"t90":228,"endErr":14}
+keyboard(12 tabs): a+ button+ a+ button+ a+ a+ a+ button+ textarea+ a+ a+ button+
+transition: /contact/ spa=true urlΔ=219ms motion-settle≈0.9s
+reduced-motion: waapi 0 vs 0 normal; gsap null vs -; rm-rules in code 1
+mobile(iPhone13): load 1.3s LCP 137 CLS 0 overflowX false small<12px 37/67 tinyTaps 8/60 canvas 3 docH 664
+a11y: lowContrastText 0/1 lang=en-US imgs 131 noAlt 0
