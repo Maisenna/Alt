@@ -112,7 +112,7 @@ setTimeout(()=>{R.err.push('watchdog');save();console.log('watchdog');process.ex
    const small=t.filter(e=>parseFloat(getComputedStyle(e).fontSize)<12).length;const taps=[...document.querySelectorAll('a,button')].filter(vis);const tiny=taps.filter(e=>{const r=e.getBoundingClientRect();return r.width<44&&r.height<44}).length;
    return {overflowX:document.documentElement.scrollWidth>innerWidth+2,smallText:small+'/'+t.length,tinyTaps:tiny+'/'+taps.length,canvas:document.querySelectorAll('canvas').length,lcp:Math.round(window.__lcp),cls:+window.__cls.toFixed(3),docH:document.documentElement.scrollHeight}});R.mobile.loadMs=lm;
   await c3.close()}catch(e){R.err.push('mob:'+e.message.slice(0,50))}
- await b.close();R.bundle=H;R.phases=phases;fs.writeFileSync(path.join(OD,'raw.json'),JSON.stringify(R));console.log('ok',slug,(Date.now()-T0)/1000)})().catch(e=>{R.err.push('fatal:'+e.message);fs.writeFileSync(path.join(OD,'raw.json'),JSON.stringify(R));console.log('fatal',slug,e.message)});
+ await b.close();R.bundle=H;R.phases=phases;fs.writeFileSync(path.join(OD,'raw.json'),JSON.stringify(R));console.log('ok',slug,(Date.now()-T0)/1000);process.exit(0)})().catch(e=>{R.err.push('fatal:'+e.message);fs.writeFileSync(path.join(OD,'raw.json'),JSON.stringify(R));console.log('fatal',slug,e.message)});
 function analyzeScroll(S,VH){if(S.length<3)return {steps:S.length};const n=S[0].e.length;const res={steps:S.length,docH:S[S.length-1].h,native:S[S.length-1].y>0};
  // baseline: median displacement of elements vs first sample
  const base=S.map(s=>{const d=s.e.map((v,i)=>S[0].e[i][0]-v[0]).sort((a,b)=>a-b);return d[Math.floor(d.length/2)]});res.travel=base[base.length-1];
