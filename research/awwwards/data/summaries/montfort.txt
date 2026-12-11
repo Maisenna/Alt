@@ -1,0 +1,18 @@
+## fort https://mont-fort.com/
+perf: load 0.3s LCP 2930ms CLS 0.001 longtasks 1130ms | req 72 JS 1.3MB CSS 19KB img 604KB media 0KB font 129KB
+libs: react,gsap,lenis,scrolltrigger,shopify,three | globals:  | canvas>30%vp:1 video:0 docH:16861 sticky:0 cursorNone:false
+h1text: Montfort Group | type: Century Gothic:5752, Josefin Sans:41 | h1 null | h2 Century Gothic 50 400 1.40 2.24px uppercase | p Century Gothic 12 400 1.20 0.4px uppercase | nav Century Gothic 12 400 1.20 0.48px uppercase | btn Century Gothic 13.3333 400 0.00 normal none
+sizes(px:chars): 16:3261 12:1205 24:958 50:158 20:98 14:70 62:41 8:2
+palette: 255,255,255 45,98,140 129,160,187
+intro: first visual change 14.8s, motion until 5.2s (load event 0.3s), mean energy 0.04
+waapi@1s: CSS|1000ms|linear|transform|d0×5; CSST|400ms|linear|opacity|d0 | @6s: CSS|1000ms|linear|transform|d0×5 | scroll: CSS|1000ms|linear|transform|d0×5
+bundle eases: power2.out×58; power2.inOut×10; power1.out×4; power1.in×3; power1.inOut×3; power3.out×2; sine.out | bezier: 0.4,0,0.1,1×23; 0.32,0.94,0.6,1×4; 0.9,0,0.4,1×3 | css dur ms: 400×35; 300×14; 600×9; 1000×8; 200×6; 700×3; 100×2; 500 | smooth:  | custom: 
+wheel: 400px tick → 400px via scrollY; start 114ms, 50% +121ms, 90% +387ms (50fps sampled)
+scroll: 60 steps travel 7037px native=true tracked 110 | parallax {"<0.5":1,"~1":19} pinned 1 horiz 0 | fadeReveals 4 dist~251px start@97%vh | scaleAnim 0 clip 0 energy 1.03
+links transition: all×23 | color 0.4s linear×10 | color 0.2s linear×9 | opacity 0.4s linear, color 0.4s linear×5 | opacity 0.3s linear×3
+hover anims: 1000ms linear×21; 1000ms cb(0.9, 0, 0.4, 1)×3; 913ms cb(0.9, 0, 0.4, 1)×3; 400ms linear×3; 812ms cb(0.9, 0, 0.4, 1)×3 | cursor: {"followers":1,"dist":751,"t50":159,"t90":457,"endErr":7}
+keyboard(12 tabs): a+ a+ a+ a+ a+ a+ button- button- button- a+ button- a+
+transition: /trading/ spa=true urlΔ=711ms motion-settle≈1.2s
+reduced-motion: waapi 5 vs 5 normal; gsap null vs -; rm-rules in code 1
+mobile(iPhone13): load 0.3s LCP 250 CLS 0.001 overflowX false small<12px 0/89 tinyTaps 2/25 canvas 2 docH 15747
+a11y: lowContrastText 36/60 lang=en imgs 17 noAlt 0

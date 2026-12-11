@@ -1,0 +1,18 @@
+## et https://mindmarket.com/
+perf: load 0.3s LCP 243ms CLS 0.002 longtasks 0ms | req 139 JS 334KB CSS 0KB img 220KB media 0KB font 72KB
+libs: lenis,swup,react,shopify,gsap,scrolltrigger,rive | globals:  | canvas>30%vp:1 video:0 docH:13732 sticky:7 cursorNone:false
+h1text: Real human insights | type: Inter:2631 | h1 Inter 139.68 500 0.95 -8.3808px none | h2 Inter 29.75 500 1.20 -1.785px none | p Inter 29.75 500 1.20 -1.785px none | nav Inter 17 500 1.50 normal none | btn Inter 17 500 1.50 normal none
+sizes(px:chars): 20:1035 18:668 30:511 17:152 15:111 140:71 81:44 53:29 144:10
+palette: 245,241,228 142,212,98 255,255,255 224,219,206 245,226,17 44,46,42 255,112,93
+intro: first visual change 0.3s, motion until 10.3s (load event 0.3s), mean energy 0.08
+waapi@1s: CSS|3000ms|linear|webkitMaskPositionX+webkitMaskPositionY|d0×2; CSS|1000ms|linear|transform|d0 | @6s: CSS|3000ms|linear|webkitMaskPositionX+webkitMaskPositionY|d0×2; CSS|1000ms|linear|transform|d0 | scroll: CSS|3000ms|linear|webkitMaskPositionX+webkitMaskPositionY|d0×2; CSS|1000ms|linear|transform|d0
+bundle eases: power2.inOut×2; power1.inOut×2; elastic.out×2; power4.inOut×2; quad.out; power1.in; power3.inOut | bezier: 0.5,0,0,1×3; 0.4,0,0.2,1×2; 0,0,0.2,1; 0.46,0.03,0.52,0.95; 0.17,0.67,0.3,1.33 | css dur ms: 150×14; 250×14; 100×6; 300×4; 350×2; 750×2; 1; 400 | smooth:  | custom: 
+wheel: 400px tick → 395px via scrollY; start 1471ms, 50% +734ms, 90% +734ms (4fps sampled)
+scroll: 25 steps travel 2880px native=true tracked 160 | parallax {"<0.5":8,"0.5-0.9":3,"~1":14,"1.1-1.5":17} pinned 7 horiz 0 | fadeReveals 13 dist~239px start@92%vh | scaleAnim 0 clip 0 energy 0.48
+links transition: all×138 | transform 0.2s cb(0.5, 0, 0, 1), opacity 0.1s cb(0.5, 0, 0, 1)×1
+hover anims: 3000ms linear×8; 400ms cb(0.5, 0, 0, 1)×8; 1000ms linear×4; 400ms cb(0.17, 0.67, 0.3, 1.33)×3; 100ms cb(0.5, 0, 0, 1)×2 | cursor: {"followers":0}
+keyboard(12 tabs): a+ a+ a+ a+ a+ a+ a+ a+ a+ a+ a+ a+
+transition: /services spa=true urlΔ=853ms motion-settle≈3.5s
+reduced-motion: waapi 3 vs 3 normal; gsap null vs -; rm-rules in code 2
+mobile(iPhone13): load 0.5s LCP 222 CLS 0 overflowX false small<12px 0/230 tinyTaps 1/84 canvas 14 docH 10840
+a11y: lowContrastText 6/60 lang=en imgs 92 noAlt 0

@@ -1,0 +1,19 @@
+## floema https://www.floema.com/en
+perf: load 0.5s LCP 455ms CLS 0.03 longtasks 129ms | req 384 JS 7.0MB CSS 343KB img 9.6MB media 0KB font 0KB
+libs: nuxt,react,gsap,scrolltrigger,lenis,vue,rive,splittext,shopify,three,next | globals:  | canvas>30%vp:3 video:0 docH:14402 sticky:2 cursorNone:false
+h1text: Spaces for people, made for
+life. | type: Zimula:1977, sans-serif:420 | h1 Zimula 57.2 400 1.05 -2.288px none | h2 Zimula 51 400 1.10 -2.04px none | p sans-serif 15 400 1.60 0.5px none | nav sans-serif 16 400 1.00 normal none | btn sans-serif 15 600 0.00 normal none
+sizes(px:chars): 15:733 14:501 18:282 12:250 51:224 57:133 16:127 19:92 44:53 11:2
+palette: 242,239,234 36,31,33,0.2 233,231,120 235,231,223 255,255,255 36,31,33 152,143,139
+intro: first visual change 0.6s, motion until 6.8s (load event 0.5s), mean energy 0.82
+waapi@1s: CSST|500ms|ease|opacity|d0; CSS|2000ms|linear|transform+opacity|d0 | @6s: CSS|2000ms|linear|transform+opacity|d0 | scroll: CSS|2000ms|linear|transform+opacity|d0
+bundle eases: power2.out×36; circ.out×23; expo.out×19; expo.inOut×15; power1.out×9; power2.in×6; power2.inOut×6 | bezier: 0.19,1,0.22,1×70; 0.34,1.56,0.64,1×6; 0.07,0.82,0.17,1×6; 0.17,0.89,0.32,1.27×5; 0.12,1.2,0.16,2.35×4 | css dur ms: 500×46; 250×13; 300×10; 1000×10; 150×8; 700×3; 200×2; 350×2 | smooth:  | custom: 
+wheel: 400px tick → 400px via scrollY; start 141ms, 50% +62ms, 90% +349ms (33fps sampled)
+scroll: 60 steps travel 7060px native=true tracked 152 | parallax {"<0.5":44,"0.5-0.9":2} pinned 43 horiz 0 | fadeReveals 22 dist~4920px start@88%vh | scaleAnim 0 clip 5 energy 0.36
+links transition: all×82 | margin 0.3s cb(0.19, 1, 0.22, 1)×4 | 0.25s ease-out×1
+hover anims: 500ms cb(0.075, 0.82, 0.165, 1)×6; 2000ms linear×4 | cursor: {"followers":0}
+keyboard(12 tabs): a+ a+ input+ input+ input+ button+ button+ button+ a- input- a- a-
+transition: /en/products spa=true urlΔ=106ms motion-settle≈2.9s
+reduced-motion: waapi 1 vs 1 normal; gsap null vs -; rm-rules in code 6
+mobile(iPhone13): load 0.2s LCP 167 CLS 0 overflowX false small<12px 0/131 tinyTaps 4/69 canvas 3 docH 14093
+a11y: lowContrastText 12/35 lang=en imgs 65 noAlt 0

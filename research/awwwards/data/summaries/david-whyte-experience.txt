@@ -1,0 +1,18 @@
+## d-whyte-experience https://davidwhyte.com/experience/
+perf: load 1.6s LCP 1840ms CLS 0.053 longtasks 1071ms | req 87 JS 6.9MB CSS 644KB img 7.9MB media 5.7MB font 313KB
+libs: lenis,react,shopify,gsap,scrolltrigger,splittext,three | globals:  | canvas>30%vp:1 video:2 docH:5866 sticky:0 cursorNone:false
+h1text: Experience & advantages - David Whyte | type: Roobert:2779, Canela Text:636, Arial:10 | h1 null | h2 Canela Text 52 100 1.24 normal none | p Roobert 14 400 0.00 normal none | nav Canela Text 15 400 2.67 normal none | btn Roobert 14 400 0.00 normal none
+sizes(px:chars): 18:1773 16:425 32:358 12:312 14:296 22:76 15:74 52:40 10:39 20:11
+palette: 231,231,226 239,234,226 0,0,0 255,255,255 172,79,39 216,145,76
+intro: first visual change 1.0s, motion until 4.1s (load event 1.6s), mean energy 2.05
+waapi@1s: CSS|3000ms|linear|transform|d0×2; CSST|600ms|cb(0.645, 0.045, 0.355, 1)|transform|d100; CSST|1800ms|ease|opacity|d0 | @6s: CSS|3000ms|linear|transform|d0×2 | scroll: CSS|3000ms|linear|transform|d0×2
+bundle eases: power2.out×45; power3.out×33; sine.inOut×25; power4.out×17; power1.inOut×15; power2.in×10; power3.inOut×9 | bezier: 0.19,1,0.22,1×83; 0.46,0.03,0.52,0.95×24; 0.25,0.46,0.45,0.94×23; 0.23,1,0.32,1×15; 0.17,0.84,0.44,1×9 | css dur ms: 800×63; 300×59; 1000×58; 600×29; 500×28; 400×22; 1200×18; 3000×16 | smooth: duration:1.2 | custom: 
+wheel: 400px tick → 410px via scrollY; start 0ms, 50% +340ms, 90% +622ms (17fps sampled)
+scroll: 41 steps travel 4556px native=true tracked 74 | parallax {"<0.5":6,"~1":61,"1.1-1.5":3} pinned 6 horiz 0 | fadeReveals 9 dist~241px start@91%vh | scaleAnim 0 clip 0 energy 0.59
+links transition: all×59 | opacity 0.8s cb(0.19, 1, 0.22, 1)×15 | border-color 0.3s linear, background-color 0.3s linear×4 | opacity 0.6s×3 | opacity 0.4s×3 | opacity 0.5s cubic-
+hover anims: 3000ms linear×8; 600ms ease×4; 600ms cb(0.4, 0, 0.1, 1)×2 | cursor: {"followers":1,"dist":783,"t50":386,"t90":386,"endErr":0}
+keyboard(12 tabs): a- a- a- a- a- a- a- a- a- a- a- a-
+transition: / spa=true urlΔ=1016ms motion-settle≈3.5s
+reduced-motion: waapi 2 vs 2 normal; gsap null vs -; rm-rules in code 2
+mobile(iPhone13): load 1.2s LCP 1753 CLS 0 overflowX false small<12px 0/70 tinyTaps 8/20 canvas 2 docH 5262
+a11y: lowContrastText 0/30 lang=en-US imgs 1 noAlt 0

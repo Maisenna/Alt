@@ -1,0 +1,18 @@
+## mersive-garden-website https://immersive-g.com/
+perf: load 0.4s LCP 6239ms CLS 0 longtasks 1939ms | req 181 JS 3.1MB CSS 79KB img 4.8MB media 2.4MB font 60KB
+libs: lenis,lottie,nuxt,three,react,gsap,scrolltrigger,splittext,howler,vue,shopify,framer_motion | globals: __NUXT__ | canvas>30%vp:1 video:0 docH:900 sticky:0 cursorNone:false
+h1text: Immersive Garden | type: PSTimes:2228, HelveticaNeueRegular:13 | h1 null | h2 null | p PSTimes 36 400 1.20 normal none | nav null | btn null
+sizes(px:chars): 36:2178 28:34 44:16 14:13
+palette: 232,232,232 3,3,3
+intro: first visual change 0.2s, motion until 0.4s (load event 0.4s), mean energy 0.17
+waapi@1s: CSST|500ms|cb(0.445, 0.05, 0.55, 0.95)|opacity|d0 | @6s:  | scroll: 
+bundle eases: sine.inOut×115; power2.inOut×16; sine.out×16; power2.out×14; power1.in×10; power3.inOut×10; sine.in×9 | bezier: 0.45,0.05,0.55,0.95×28; 0.39,0.57,0.56,1×6; 0.17,0.84,0.44,1×4; 0.4,0,0.1,1×3; 0,0.02,0.58,0.97×3 | css dur ms: 500×93; 300×12; 1000×12; 250×9; 200×8; 800×6; 600×4; 700×4 | smooth:  | custom: 
+wheel: no movement from wheel (scroll-jacked/blocked?)
+scroll: 8 steps travel 0px native=false tracked 130 | parallax {} pinned 0 horiz 0 | fadeReveals 0 dist~nullpx start@null%vh | scaleAnim 0 clip 0 energy 0.01
+links transition: all×20 | opacity 0.3s cb(0.165, 0.84, 0.44, 1), color 0.3s cb(0.165, 0.84, 0.44×4 | color 0.5s×2
+hover anims: 1500ms linear×2; 0ms linear | cursor: {"followers":0}
+keyboard(12 tabs): a- a- body a- a- body a- a- body a- a- body
+transition: /projects/ spa=true urlΔ=105ms motion-settle≈?
+reduced-motion: waapi 0 vs 0 normal; gsap null vs -; rm-rules in code 0
+mobile(iPhone13): load 0.2s LCP 1929 CLS 0 overflowX false small<12px 0/79 tinyTaps 0/26 canvas 12 docH 664
+a11y: lowContrastText 1/19 lang=en imgs 39 noAlt 39

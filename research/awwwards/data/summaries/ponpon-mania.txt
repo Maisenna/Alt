@@ -1,0 +1,18 @@
+## ia https://ponpon-mania.com/
+perf: load 0.6s LCP 369ms CLS 0.002 longtasks 8859ms | req 209 JS 2.6MB CSS 27KB img 0KB media 0KB font 29KB
+libs: nuxt,gsap,scrolltrigger,splittext,lenis,vue,react,matter,shopify | globals: __NUXT__ | canvas>30%vp:1 video:0 docH:900 sticky:0 cursorNone:false
+h1text: by Justine Soulié and Patrick Heng | type: Libre Franklin:69, Arial:25 | h1 Libre Franklin 7.8125 700 0.00 normal none | h2 null | p Libre Franklin 13 400 0.00 normal none | nav Libre Franklin 7.8125 700 0.00 normal none | btn Arial 35 600 0.00 normal none
+sizes(px:chars): 13:69 15:13 35:8 10:4
+palette: 23,23,23 255,255,255 254,236,227 0,0,0,0.7 59,59,59 33,33,33
+intro: first visual change 0.4s, motion until 14.3s (load event 0.6s), mean energy 0.46
+waapi@1s: CSS|500ms|linear|transform|d0 | @6s: CSS|500ms|linear|transform|d0 | scroll: CSS|500ms|linear|transform|d0
+bundle eases: elastic.out×159; power2.out×91; cubic.out×68; power2.in×68; power2.inOut×48; cubic.in×40; expo.out×36 | bezier: 0.4,0,0.2,1×2 | css dur ms: 200×11; 400×11; 100×9; 150×7; 300×4; 1000×3; 500×2; 900×2 | smooth: lerp:100×2 | custom: 
+wheel: no movement from wheel (scroll-jacked/blocked?)
+scroll: 8 steps travel 0px native=false tracked 3 | parallax {} pinned 0 horiz 0 | fadeReveals 0 dist~nullpx start@null%vh | scaleAnim 0 clip 0 energy 0.43
+links transition: all×7 | transform 0.1s×2 | transform 0.4s×1
+hover anims: 500ms linear×4; 150ms ease; 150ms ease-in-out | cursor: {"followers":0}
+keyboard(12 tabs): a+ a+ a+ button+ button+ button+ button+ button+ button+ body a+ a+
+transition: /chapters spa=true urlΔ=104ms motion-settle≈3.9s
+reduced-motion: waapi 1 vs 1 normal; gsap null vs -; rm-rules in code 0
+mobile(iPhone13): load 0.5s LCP 386 CLS 0 overflowX false small<12px 3/7 tinyTaps 2/8 canvas 1 docH 664
+a11y: lowContrastText 0/1 lang= imgs 0 noAlt 0

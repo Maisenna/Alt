@@ -1,0 +1,18 @@
+## iena-film-foundation https://siena.film/
+perf: load 1.4s LCP 4770ms CLS 0 longtasks 750ms | req 106 JS 749KB CSS 46KB img 12.7MB media 40.2MB font 0KB
+libs: react,lenis,webflow,gsap,scrolltrigger,splittext,howler,shopify | globals: Webflow | canvas>30%vp:1 video:3 docH:900 sticky:0 cursorNone:false
+h1text: Siena Film Foundation | type: NB International:217, Neue Brucke:10 | h1 null | h2 null | p null | nav null | btn NB International 20 400 1.30 normal none
+sizes(px:chars): 10:217 12:10
+palette: 0,0,0 250,247,239 250,247,239,0 239,239,239,0 31,31,31
+intro: first visual change 0.6s, motion until 5.2s (load event 1.4s), mean energy 1.20
+waapi@1s:  | @6s:  | scroll: 
+bundle eases: expo.out×9; quad.out; power1.inOut | bezier: 0.77,0,0.17,1×3; 0.23,1,0.32,1×3; 0.19,1,0.22,1×3; 0.17,0,0.77,1×2; 0.55,0.09,0.68,0.53 | css dur ms: 200×13; 100×7; 300×5; 600×5; 500×4; 800×4; 400×3; 1000 | smooth: duration:1 | custom: 
+wheel: no movement from wheel (scroll-jacked/blocked?)
+scroll: 60 steps travel 151px native=false tracked 118 | parallax {} pinned 0 horiz 0 | fadeReveals 0 dist~nullpx start@null%vh | scaleAnim 0 clip 0 energy 0.01
+links transition: all×45 | opacity 0.6s cb(0.23, 1, 0.32, 1)×21 | opacity 0.2s ease-out, transform 0.2s ease-out×9 | opacity 0.2s×6 | border-color 0.3s×2
+hover anims:  | cursor: {"followers":1,"dist":491,"t50":297,"t90":719,"endErr":76}
+keyboard(12 tabs): button+ button+ body button+ button+ body button+ button+ body button+ button+ body
+transition: /films/savoy spa=true urlΔ=231ms motion-settle≈?
+reduced-motion: waapi 0 vs 0 normal; gsap null vs -; rm-rules in code 1
+mobile(iPhone13): load 0.4s LCP 4303 CLS 0 overflowX false small<12px 18/84 tinyTaps 4/29 canvas 1 docH 664
+a11y: lowContrastText 0/0 lang=en imgs 90 noAlt 0

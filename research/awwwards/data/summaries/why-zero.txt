@@ -1,0 +1,18 @@
+## zero https://why.zero.university/
+perf: load 0.5s LCP 507ms CLS 0 longtasks 2415ms | req 65 JS 1.4MB CSS 52KB img 8KB media 396KB font 0KB
+libs: gsap,scrolltrigger,three,howler,react,shopify | globals:  | canvas>30%vp:1 video:2 docH:900 sticky:0 cursorNone:true
+h1text: Zero — Human Infrastructure to Get Hired | type: PP Supply Mono:64, Supply Sans:8 | h1 null | h2 null | p null | nav null | btn PP Supply Mono 10 400 0.00 1.2px uppercase
+sizes(px:chars): 10:29 12:29 14:6 17:6 150:2
+palette: 28,72,57 255,255,255,0.6 255,255,255,0.7 0,0,0,0.4 212,212,212,0.15 32,29,29 255,255,255,0.5
+intro: first visual change 0.8s, motion until 5.2s (load event 0.5s), mean energy 0.71
+waapi@1s: CSS|700ms|linear|transform|d0×5; CSS|9000ms|linear|backgroundPositionX+backgroundPositionY|d0; CSS|2000ms|linear|transform|d0 | @6s: CSS|700ms|linear|transform|d0×5; CSS|9000ms|linear|backgroundPositionX+backgroundPositionY|d0; CSS|2000ms|linear|transform|d0 | scroll: CSS|700ms|linear|transform|d0×5; CSS|9000ms|linear|backgroundPositionX+backgroundPositionY|d0; CSS|2000ms|linear|transform|d0
+bundle eases: power2.out×30; power2.inOut×11; power2.in×10; back.out×5; power3.out×5; power3.inOut×5; power3.in×4 | bezier: 0.22,1,0.36,1×3; 0.36,0.07,0.19,0.97; 0.63,0.05,0,1; 0.4,0,0.2,1 | css dur ms: 600×11; 200×8; 400×7; 250×5; 1800×3; 180×2; 350×2; 500×2 | smooth:  | custom: 
+wheel: no movement from wheel (scroll-jacked/blocked?)
+scroll: 8 steps travel 0px native=false tracked 1 | parallax {} pinned 0 horiz 0 | fadeReveals 0 dist~nullpx start@null%vh | scaleAnim 0 clip 0 energy 0.29
+links transition: color 0.2s×5 | color 0.6s, background 0.6s, border-color 0.6s, box-shadow 0.6s×1 | transform 0.2s×1
+hover anims: 700ms linear×20; 9000ms linear×4; 2000ms linear×4 | cursor: {"followers":1,"dist":783,"t50":541,"t90":541,"endErr":40}
+keyboard(12 tabs): button+ button+ button+ button+ button+ body button+ button+ button+ button+ button+ body
+transition: no internal link found
+reduced-motion: waapi 7 vs 7 normal; gsap null vs -; rm-rules in code 2
+mobile(iPhone13): load 0.2s LCP 157 CLS 0 overflowX false small<12px 5/7 tinyTaps 0/5 canvas 1 docH 664
+a11y: lowContrastText 0/0 lang=en imgs 1 noAlt 0

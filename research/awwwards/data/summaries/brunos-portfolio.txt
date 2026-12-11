@@ -1,0 +1,18 @@
+## ortfolio https://bruno-simon.com/
+perf: load 0.5s LCP 0ms CLS 0 longtasks 4939ms | req 126 JS 4.2MB CSS 46KB img 1KB media 0KB font 89KB
+libs: howler,shopify,react,gsap,scrolltrigger,three | globals:  | canvas>30%vp:1 video:0 docH:900 sticky:0 cursorNone:false
+h1text: Bruno's | type:  | h1 null | h2 null | p null | nav null | btn Nunito 20 400 0.00 normal none
+sizes(px:chars): 
+palette: 
+intro: first visual change 0.2s, motion until 12.6s (load event 0.5s), mean energy 0.65
+waapi@1s:  | @6s:  | scroll: 
+bundle eases: power2.inOut×16; power2.in×16; power2.out×11; back.out×11; power1.inOut×9; elastic.out×7; back.in×7 | bezier: 0.4,0,0.2,1×4; 0.25,0.46,0.45,0.94×2; 0.4,1.6,0.65,1; 0.42,0,0.47,-0.55; 0.49,2.2,0.53,0.75 | css dur ms: 150×15; 300×8; 100; 450; 500; 600; 1000 | smooth:  | custom: 
+wheel: no movement from wheel (scroll-jacked/blocked?)
+scroll: 7 steps travel 0px native=false tracked 1 | parallax {} pinned 0 horiz 0 | fadeReveals 0 dist~nullpx start@null%vh | scaleAnim 0 clip 0 energy 0.09
+links transition: all×60
+hover anims:  | cursor: {"followers":0}
+keyboard(12 tabs): button- button- button- button- button- button- button- button- button- button- button- button-
+transition: no internal link found
+reduced-motion: waapi 0 vs 0 normal; gsap null vs -; rm-rules in code 0
+mobile(iPhone13): load 0.4s LCP 0 CLS 0 overflowX false small<12px 0/0 tinyTaps 0/2 canvas 1 docH 664
+a11y: lowContrastText 0/0 lang=en imgs 44 noAlt 41

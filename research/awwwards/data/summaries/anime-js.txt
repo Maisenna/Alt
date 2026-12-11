@@ -1,0 +1,18 @@
+## me-js https://animejs.com/
+perf: load 1.0s LCP 3909ms CLS 0 longtasks 638ms | req 147 JS 2.5MB CSS 37KB img 298KB media 3.2MB font 535KB
+libs: anime,react,shopify,three | globals:  | canvas>30%vp:1 video:0 docH:20587 sticky:2 cursorNone:false
+h1text: Anime.js | JavaScript Animation Engine | type: Mono:3640, DIN:1785 | h1 DIN 12 600 0.00 0.12px uppercase | h2 DIN 16 500 0.00 normal none | p Mono 12 600 1.50 0.12px uppercase | nav DIN 12 600 0.00 0.12px uppercase | btn Mono 12 600 2.67 0.12px uppercase
+sizes(px:chars): 12:4012 20:879 16:323 56:137 40:30 64:29 47:15
+palette: 29,28,27 21,21,20 oklab(0.2493840.000956190.00230911 51,179,241 oklab(0.6879960.001191820.00284857 oklab(0.2716110.000968130.00233645 oklab(0.8613660.001284950.0030618
+intro: first visual change 0.2s, motion until 6.7s (load event 1.0s), mean energy 1.13
+waapi@1s: W|1500ms|linear|transform|d0×4; W|1500ms|linear|opacity|d0×4; CSS|400ms|linear|opacity|d0×2 | @6s: W|1500ms|linear|transform|d0×4; W|1500ms|linear|opacity|d0×4; CSS|400ms|linear|opacity|d0×2 | scroll: W|1500ms|linear|transform|d0×4; W|1500ms|linear|opacity|d0×4; CSS|400ms|linear|opacity|d0×2
+bundle eases:  | bezier:  | css dur ms: 1000×4; 300×3; 250×2; 750×2; 500; 800 | smooth:  | custom: 
+wheel: 400px tick → 400px via scrollY; start 2061ms, 50% +0ms, 90% +0ms (2fps sampled)
+scroll: 48 steps travel 5520px native=true tracked 160 | parallax {"~1":9,"<0.5":15} pinned 15 horiz 1 | fadeReveals 2 dist~1800px start@16%vh | scaleAnim 0 clip 0 energy 0.27
+links transition: color 0.125s ease-out, text-decoration-color 0.125s ease-out, background-color 0.125s ease×101 | all×31 | color 0.125s ease-out×3 | color 0.125s ease-out, opacity 0.125s 
+hover anims: 1500ms linear×32; 400ms linear×8; 218571ms linear×4; 257143ms linear×4; 205714ms linear×4 | cursor: {"followers":0}
+keyboard(12 tabs): a+ a+ a+ a+ button- a- a- input- button- button+ button+ a+
+transition: /editor spa=false urlΔ=4519ms motion-settle≈7.6s
+reduced-motion: waapi 18 vs 18 normal; gsap null vs -; rm-rules in code 4
+mobile(iPhone13): load 1.0s LCP 5444 CLS 0.007 overflowX false small<12px 2/218 tinyTaps 13/72 canvas 3 docH 15970
+a11y: lowContrastText 60/60 lang=en imgs 180 noAlt 0

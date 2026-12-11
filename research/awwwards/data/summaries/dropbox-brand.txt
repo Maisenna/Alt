@@ -1,0 +1,18 @@
+## pbox-brand https://brand.dropbox.com/
+perf: load 1.7s LCP 0ms CLS 0.41 longtasks 352ms | req 280 JS 10.3MB CSS 1.4MB img 6.7MB media 0KB font 4.3MB
+libs: lottie,webflow,react,howler,three,shopify,rive | globals: Webflow | canvas>30%vp:0 video:0 docH:2700 sticky:0 cursorNone:false
+h1text: Dropbox Brand Guidelines | type: Atlasgrotesk Web:467, Dbsharpgroteskvariable Vf:200 | h1 null | h2 null | p Atlasgrotesk Web 14 400 1.57 normal none | nav Atlasgrotesk Web 14 400 1.43 normal none | btn Atlasgrotesk Web 14 400 1.43 normal none
+sizes(px:chars): 14:430 36:81 34:64 30:55 12:37
+palette: 255,255,255 250,210,75 137,32,85 61,211,238 255,140,25 40,55,80 200,175,240
+intro: first visual change 2.7s, motion until 5.2s (load event 1.7s), mean energy 0.10
+waapi@1s: CSST|1500ms|ease-in-out|opacity|d1250×32; CSST|3000ms|cb(0.5, 0, 0, 1)|transform|d0×4; CSST|1250ms|ease-in-out|op | @6s: CSST|1500ms|cb(0.2, 0, 0.3, 1)|color|d0×2; CSST|1600ms|cb(0.2, 0, 0.3, 1)|transform|d0×2; CSS|1250ms|linear|stro | scroll: CSST|1500ms|cb(0.2, 0, 0.3, 1)|color|d0×2; CSST|1600ms|cb(0.2, 0, 0.3, 1)|transform|d0×2; CSS|1250ms|linear|stro
+bundle eases:  | bezier: 0.4,0,0.6,1×66; 0,0,0.4,1×24; 0.5,0,1,1×22; 0.4,0,0.1,1×18; 0.2,1,0.4,1×16 | css dur ms: 100×67; 300×44; 200×42; 1000×30; 1250×26; 400×23; 700×17; 350×10 | smooth:  | custom: 
+wheel: 400px tick → 400px via scrollY; start 133ms, 50% +0ms, 90% +0ms (38fps sampled)
+scroll: 16 steps travel 0px native=true tracked 20 | parallax {} pinned 0 horiz 6 | fadeReveals 0 dist~nullpx start@null%vh | scaleAnim 2 clip 0 energy 1.70
+links transition: border-radius 0.35s, padding 0.35s, color 0.35s cb(0.4, 0, 0.2, 1), background-c×8 | all×5 | color 0.15s×2 | 0.6s cb(0.5, 0, 0.2, 1)×1
+hover anims: 1500ms cb(0.2, 0, 0.3, 1)×4; 1600ms cb(0.2, 0, 0.3, 1)×4; 1250ms linear×2 | cursor: {"followers":0}
+keyboard(12 tabs): iframe+ iframe+ iframe+ iframe+ iframe+ iframe+ iframe+ a+ a+ a+ a+ a+
+transition: /iconography spa=false urlΔ=707ms motion-settle≈3.6s
+reduced-motion: waapi 5 vs 5 normal; gsap null vs -; rm-rules in code 23
+mobile(iPhone13): load 1.8s LCP 0 CLS 0.121 overflowX false small<12px 2/15 tinyTaps 1/15 canvas 0 docH 1992
+a11y: lowContrastText 0/2 lang=en imgs 0 noAlt 0
