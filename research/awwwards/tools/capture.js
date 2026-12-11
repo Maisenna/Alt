@@ -2,7 +2,7 @@
 const {chromium,devices}=require('playwright');const fs=require('fs');const path=require('path');
 const [URL0,slug,OD]=process.argv.slice(2);fs.mkdirSync(OD,{recursive:true});
 const ARGS=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required','--mute-audio'];
-const R={slug,url:URL0,err:[]};const T0=Date.now();const phases=[];const ph=n=>phases.push([n,(Date.now()-T0)/1000]);
+const R={slug,url:URL0,err:[]};const T0=Date.now();const phases=[];const save=()=>{try{R.bundle=H;R.phases=phases;fs.writeFileSync(path.join(OD,'raw.json'),JSON.stringify(R))}catch(e){}};const ph=n=>{phases.push([n,(Date.now()-T0)/1000]);console.log('phase',n,(Date.now()-T0)/1000);save()};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const withTO=(p,ms,lab)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(new Error('timeout '+lab)),ms))]);
 const INIT=`(()=>{window.__lcp=0;window.__cls=0;window.__lt=0;
@@ -51,6 +51,7 @@ const COLLECT_GSAP=()=>{const g=window.gsap;if(!g||!g.globalTimeline)return null
   const st=c.vars.stagger?(typeof c.vars.stagger==='object'?JSON.stringify(c.vars.stagger).slice(0,30):c.vars.stagger):'';const key=(+c.duration()).toFixed(2)+'s|'+en+'|'+props+(st?'|st'+st:'')+(c.vars.scrollTrigger?'|ST':'');h[key]=(h[key]||0)+1}
  let st=null;const S=window.ScrollTrigger||(g.core&&g.core.globals&&g.core.globals().ScrollTrigger);if(S&&S.getAll){const all=S.getAll();st={n:all.length,pins:all.filter(t=>t.pin).length,scrub:[...new Set(all.map(t=>String(t.vars.scrub)).filter(x=>x!=='undefined'))].slice(0,5).join(','),ranges:[...new Set(all.map(t=>(t.vars.start||'')+'→'+(t.vars.end||'')))].slice(0,6)}}
  return {v:g.version,n,top:Object.entries(h).sort((a,b)=>b[1]-a[1]).slice(0,14),st}};
+setTimeout(()=>{R.err.push('watchdog');save();console.log('watchdog');process.exit(0)},235000);
 (async()=>{
  const b=await chromium.launch({args:ARGS});
  // ---------- DESKTOP pass with video
@@ -62,7 +63,7 @@ const COLLECT_GSAP=()=>{const g=window.gsap;if(!g||!g.globalTimeline)return null
  await sleep(1000);try{R.anim1=await p.evaluate(COLLECT_ANIMS)}catch(e){}
  await sleep(5000);ph('settle');
  try{R.st=await withTO(p.evaluate(COLLECT_STATIC),20000,'static')}catch(e){R.err.push('static:'+e.message.slice(0,60))}
- try{R.anim6=await p.evaluate(COLLECT_ANIMS);R.gsap=await p.evaluate(COLLECT_GSAP)}catch(e){R.err.push('anim:'+e.message.slice(0,60))}
+ try{R.anim6=await withTO(p.evaluate(COLLECT_ANIMS),10000,'a6');R.gsap=await withTO(p.evaluate(COLLECT_GSAP),10000,'g')}catch(e){R.err.push('anim:'+e.message.slice(0,60))}
  try{R.vitals=await p.evaluate(()=>({lcp:Math.round(window.__lcp),cls:+window.__cls.toFixed(3),longTaskMs:Math.round(window.__lt)}))}catch(e){}
  // smooth scroll response: one wheel tick of 400px, sample 1.6s
  await p.mouse.move(720,450);ph('wheel-test');
@@ -71,17 +72,17 @@ const COLLECT_GSAP=()=>{const g=window.gsap;if(!g||!g.globalTimeline)return null
   await sleep(80);await p.mouse.wheel(0,400);R.wheel=await pr}catch(e){R.err.push('wheel:'+e.message.slice(0,50))}
  // scroll choreography sampling
  ph('scroll');
- try{await p.evaluate(()=>{window.__els=[...document.querySelectorAll('h1,h2,h3,p,img,video,picture,canvas,figure,section>*,[class*=title],[class*=image],[class*=img],[class*=card]')].filter(e=>{const r=e.getBoundingClientRect();return r.width>40&&r.height>20}).slice(0,220)});
-  const samples=[];const step=120;for(let i=0;i<70;i++){const s=await p.evaluate(()=>{const o=e=>{let v=1,n=e;for(let k=0;k<5&&n;k++){v*=+getComputedStyle(n).opacity;n=n.parentElement}return +v.toFixed(2)};
-    return {y:Math.round(scrollY),h:document.documentElement.scrollHeight,e:window.__els.map(e=>{const r=e.getBoundingClientRect();const s=getComputedStyle(e);const m=s.transform.match(/matrix\(([^)]+)\)/);const sc=m?+(+m[1].split(',')[0]).toFixed(2):1;return [Math.round(r.top),Math.round(r.left),o(e),sc,s.clipPath!=='none'?1:0,Math.round(r.height)]})}});
+ let samples=[];try{await p.evaluate(()=>{window.__els=[...document.querySelectorAll('h1,h2,h3,p,img,video,picture,canvas,figure,section>*,[class*=title],[class*=image],[class*=img],[class*=card]')].filter(e=>{const r=e.getBoundingClientRect();return r.width>40&&r.height>20}).slice(0,160)});
+  const step=120;const tScroll=Date.now();for(let i=0;i<60&&Date.now()-tScroll<55000;i++){const s=await withTO(p.evaluate(()=>{const o=e=>{let v=1,n=e;for(let k=0;k<5&&n;k++){v*=+getComputedStyle(n).opacity;n=n.parentElement}return +v.toFixed(2)};
+    return {y:Math.round(scrollY),h:document.documentElement.scrollHeight,e:window.__els.map(e=>{const r=e.getBoundingClientRect();const s=getComputedStyle(e);const m=s.transform.match(/matrix\(([^)]+)\)/);const sc=m?+(+m[1].split(',')[0]).toFixed(2):1;return [Math.round(r.top),Math.round(r.left),o(e),sc,s.clipPath!=='none'?1:0,Math.round(r.height)]})}}),8000,'samp');
    samples.push(s);await p.mouse.wheel(0,step);await sleep(170);if(i>6&&samples.length>3){const last=samples.slice(-4).map(x=>JSON.stringify(x.e.map(v=>v[0])));if(new Set(last).size===1)break}}
-  R.scroll=analyzeScroll(samples,900)}catch(e){R.err.push('scroll:'+e.message.slice(0,60))}
- try{R.anim_scroll=await p.evaluate(COLLECT_ANIMS);R.gsap2=await p.evaluate(COLLECT_GSAP)}catch(e){}
+  R.scroll=analyzeScroll(samples,900);save()}catch(e){try{R.scroll=analyzeScroll(samples,900)}catch(_){}R.err.push('scroll:'+e.message.slice(0,60))}
+ try{R.anim_scroll=await withTO(p.evaluate(COLLECT_ANIMS),10000,'as');R.gsap2=await withTO(p.evaluate(COLLECT_GSAP),10000,'g2')}catch(e){}
  // hover / cursor
  ph('hover');
  try{await p.evaluate(()=>window.scrollTo(0,0));await p.mouse.wheel(0,-20000);await sleep(1200);
   const tr=await p.evaluate(()=>{const h={};for(const e of [...document.querySelectorAll('a,button')].slice(0,300)){const s=getComputedStyle(e);const v=s.transition==='all 0s ease 0s'||s.transition===''?'none':s.transition.replace(/\s+/g,' ').slice(0,90);h[v]=(h[v]||0)+1}return Object.entries(h).sort((a,b)=>b[1]-a[1]).slice(0,6)});R.linkTransitions=tr;
-  const boxes=await p.evaluate(()=>[...document.querySelectorAll('a,button')].map(e=>{const r=e.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2,r.width,r.height]}).filter(([x,y,w,h])=>x>0&&y>0&&x<1440&&y<900&&w>10).slice(0,6));
+  const boxes=await p.evaluate(()=>[...document.querySelectorAll('a,button')].map(e=>{const r=e.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2,r.width,r.height]}).filter(([x,y,w,h])=>x>0&&y>0&&x<1440&&y<900&&w>10).slice(0,4));
   const hv=[];for(const [x,y] of boxes){await p.mouse.move(x,y,{steps:4});await sleep(350);hv.push(await p.evaluate(()=>{const o={};for(const a of document.getAnimations()){try{const t=a.effect.getComputedTiming();const k=Math.round(t.duration)+'ms '+a.effect.getTiming().easing;o[k]=(o[k]||0)+1}catch(e){}}return o}))}
   R.hoverAnims=hv;
   // custom cursor follower: move mouse and track small fixed elements
