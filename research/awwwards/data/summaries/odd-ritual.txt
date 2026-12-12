@@ -1,0 +1,20 @@
+## odd-ritual https://oddritualgolf.com/
+perf: load 2.0s LCP 358ms CLS 0 longtasks 619ms | req 481 JS 1.9MB CSS 74KB img 23.4MB media 0KB font 204KB
+libs: react,gsap,scrolltrigger,lenis,barba,lottie,webflow,shopify,splittext,howler | globals: gsap,ScrollTrigger,Lenis,barba,Webflow,Shopify,lottie | canvas>30%vp:0 video:0 docH:8481 sticky:0 cursorNone:false
+h1text: Odd Ritual • A Modern Expression of Heritage – oddritual | type: Ppneuemontrealvariable:5720, Instrument Serif:74, PP:6 | h1 null | h2 Instrument Serif 32 400 1.00 normal none | p Ppneuemontrealvariable 14 600 1.10 normal uppercase | nav Ppneuemontrealvariable 16 400 1.00 normal none | btn PP 14 700 1.00 normal none
+sizes(px:chars): 14:5652 22:55 42:36 18:21 12:17 16:17 32:2
+palette: 244,244,244 255,255,255 0,0,0 0,0,0,0.2 129,129,129 5,15,255 255,255,255,0
+intro: first visual change 0.4s, motion until 6.1s (load event 2.0s), mean energy 1.60
+gsap 3.12.7: 13 tweens; 1.00s|power1.in|yPercent×4; 0.40s|power3|y×3; 0.00s|fn|onReverseCompleteParams×2; 1.00s|expo|totalProgress; 0.50s|power3|x+modifiers; 0.30s|linear|scale; 0.00s|fn|display | ST n=13 pins=0 scrub=1,true top top→bottom top clamp(top 20%)→ top bottom→bottom -25% top top→+500px
+waapi@1s:  | @6s:  | scroll: 
+bundle eases: expo.inOut×7; expo.out×5; power2.inOut×4; power1.in×2; quad.out; power1.inOut; sine.out | bezier: 0.32,0.72,0,1×47; 0.25,1,0.5,1×3; 0.65,0.05,0,1×2; 0.87,0,0.13,1×2; 0.16,1,0.3,1×2 | css dur ms: 400×27; 300×23; 200×10; 125×8; 100×4; 450×4; 600×4; 150×3 | smooth:  | custom: M0,0 C0.15,0 0.15,1 1,1 M0,0 C0.071,0.505 0.192,0.726 0.318,0.852 0.45,0.984 0.504,1 1,1
+wheel: 400px tick → 400px via scrollY; start 132ms, 50% +81ms, 90% +364ms (37fps sampled)
+scroll: 60 steps travel 7034px native=true tracked 160 | parallax {"~1":150} pinned 0 horiz 145 | fadeReveals 0 dist~nullpx start@null%vh | scaleAnim 0 clip 3 energy 1.86
+links transition: opacity 0.125s ease-out×80 | all×36 | color 0.1s ease-out×4 | opacity 0.3s ease-out×2 | none×2
+hover anims:  | cursor: {"followers":1,"dist":783,"t50":123,"t90":273,"endErr":41}
+keyboard(12 tabs): a- a- a- a- a- a- a- a- a- a- a- a-
+transition: /collections/all spa=true urlΔ=128ms motion-settle≈2.8s
+reduced-motion: waapi 0 vs 0 normal; gsap 15 vs 13; rm-rules in code 3
+mobile(iPhone13): load 1.3s LCP 262 CLS 0 overflowX false small<12px 0/213 tinyTaps 2/104 canvas 0 docH 8030
+a11y: lowContrastText 52/60 lang=en imgs 161 noAlt 0
+lighthouse(mobile lab): perf 46 a11y 89 bp 96 seo 100 | FCP 2072 LCP 81161 TBT 704 CLS 0.000 SI 25554 | bytes 24145KB

@@ -12,3 +12,23 @@
 - **brunos-portfolio** — Pure black at 7s in the screenshot browser: the WebGL world (the drivable car) had not rendered. To crawlers, link previews and low-GPU devices this portfolio is an empty page.
 - **mindmarket** — The most "normal business" SOTM: saturated lime green, very large tight black grotesk "Real human insights", a playful flat illustration of colourful characters bursting out of the bottom, a standard mega-menu nav (Services/Methodology/Sectors/Strategy/Pricing) and a pill "Get a quote" CTA. Cookie banner present. Proof that conversion-shaped sites can win.
 - **lando-norris** — At 7s still mostly black: tiny monogram, and a neon-lime **STORE** button top right (commerce is always one click away, even during the intro).
+- **ponpon-mania** — An interactive comic. Saturated purple/orange/pink cartoon illustration with sheep and dinosaur characters fills the frame; a single "read now" pill and a cookie bar. The illustration is the interface; there is almost no type.
+- **terminal-industries** — A truck in silhouette against a dusk gradient; floating pill nav with a lime "Explore product" CTA; "scroll to explore" cue. A B2B logistics product presented as a film poster.
+- **tracing-art** (Getty) — White field; serif headline "Here's how the Getty Provenance Index…" with artwork thumbnails floating around it at different sizes; a "Scroll down" pill. Scholarly content treated like a scattered archive.
+- **montfort** — Full-bleed snowy mountain in mist; thin, widely spaced "MONTFORT" wordmark with a dot logo; nav almost invisible. Pure atmosphere, no claim, no CTA above the fold.
+- **anime-js** — Dark UI; "Animation engine for the web." with an animated circular rainbow-ring / diamond demo. The library demonstrates itself in the hero.
+- **siena-film-foundation** — A blank cream screen at ~6s: the loader is still showing. Matches the 4.8s lab LCP.
+- **dropbox-brand** — White grid of hairline cells; one blue grotesk intro line. A brand-guidelines site that uses the grid as the visual idea.
+- **immersive-garden-website** — Near-empty grey screen with a tiny logo and "Innovative digital experiences studio": the WebGL scene had not loaded.
+- **david-whyte-experience** — A watercolour tree forming out of ink; poem lines ("You start with a painter's hand…") and "Scroll to explore". Slow, literary, motion as reading pace.
+- **the-renaissance-edition** (Shopify Editions) — Black field with a faint grid; one small framed card "The Ren///ssance Edition — A new world of commerce. 150+ product updates" with a numbered index (Sidekick, Agentic, Online, Retail…). A product changelog staged like a book's contents page.
+- **navigate (nvg8.io)** — No screenshot: the site was down during capture (Lighthouse status 525).
+- **cartier-watches-wonders-2025** — No screenshot: the award URL (dev.60fps.fr) returns 401.
+
+## Shops
+- **outfit** — A giant red "OUTFIT®" wordmark on beige; product photos (person, cap, sweater, bag) start straight under the fold; Shop / Bag(0) top right. Brand and product in the first screen.
+- **pedestal** — Lifestyle photo of a TV stand in a Parisian room; huge line "Designed all the way round"; channel thumbnails. Product shown in use, not on white.
+- **dime-mtl** — Dark hero photo, "Dime x Montréal Canadiens" in serif; a **shipping-location modal blocks the right third** of the first screen.
+- **serotoninn** — Black condensed display type ("SEROTONINN", "WHERE GLAM MEETS GRUNGE", "NEW DROP" in red) around a split colour/greyscale model photo; a **cookie dialog covers the lower right**. Desktop capture hit a "Security check" page; this is Firecrawl's view.
+- **odd-ritual** — Warm-grey studio photo of two people (one reading an "odd ritual" newspaper); bold "SHOP NOW / EXPLORE OUR FIRST COLLECTION" bottom left; slide counter "01"; SHOP NOW / CART top right. Editorial photography doing the selling.
+- **permian** — A black shoe sole in extreme close-up with electric-blue laces, cropped huge; blue pill nav (HOME / SHOP THE DROP / OUR STORY / CHAT TO US); mono labels; a "[ HORIZON HIKE ] SHOP THE DROP" CTA centred at the bottom; a live "someone in … bought this" toast; a blue cookie bar. Visible blue debug-like frame lines around the viewport are part of the design.

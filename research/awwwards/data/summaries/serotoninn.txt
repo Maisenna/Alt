@@ -1,0 +1,19 @@
+## serotoninn https://serotoninn.com/
+perf: load 0.2s LCP 326ms CLS 0 longtasks 0ms | req 2 JS 0KB CSS 0KB img 0KB media 0KB font 0KB
+libs:  | globals:  | canvas>30%vp:0 video:0 docH:900 sticky:0 cursorNone:false
+h1text: Security check | type: Inter:164 | h1 Inter 23 700 1.25 -0.65px none | h2 null | p Inter 14 400 1.65 normal none | nav Inter 16 650 0.00 normal none | btn Inter 14 600 0.00 normal none
+sizes(px:chars): 14:63 13:49 16:21 12:17 23:14
+palette: 247,249,252 255,255,255 248,250,252 37,99,235 148,163,184 100,116,139 15,23,42
+intro: first visual change 0.3s, motion until 5.2s (load event 0.2s), mean energy 0.09
+waapi@1s:  | @6s:  | scroll: 
+bundle eases:  | bezier:  | css dur ms:  | smooth:  | custom: 
+wheel: no movement from wheel (scroll-jacked/blocked?)
+scroll: 8 steps travel 0px native=false tracked 2 | parallax {} pinned 0 horiz 0 | fadeReveals 0 dist~nullpx start@null%vh | scaleAnim 0 clip 0 energy 0.01
+links transition: all×2
+hover anims:  | cursor: {"followers":0}
+keyboard(12 tabs): a+ input- button+ body a+ input- button+ body a+ input- button+ body
+transition: no internal link found
+reduced-motion: waapi 0 vs 0 normal; gsap null vs -; rm-rules in code 0
+mobile(iPhone13): load 4.1s LCP 4026 CLS 0.006 overflowX false small<12px 105/249 tinyTaps 17/90 canvas 0 docH 7904
+a11y: lowContrastText 0/1 lang=en imgs 0 noAlt 0
+lighthouse(mobile lab): perf 36 a11y 78 bp 100 seo 92 | FCP 4091 LCP 10136 TBT 757 CLS 0.113 SI 13523 | bytes 64502KB

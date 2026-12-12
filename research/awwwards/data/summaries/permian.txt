@@ -1,0 +1,19 @@
+## permian https://www.permianworld.com/
+perf: load 0.4s LCP 1772ms CLS 0 longtasks 0ms | req 52 JS 573KB CSS 30KB img 852KB media 6.0MB font 60KB
+libs: next,react,gsap,scrolltrigger,splittext,shopify | globals:  | canvas>30%vp:0 video:3 docH:900 sticky:1 cursorNone:false
+h1text: Home — Permian | type: supplyMono:595, ballinger:49 | h1 null | h2 null | p supplyMono 12 400 1.30 normal uppercase | nav supplyMono 12 400 1.25 0.12px uppercase | btn supplyMono 13.3333 400 0.00 normal none
+sizes(px:chars): 12:595 21:33 64:16
+palette: 255,255,255 221,221,221 0,0,0 31,53,249 255,255,255,0 242,244,255
+intro: first visual change 0.2s, motion until 5.8s (load event 0.4s), mean energy 2.75
+waapi@1s: CSS|1200ms|linear|opacity|d0×4; CSST|600ms|cb(0.25, 0.46, 0.45, 0.94)|transform|d0 | @6s:  | scroll: CSST|400ms|ease|opacity|d0×3
+bundle eases: power3.out×5; power2.out×4; power1.out×4; power4.inOut×3; power1.inOut×3; power1.in×2; power2.inOut×2 | bezier: 0.23,1,0.32,1×26; 0.25,0.46,0.45,0.94×10; 0.3,0.3,0.1,1×5; 0.19,1,0.22,1×2; 0.17,0.89,0.32,1.27 | css dur ms: 500×22; 300×17; 600×9; 400×8; 900×5; 1000×5; 200×3; 100×2 | smooth:  | custom: 
+wheel: no movement from wheel (scroll-jacked/blocked?)
+scroll: 23 steps travel 1803px native=false tracked 10 | parallax {"<0.5":4,"~1":6} pinned 1 horiz 1 | fadeReveals 0 dist~nullpx start@null%vh | scaleAnim 0 clip 0 energy 3.08
+links transition: color 0.5s cb(0.23, 1, 0.32, 1), opacity 0.5s cb(0.23, 1, 0.32, 1)×21 | all×7 | color 0.5s cb(0.23, 1, 0.32, 1)×6 | background-position 1s c
+hover anims: 500ms cb(0.23, 1, 0.32, 1)×12; 300ms cb(0.23, 1, 0.32, 1)×2 | cursor: {"followers":0}
+keyboard(12 tabs): a+ a+ a+ a+ a- a- a+ div- button+ a+ button+ a+
+transition: /shop spa=true urlΔ=1512ms motion-settle≈4.5s
+reduced-motion: waapi 0 vs 0 normal; gsap null vs -; rm-rules in code 0
+mobile(iPhone13): load 0.2s LCP 1565 CLS 0 overflowX false small<12px 0/141 tinyTaps 7/32 canvas 0 docH 664
+a11y: lowContrastText 0/11 lang=en imgs 13 noAlt 0
+lighthouse(mobile lab): perf 69 a11y 88 bp 100 seo 92 | FCP 1681 LCP 6445 TBT 325 CLS 0.000 SI 1944 | bytes 709KB

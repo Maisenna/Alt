@@ -1,0 +1,19 @@
+## outfit https://outfit.hellohello.is/
+perf: load 0.5s LCP 789ms CLS 0 longtasks 0ms | req 83 JS 1.0MB CSS 0KB img 396KB media 0KB font 106KB
+libs: gsap,scrolltrigger,splittext,react,next,lenis,shopify,framer_motion | globals:  | canvas>30%vp:0 video:0 docH:4061 sticky:0 cursorNone:false
+h1text: OUTFIT | type: font:916 | h1 font 12 700 1.33 normal uppercase | h2 font 12 700 1.33 normal uppercase | p font 14 700 1.14 -0.35px none | nav font 16 400 1.50 normal none | btn font 16 400 1.50 normal none
+sizes(px:chars): 14:305 18:271 24:162 11:91 12:49 86:35 184:3
+palette: 237,228,221 255,0,1 210,202,195 0,0,0 lab(69.6685-41.2795-36.3883
+intro: first visual change 0.4s, motion until 6.6s (load event 0.5s), mean energy 3.16
+waapi@1s:  | @6s: CSST|2000ms|cb(0.19, 1, 0.22, 1)|opacity|d500×2; CSST|2000ms|cb(0.19, 1, 0.22, 1)|transform|d500×2 | scroll: 
+bundle eases: expo.out×10; power3.inOut×5; power2.inOut×5; power2.out×2; power3.out×2; circ.inOut×2; expo.inOut×2 | bezier: 0.87,0,0.13,1×16; 0.8,-0.01,0.34,1.01×10; 0.4,0,0.2,1×6; 0.76,0,0.24,1×6; 0,0,0.2,1×4 | css dur ms: 400×6; 500×6; 2000×4; 100×2; 150×2; 200×2; 300×2; 1000×2 | smooth:  | custom: 
+wheel: 400px tick → 400px via scrollY; start 270ms, 50% +61ms, 90% +305ms (19fps sampled)
+scroll: 31 steps travel 2761px native=true tracked 39 | parallax {"~1":35} pinned 0 horiz 4 | fadeReveals 0 dist~nullpx start@null%vh | scaleAnim 6 clip 13 energy 5.49
+links transition: all×34 | 0.2s cb(0, 0, 0.2, 1)×6
+hover anims: 500ms cb(0.83, 0, 0.17, 1); 492ms cb(0.83, 0, 0.17, 1) | cursor: {"followers":0}
+keyboard(12 tabs): a+ a+ a+ button+ button+ button+ a+ a+ a+ a+ a+ a+
+transition: /bag spa=true urlΔ=1324ms motion-settle≈4.3s
+reduced-motion: waapi 4 vs 4 normal; gsap null vs -; rm-rules in code 3
+mobile(iPhone13): load 0.3s LCP 4047 CLS 0 overflowX false small<12px 13/100 tinyTaps 3/35 canvas 0 docH 4581
+a11y: lowContrastText 31/33 lang=en imgs 32 noAlt 0
+lighthouse(mobile lab): perf 86 a11y 96 bp 100 seo 100 | FCP 952 LCP 4068 TBT 124 CLS 0.000 SI 2179 | bytes 761KB
