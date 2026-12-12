@@ -1,6 +1,8 @@
 // Hero-scenen: filmen av personen som bakgrunn (spoles med rullingen) med prikkraster,
 // og en sky av svevende app-kort i 3D rundt hodet. Egen kode og egne kort; ingen filer fra referansen.
 import * as THREE from "three";
+import { heroFaser } from "@/lib/sveip";
+import { PIKSEL_GLSL, rutestorrelse, STEG_UTSNITT_MOBIL } from "./piksel";
 
 export type HeroScene = {
   settFremdrift: (p: number) => void;
@@ -158,50 +160,95 @@ varying vec2 vUv;
 void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }
 `;
 
-// Video med «cover», prikkraster i mellomtonene og en radiell åpning fra midten (overgang fra lasteskjermen).
+// Bakgrunnen: filmen av personen med fint prikkraster og et varmt lys som følger musa (normaler fra dybdekartet).
+// Inn fra lasteskjermen og ut ved rulling løses personen opp etter dybde med pikselbåndet (se piksel.ts).
+// Mot slutten sveipes første bilde i steg 1 inn i samme lerret, så steg-filmen tar over uten skjøt.
 const BAK_FRAG = /* glsl */ `
 precision highp float;
 varying vec2 vUv;
 uniform sampler2D uVideo;
+uniform sampler2D uDybdeA;
+uniform sampler2D uDybdeB;
+uniform float uDybdeMiks;
+uniform sampler2D uSteg1;
+uniform sampler2D uSteg1Dybde;
 uniform vec2 uSkjerm;
 uniform vec2 uKilde;
+uniform vec2 uSteg1Kilde;
+uniform vec2 uPos;
+uniform float uZoom;
+uniform vec2 uPosSteg1;
 uniform float uAapning;
-uniform float uMork;
+uniform float uUt;
+uniform float uSteg1Fase;
+uniform vec2 uMus;
+uniform float uTilfeldig;
+uniform float uCelle;
 uniform float uDpr;
+${PIKSEL_GLSL}
+
+float dybde(vec2 uv) {
+  return mix(texture2D(uDybdeA, uv).r, texture2D(uDybdeB, uv).r, uDybdeMiks);
+}
+
 void main() {
-  float sk = uSkjerm.x / uSkjerm.y;
-  float kk = uKilde.x / uKilde.y;
-  vec2 uv = vUv;
-  float topp = 1.0;
-  if (sk > kk) { uv.y = (uv.y - 0.5) * (kk / sk) + 0.5; }
-  else if (sk > 0.8) { uv.x = (uv.x - 0.5) * (sk / kk) + 0.5; uv.x += 0.08 * (1.0 - sk / kk); }
-  else {
-    // Stående skjerm: filmen fyller 78 % av høyden, festet nederst og sentrert på personen
-    float hf = 0.78;
-    uv.y = vUv.y / hf;
-    uv.x = 0.52 + (vUv.x - 0.5) / (hf * kk / sk);
-    topp = 1.0 - smoothstep(0.82, 1.0, uv.y);
-    uv = clamp(uv, 0.0, 1.0);
-  }
-  vec3 f = texture2D(uVideo, uv).rgb * topp;
+  vec2 uv = dekk(vUv, uSkjerm, uKilde, uPos, uZoom);
+  float inne = step(0.0, uv.x) * step(uv.x, 1.0) * step(0.0, uv.y) * step(uv.y, 1.0);
+  // Når filmen er mindre enn skjermen (smal skjerm), tones toppen mykt ut
+  float topp = mix(1.0 - smoothstep(0.84, 1.0, uv.y), 1.0, step(0.999, uZoom));
+  vec2 uvk = clamp(uv, 0.0, 1.0);
+  vec3 f = texture2D(uVideo, uvk).rgb * inne * topp;
   float lum = dot(f, vec3(0.299, 0.587, 0.114));
-  // prikkraster i skjermpiksler
+
+  // Fint prikkraster i mellomtonene (skjermpiksler)
   float celle = 5.0 * uDpr;
-  vec2 p = mod(gl_FragCoord.xy, celle) - celle * 0.5;
-  float r = length(p) / (celle * 0.5);
-  float prikk = smoothstep(sqrt(lum) * 1.05, sqrt(lum) * 1.05 - 0.25, r);
+  vec2 q = mod(gl_FragCoord.xy, celle) - celle * 0.5;
+  float rr = length(q) / (celle * 0.5);
+  float prikk = smoothstep(sqrt(lum) * 1.05, sqrt(lum) * 1.05 - 0.25, rr);
   float maske = smoothstep(0.05, 0.25, lum) * (1.0 - smoothstep(0.55, 0.9, lum));
   vec3 rast = vec3(prikk) * vec3(0.95, 0.96, 0.97) * (0.55 + lum * 0.6);
   f = mix(f, max(f * 0.65, rast * f * 1.6), maske * 0.38);
-  // åpning fra midten
-  vec2 q = (vUv - 0.5) * vec2(sk, 1.0);
-  float d = length(q);
-  float rad = uAapning * 1.25;
-  float kant = smoothstep(rad, rad - 0.08, d);
-  float glod = smoothstep(rad - 0.08, rad, d) * smoothstep(rad + 0.02, rad, d) * step(0.001, uAapning) * (1.0 - uAapning);
-  f = f * kant + vec3(glod * 0.6);
-  f *= 1.0 - uMork;
-  gl_FragColor = vec4(f, 1.0);
+
+  // Varmt lys fra musa: normaler fra dybdekartet
+  float d = dybde(uvk) * inne;
+  vec2 e = vec2(2.0) / vec2(512.0, 288.0);
+  float dx = dybde(uvk + vec2(e.x, 0.0)) - dybde(uvk - vec2(e.x, 0.0));
+  float dy = dybde(uvk + vec2(0.0, e.y)) - dybde(uvk - vec2(0.0, e.y));
+  vec3 n = normalize(vec3(-dx * 28.0, -dy * 28.0, 1.0));
+  vec3 L = normalize(vec3(0.55 - uMus.x * 0.9, 0.35 - uMus.y * 0.7, 0.5));
+  float lys = pow(max(dot(n, L), 0.0), 3.0) * smoothstep(0.18, 0.45, d) * smoothstep(0.2, 0.7, vUv.y + 0.15);
+  f += vec3(1.0, 0.72, 0.5) * lys * 0.22 * (0.4 + lum);
+
+  // Pikselsveip etter dybde (grov dybde per rute, så kantene blir trappete som rutene)
+  vec2 celler = pkCeller(uSkjerm, uCelle);
+  vec2 midt = pkMidt(vUv, celler);
+  vec2 uvM = dekk(midt, uSkjerm, uKilde, uPos, uZoom);
+  float dP = dybde(clamp(uvM, 0.0, 1.0)) * step(0.0, uvM.y) * step(uvM.y, 1.0);
+  float synlig = step(pkTerskel(uAapning), dP) * step(dP, pkTerskel(uUt));
+  float eInn = pkBaand(dP, uAapning) * (1.0 - step(0.999, uAapning)) * step(0.001, uAapning);
+  float eUt = pkBaand(dP, uUt) * step(0.001, uUt);
+  float stoey = pow(pkHash(floor(vUv * celler / 4.0) + uTilfeldig), 2.0) * 2.0;
+  vec3 tone = vec3(0.86, 0.62, 0.46);
+  vec3 col = f * synlig;
+  vec4 r = pkRaster(uVideo, vUv, celler, max(eInn, eUt), stoey, tone, uSkjerm, uKilde, uPos, uZoom);
+  col = r.rgb + col * (1.0 - r.a);
+
+  // Steg 1 sveipes inn (samme utsnitt og skygge som steg-filmen)
+  if (uSteg1Fase > 0.0) {
+    vec2 uvS = dekk(vUv, uSkjerm, uSteg1Kilde, uPosSteg1, 1.0);
+    vec2 uvSM = dekk(midt, uSkjerm, uSteg1Kilde, uPosSteg1, 1.0);
+    float dS = texture2D(uSteg1Dybde, uvSM).r;
+    float visS = step(pkTerskel(uSteg1Fase), dS);
+    vec3 s1 = texture2D(uSteg1, uvS).rgb;
+    float y = vUv.y;
+    s1 *= 1.0 - 0.7 * max(0.0, 1.0 - y / 0.38);
+    s1 *= 1.0 - 0.35 * max(0.0, 1.0 - (1.0 - y) / 0.25);
+    col = mix(col, s1, visS);
+    float eS = pkBaand(dS, uSteg1Fase) * (1.0 - step(0.999, uSteg1Fase));
+    vec4 rS = pkRaster(uSteg1, vUv, celler, eS, stoey, tone, uSkjerm, uSteg1Kilde, uPosSteg1, 1.0);
+    col = rS.rgb + col * (1.0 - rS.a);
+  }
+  gl_FragColor = vec4(col, 1.0);
 }
 `;
 
@@ -224,18 +271,47 @@ export function lagHeroScene(lerret: HTMLCanvasElement, video: HTMLVideoElement)
   // Bakgrunn: fullskjerms firkant tegnet først
   const bakScene = new THREE.Scene();
   const bakKamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  // Fargene sendes rett gjennom egne shadere (ingen sRGB-omregning), så filmen får samme lysstyrke som i <video>
   const tekstur = new THREE.VideoTexture(video);
-  tekstur.colorSpace = THREE.SRGBColorSpace;
+  tekstur.colorSpace = THREE.NoColorSpace;
   tekstur.minFilter = THREE.LinearFilter;
+  // Dybdekart (data, ikke farge) og første bilde i steg 1
+  const laster = new THREE.TextureLoader();
+  const data = (url: string) => {
+    const t = laster.load(url);
+    t.colorSpace = THREE.NoColorSpace;
+    t.minFilter = THREE.LinearFilter;
+    t.generateMipmaps = false;
+    return t;
+  };
+  const smal = window.innerWidth < 768;
+  const steg1 = laster.load(smal ? "/video/steg-1-plakat-854.avif" : "/video/steg-1-plakat.avif");
+  steg1.colorSpace = THREE.NoColorSpace;
+  steg1.minFilter = THREE.LinearFilter;
+  steg1.generateMipmaps = false;
+  const dybder = [data("/video/hero-0-dybde.webp"), data("/video/hero-60-dybde.webp"), data("/video/steg-1-dybde.webp")];
   const bakMat = new THREE.ShaderMaterial({
     vertexShader: BAK_VERT,
     fragmentShader: BAK_FRAG,
     uniforms: {
       uVideo: { value: tekstur },
+      uDybdeA: { value: dybder[0] },
+      uDybdeB: { value: dybder[1] },
+      uDybdeMiks: { value: 0 },
+      uSteg1: { value: steg1 },
+      uSteg1Dybde: { value: dybder[2] },
       uSkjerm: { value: new THREE.Vector2(1, 1) },
       uKilde: { value: new THREE.Vector2(16, 9) },
+      uSteg1Kilde: { value: new THREE.Vector2(16, 9) },
+      uPos: { value: new THREE.Vector2(0.58, 0.5) },
+      uZoom: { value: 1 },
+      uPosSteg1: { value: new THREE.Vector2(0.5, 0.5) },
       uAapning: { value: 0 },
-      uMork: { value: 0 },
+      uUt: { value: 0 },
+      uSteg1Fase: { value: 0 },
+      uMus: { value: new THREE.Vector2(0, 0) },
+      uTilfeldig: { value: 0 },
+      uCelle: { value: rutestorrelse(window.innerWidth) },
       uDpr: { value: dpr },
     },
     depthTest: false,
@@ -295,6 +371,13 @@ export function lagHeroScene(lerret: HTMLCanvasElement, video: HTMLVideoElement)
     kamera.aspect = w / h;
     kamera.updateProjectionMatrix();
     bakMat.uniforms.uSkjerm.value.set(w, h);
+    bakMat.uniforms.uCelle.value = rutestorrelse(w);
+    // Utsnitt: på stående skjerm fyller filmen 86 % av høyden, festet nederst med hodet midt i bildet
+    const staaende = w / h < 0.8;
+    bakMat.uniforms.uZoom.value = staaende ? 0.86 : 1;
+    bakMat.uniforms.uPos.value.set(staaende ? 0.45 : 0.58, staaende ? 0 : 0.5);
+    // Steg 1 med samme utsnitt som filmen i steg-seksjonen (object-position)
+    bakMat.uniforms.uPosSteg1.value.set(w < 768 ? STEG_UTSNITT_MOBIL[0] / 100 : 0.5, 0.5);
     // Smal skjerm: flytt skyen inn mot midten
     gruppe.scale.setScalar(w / h < 1 ? 0.62 : 1);
     if (w / h < 0.8) gruppe.position.set(-0.45, -0.1, 0);
@@ -304,7 +387,10 @@ export function lagHeroScene(lerret: HTMLCanvasElement, video: HTMLVideoElement)
   const ro = new ResizeObserver(storrelse);
   ro.observe(lerret);
 
+  let musBrukt = false;
   const mus = (e: PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    musBrukt = true;
     mx = (e.clientX / window.innerWidth) * 2 - 1;
     my = (e.clientY / window.innerHeight) * 2 - 1;
   };
@@ -324,6 +410,11 @@ export function lagHeroScene(lerret: HTMLCanvasElement, video: HTMLVideoElement)
     raf = 0;
     if (!synlig || !kjorer) return;
     const t = (performance.now() - start) / 1000;
+    // Uten mus (telefon): lyset vandrer sakte av seg selv
+    if (!musBrukt) {
+      mx = Math.sin(t * 0.35) * 0.6;
+      my = Math.cos(t * 0.27) * 0.35;
+    }
     kx += (mx - kx) * 0.04;
     ky += (my - ky) * 0.04;
     const p = fremdrift;
@@ -344,10 +435,17 @@ export function lagHeroScene(lerret: HTMLCanvasElement, video: HTMLVideoElement)
       const avstand = kamera.position.z - k.mesh.position.z;
       const naer = Math.min(1, Math.max(0, (avstand - 0.6) / 1.6));
       const forsinket = Math.min(1, Math.max(0, inn * 1.6 - (i / kort.length) * 0.6));
-      (k.mesh.material as THREE.MeshBasicMaterial).opacity = naer * forsinket * (1 - Math.max(0, p - 0.82) / 0.18);
+      (k.mesh.material as THREE.MeshBasicMaterial).opacity = naer * forsinket * (1 - Math.min(1, Math.max(0, p - 0.42) / 0.26));
     });
-    bakMat.uniforms.uAapning.value = aapning;
-    bakMat.uniforms.uMork.value = Math.max(0, p - 0.8) / 0.2;
+    const fase = heroFaser(p);
+    const u = bakMat.uniforms;
+    u.uAapning.value = aapning;
+    u.uUt.value = fase.ut;
+    u.uSteg1Fase.value = fase.steg1;
+    u.uDybdeMiks.value = Math.min(1, p / 0.5);
+    u.uMus.value.set(kx, ky);
+    // Rastret flimrer litt (nytt tilfeldig tall ca. 12 ganger i sekundet), som i referansen
+    u.uTilfeldig.value = Math.floor(t * 12) * 0.137;
     renderer.autoClear = false;
     renderer.clear();
     renderer.render(bakScene, bakKamera);
@@ -375,6 +473,8 @@ export function lagHeroScene(lerret: HTMLCanvasElement, video: HTMLVideoElement)
         k.mesh.geometry.dispose();
       });
       tekstur.dispose();
+      steg1.dispose();
+      dybder.forEach((d) => d.dispose());
       bakMat.dispose();
       renderer.dispose();
     },

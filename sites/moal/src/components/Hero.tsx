@@ -6,6 +6,7 @@ import { Info } from "./Ikon";
 import { Knapp } from "./Knapp";
 import { autoSegment, redusertBevegelse, startRulling } from "./rulling";
 import type { HeroScene } from "./hero-scene";
+import { heroFaser } from "@/lib/sveip";
 
 // Hero (2.5 skjermer, festet): WebGL-scene med personen og kortskyen, aksjebånd, tekst og ordmerke.
 // Uten WebGL eller med redusert bevegelse vises stillbildet.
@@ -47,15 +48,19 @@ export function Hero() {
       onUpdate: (s) => {
         scene?.settFremdrift(s.progress);
         mal = s.progress;
+        // Tekst, ordmerke og linje tones ut med uskarphet før personen løses opp
+        seksjon.current?.style.setProperty("--hero-ut", heroFaser(s.progress).tekst.toFixed(3));
       },
     });
-    // Ett rulletrinn forbi 10 % av hero spiller overgangen til steg-filmen av seg selv (2,5 s)
-    const auto = autoSegment(seksjon.current!, window.innerWidth >= 992 ? "top+=10% top" : "top+=5% top", "bottom top", 2.5);
+    // Ett rulletrinn forbi 10 % av hero spiller overgangen til steg-filmen av seg selv (2,5 s).
+    // Den ender der steg-filmen festes (steg-seksjonen ligger én skjerm inn over hero).
+    const auto = autoSegment(seksjon.current!, window.innerWidth >= 992 ? "top+=10% top" : "top+=5% top", "bottom bottom", 2.5);
     // Spol filmen etter rullingen, uten å stable opp søk
     let raf = 0;
     const spol = () => {
       if (v.readyState >= 1 && !v.seeking && Number.isFinite(v.duration)) {
-        const t = mal * v.duration * 0.92;
+        // Filmen kjører inn til endelig utsnitt på første halvdel, så står den (dybdekartet er fra 60 %)
+        const t = Math.min(1, mal / 0.5) * v.duration * 0.6;
         if (Math.abs(v.currentTime - t) > 1 / 30) v.currentTime = t;
       }
       raf = requestAnimationFrame(spol);

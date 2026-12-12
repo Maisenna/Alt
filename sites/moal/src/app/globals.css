@@ -26,11 +26,11 @@
 
   /* Skrift: Geist 400 i stedet for referansens lisensierte FK Grotesk */
   --font: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
-  --fs-h1: clamp(5.75rem, 4.98529rem + 3.13726vw, 8.75rem);
+  --fs-h1: clamp(5.75rem, 4.63571rem + 4.57143vw, 8.75rem);
   --fs-h2: clamp(3.5rem, 3.11765rem + 1.56863vw, 5rem);
-  --fs-h3: clamp(2.375rem, 2.08824rem + 1.17647vw, 3.5rem);
+  --fs-h3: clamp(1.75rem, 1.1rem + 2.66667vw, 3.5rem);
   --fs-h4: clamp(1.75rem, 1.68628rem + 0.261438vw, 2rem);
-  --fs-h5: clamp(1.25rem, 1.21814rem + 0.130719vw, 1.375rem);
+  --fs-h5: clamp(1rem, 0.860714rem + 0.571429vw, 1.375rem);
   --fs-body-l: clamp(1rem, 0.968137rem + 0.130719vw, 1.125rem);
   --fs-body: clamp(0.875rem, 0.843137rem + 0.130719vw, 1rem);
   --fs-body-s: clamp(0.75rem, 0.718137rem + 0.130719vw, 0.875rem);
@@ -1036,6 +1036,14 @@ html.er-klar .hero__band .pille {
     margin: 0;
   }
 }
+/* Ved rulling tones tekst, bånd, linje og ordmerke ut med uskarphet (--hero-ut settes fra Hero.tsx) */
+.hero__tekst,
+.hero__bunn,
+.hero__band,
+.hero__linje {
+  opacity: calc(1 - var(--hero-ut, 0));
+  filter: blur(calc(var(--hero-ut, 0) * 10px));
+}
 .hero__fade {
   position: absolute;
   inset: auto 0 0;
@@ -1048,15 +1056,27 @@ html.er-klar .hero__band .pille {
 /* ---------- Steg-film ---------- */
 .steg {
   position: relative;
-  /* Lys bak rammen, så den krympede rammen ligger på samme flate som seksjonene under */
-  background: var(--c-surface);
+  z-index: 1;
   height: calc(var(--steg-skjermer, 12.7) * 100svh);
+}
+/* Steg-filmen ligger én skjerm inn over hero. Den er skjult til den festes, og da viser hero-lerretet
+   allerede første bilde i steg 1, så overgangen har ingen skjøt (som referansen). */
+.steg:not(.steg--stille) {
+  margin-top: -100svh;
 }
 .steg__fest {
   position: sticky;
   top: 0;
   height: 100svh;
   overflow: hidden;
+  /* Lys bak rammen, så den krympede rammen ligger på samme flate som seksjonene under */
+  background: var(--c-surface);
+}
+.steg:not(.steg--stille) .steg__fest {
+  visibility: hidden;
+}
+.steg .steg__fest.er-festet {
+  visibility: visible;
 }
 .steg__ramme {
   position: absolute;
@@ -1073,10 +1093,22 @@ html.er-klar .hero__band .pille {
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  transition: opacity var(--t-slow) var(--ease);
 }
 .steg__film.er-aktiv {
   opacity: 1;
+}
+/* Pikselsveipet mellom stegene tegnes over filmene */
+.steg__sveip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+@media (max-width: 47.99rem) {
+  .steg__film {
+    object-position: var(--utsnitt, 50%) 50%;
+  }
 }
 .steg__skygge {
   position: absolute;
@@ -1199,6 +1231,10 @@ html.er-klar .hero__band .pille {
   .steg__tekst p {
     font-size: var(--fs-body-l);
   }
+  /* Teksten står øverst over lys himmel på mobil: myk skygge for kontrast */
+  .steg__tekst {
+    text-shadow: 0 0 1.25rem rgb(13 13 13 / 0.45), 0 1px 2px rgb(13 13 13 / 0.35);
+  }
   .steg__note {
     bottom: calc(var(--kant) + 0.625rem);
   }
@@ -1279,10 +1315,26 @@ html.er-klar .hero__band .pille {
   font-variant-numeric: tabular-nums;
 }
 @media (max-width: 47.99rem) {
+  /* Smal skjerm: beløpet midt øverst med etiketten under, og begge flytter opp når kortet kommer */
+  .inntekt {
+    --belop-topp: 30%;
+  }
+  .har-kort .inntekt {
+    --belop-topp: 11%;
+  }
   .inntekt__belop {
-    top: auto;
-    bottom: 13rem;
+    top: var(--belop-topp);
     left: var(--kant);
+    right: var(--kant);
+    justify-items: center;
+    text-align: center;
+    transition: top var(--t-slow) var(--ease);
+  }
+  .inntekt__etikett {
+    left: 50%;
+    top: calc(var(--belop-topp) + 6.25rem);
+    translate: -50% 0;
+    transition: top var(--t-slow) var(--ease);
   }
 }
 .steg__utrop {
@@ -1297,8 +1349,8 @@ html.er-klar .hero__band .pille {
     right: var(--kant);
     left: var(--kant);
     width: auto;
-    top: 40%;
-    bottom: auto;
+    top: auto;
+    bottom: calc(var(--kant) + 4rem);
   }
   .steg__utrop.t-h3 {
     font-size: var(--fs-h4);
@@ -1314,11 +1366,6 @@ html.er-klar .hero__band .pille {
 .steg.har-kort .steg__utrop,
 .steg.har-kort .steg__note {
   opacity: 0;
-}
-@media (max-width: 47.99rem) {
-  .steg.har-kort .inntekt__belop {
-    opacity: 0;
-  }
 }
 
 /* Spørsmålskortet til slutt */
@@ -1429,6 +1476,21 @@ html.er-klar .hero__band .pille {
 @media (min-width: 62rem) {
   .kapital__tekst {
     border-right: 1px solid var(--border-subtle);
+  }
+}
+/* Smal skjerm: første påstand, så panelet med telefonen, så andre påstand (som referansen) */
+@media (max-width: 61.99rem) {
+  .kapital__tekst {
+    display: contents;
+  }
+  .kapital__celle:first-child {
+    order: 1;
+  }
+  .kapital__visuell {
+    order: 2;
+  }
+  .kapital__celle + .kapital__celle {
+    order: 3;
   }
 }
 .kapital__celle {
@@ -1778,6 +1840,27 @@ html.er-klar .hero__band .pille {
   gap: 1.25rem;
   margin-top: 2rem;
 }
+/* Smal skjerm: prikkene til venstre, pilene samlet til høyre (som referansen) */
+@media (max-width: 61.99rem) {
+  .karusell__nav {
+    justify-content: flex-start;
+    gap: 0.5rem;
+    padding-inline: var(--kant);
+  }
+  .karusell__prikker {
+    order: -1;
+    margin-right: auto;
+  }
+}
+.faq__alle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.faq__alle svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
 .karusell__pil {
   width: 2.5rem;
   height: 2.5rem;
@@ -1860,6 +1943,14 @@ html.er-klar .hero__band .pille {
 .tall__etikett {
   font-size: var(--fs-body-s);
   color: var(--fg-muted);
+}
+@media (max-width: 61.99rem) {
+  .tall__etikett {
+    align-self: flex-start;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 2rem;
+  }
 }
 .tall__verdi {
   font-size: var(--fs-h2);
@@ -2115,6 +2206,22 @@ html.er-klar .hero__band .pille {
 @media (min-width: 62rem) {
   .bunn__forside {
     grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 61.99rem) {
+  .bunn__forside {
+    align-items: start;
+    padding-top: 4.5rem;
+  }
+  .bunn__ring {
+    top: 46%;
+    width: 34vw;
+    translate: -50% -50%;
+  }
+  /* Footeren ligger på nesten svart, som referansen */
+  .bunn .footer {
+    padding-top: 9rem;
+    background: linear-gradient(to bottom, transparent, rgb(10 10 10 / 0.92) 9rem);
   }
 }
 .bunn__lockup {

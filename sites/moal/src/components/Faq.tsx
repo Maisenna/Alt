@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { faq } from "@/content/side";
 import { Avslor } from "./Avslor";
+import { Pil } from "./Ikon";
 
 // Trekkspill. Ett svar åpent om gangen, som hos referansen.
 export function Faq() {
@@ -15,8 +16,9 @@ export function Faq() {
         <div className="faq__innhold">
           <div className="faq__hode">
             <p className="t-body-s dempet">{faq.visning(faq.sporsmal.length, faq.totalt)}</p>
-            <span className="pille" title="PLASSHOLDER: full FAQ page">
+            <span className="pille faq__alle" title="PLASSHOLDER: full FAQ page">
               {faq.alle}
+              <Pil />
             </span>
           </div>
           <ul>
