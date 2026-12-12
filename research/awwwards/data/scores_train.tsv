@@ -1,0 +1,31 @@
+slug	award	award_v11	works	cwv_lab	flags
+anime-js	4.97	4.75	55	fail	
+brunos-portfolio	5.75	10.00	49	unknown	single-viewport canvas experience: little or no DOM content; no visible keyboard focus
+cartier-watches-wonders-2025	0.21	0.00	0	n/a	content not reachable (bot wall, gate, error or down)
+david-whyte-experience	7.11	5.71	61	fail	20 MB transferred; no visible keyboard focus
+dime-mtl	2.46	-2.90	64	fail	LCP 10188 ms
+dropbox-brand	2.37	0.78	66	unknown	
+era-residence	5.33	0.20	81	pass	64 MB transferred
+floema	6.57	3.62	82	pass	
+gq-ap-the-extraordinary-lab	4.66	7.29	46	fail	single-viewport canvas experience: little or no DOM content; 34 MB transferred; no visible keyboard focus
+grids-1	0.00	0.00	0	n/a	content not reachable (bot wall, gate, error or down)
+immersive-garden-website	5.28	7.64	56	fail	single-viewport canvas experience: little or no DOM content; LCP 6239 ms; no visible keyboard focus
+lama-lama-2	7.80	4.77	83	fail	
+lando-norris	7.15	10.00	65	fail	
+mindmarket	7.62	3.33	89	pass	
+montfort	5.91	5.84	74	fail	
+navigate	1.30	0.19	0	n/a	content not reachable (bot wall, gate, error or down)
+odd-ritual	4.33	-1.95	61	fail	LCP 81161 ms; 25 MB transferred; no visible keyboard focus
+oryzo-ai	7.20	10.00	67	fail	
+outfit	2.91	-3.33	66	fail	LCP 4068 ms
+pedestal	2.28	-2.27	64	fail	LCP 13614 ms; 385 MB transferred
+permian	2.13	-3.33	65	fail	LCP 6445 ms
+ponpon-mania	4.38	10.00	65	fail	single-viewport canvas experience: little or no DOM content
+santioni-spirits	1.46	0.00	0	n/a	content not reachable (bot wall, gate, error or down)
+serotoninn	-1.00	-3.33	0	n/a	content not reachable (bot wall, gate, error or down)
+siena-film-foundation	4.69	5.00	60	fail	LCP 4770 ms; 54 MB transferred
+son-daven	7.17	3.99	65	pass	34 MB transferred
+terminal-industries	7.72	4.32	68	fail	34 MB transferred
+the-renaissance-edition	9.07	10.00	75	fail	
+tracing-art	5.64	6.28	60	fail	no visible keyboard focus
+why-zero	4.78	8.70	71	fail	single-viewport canvas experience: little or no DOM content
