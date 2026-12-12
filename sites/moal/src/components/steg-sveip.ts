@@ -91,16 +91,25 @@ export function lagStegSveip(lerret: HTMLCanvasElement, filmer: unknown[], utsni
   scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
   const kamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 
+  // Størrelsen settes bare når lerretet faktisk tegner. Rammen krymper hvert bilde i siste overgang,
+  // og setSize på hvert bilde bygger tegneflaten på nytt hver gang.
   let w = 1;
+  let h = 1;
+  let maalt = true;
   const storrelse = () => {
-    w = lerret.clientWidth || 1;
-    const h = lerret.clientHeight || 1;
+    const nw = lerret.clientWidth || 1;
+    const nh = lerret.clientHeight || 1;
+    if (nw === w && nh === h) return;
+    w = nw;
+    h = nh;
     renderer.setSize(w, h, false);
     mat.uniforms.uSkjerm.value.set(w, h);
     mat.uniforms.uCelle.value = rutestorrelse(w);
   };
   storrelse();
-  const ro = new ResizeObserver(storrelse);
+  const ro = new ResizeObserver(() => {
+    maalt = false;
+  });
   ro.observe(lerret);
 
   let tomt = true;
@@ -114,6 +123,10 @@ export function lagStegSveip(lerret: HTMLCanvasElement, filmer: unknown[], utsni
           tomt = true;
         }
         return;
+      }
+      if (!maalt) {
+        storrelse();
+        maalt = true;
       }
       const u = mat.uniforms;
       u.uFilm.value = tekstur;

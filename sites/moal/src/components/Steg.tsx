@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { inntekt, sporsmal, steg } from "@/content/side";
 import { SEGMENTER, STEG_SPENN, stegTilstand } from "@/lib/steg";
+import { styrFilm } from "@/lib/film";
 import { stegSveip, SVEIP_HALV } from "@/lib/sveip";
 import { STEG_UTSNITT_MOBIL } from "./piksel";
 import type { StegSveiper } from "./steg-sveip";
@@ -124,12 +125,12 @@ function StegFilm() {
     const klem = (v: number) => Math.min(1, Math.max(0, v));
     const spol = (j: number) => {
       const v = filmer.current[j];
-      if (!v || v.readyState < 1 || v.seeking || !Number.isFinite(v.duration)) return;
+      if (!v) return;
       // Et nytt steg begynner å spole først når sveipet er ferdig, så det tar over fra første bilde
       const [a0, b] = STEG_SPENN[j];
       const a = j > 0 ? a0 + SVEIP_HALV : a0;
-      const tid = klem((p - a) / (b - a)) * (v.duration - 0.05);
-      if (Math.abs(v.currentTime - tid) > 1 / 30) v.currentTime = tid;
+      // Filmen spiller fram til målet (søk bare ved hopp eller rulling bakover)
+      styrFilm(v, klem((p - a) / (b - a)) * (v.duration - 0.05));
     };
     const sett = (el: Element | null, attr: Record<string, number>) => {
       if (el) for (const [k, v] of Object.entries(attr)) el.setAttribute(k, v.toFixed(1));
@@ -175,6 +176,9 @@ function StegFilm() {
       }
       spol(sv.under);
       if (sv.inn >= 0) spol(sv.inn);
+      filmer.current.forEach((f, j) => {
+        if (f && j !== sv.under && j !== sv.inn && !f.paused) f.pause();
+      });
       // Til filmen under har et ferdig bilde (etter spoling), holder lerretet første bilde oppå
       const vu = filmer.current[sv.under];
       const klar = !vu || (vu.readyState >= 2 && !vu.seeking);
