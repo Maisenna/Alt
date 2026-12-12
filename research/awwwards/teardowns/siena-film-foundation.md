@@ -30,5 +30,10 @@
 - **53 MB of media.**
 - A 719 ms cursor-follower tail.
 
+## Field data (CrUX, all, p75, 2026-11-12 to 2026-12-09)
+- LCP 5.13 s (poor); INP 206 ms (needs improvement); CLS 0.65 (poor).
+- Overall, the site **fails** Core Web Vitals.
+- Source: Chrome UX Report data by Google, licensed under CC BY 4.0.
+
 ## Evidence
 - `../data/summaries/siena-film-foundation.txt`, `../data/visual_notes.md`.

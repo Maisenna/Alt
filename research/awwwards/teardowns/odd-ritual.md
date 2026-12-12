@@ -40,5 +40,8 @@
 - **52 of 60 text samples are low-contrast.**
 - 24 MB of images on the home page.
 
+## Field data (CrUX)
+- Chrome UX Report has no data for this site: too little real Chrome traffic.
+
 ## Evidence
 - `../data/summaries/odd-ritual.txt`, `../data/visual_notes.md`.

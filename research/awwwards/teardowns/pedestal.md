@@ -32,5 +32,10 @@
 - **The worst-performing shop.** Autoplay video with no lazy-loading or poster strategy means 368 MB (desktop window) and a 13.6 s mobile LCP. Most mobile visitors will leave before the first product photo.
 - Mobile CLS 0.164 and 12 of 182 tap targets tiny. Low contrast on 38 of 60 samples.
 
+## Field data (CrUX, phone, p75, 2026-11-12 to 2026-12-09)
+- LCP 2.17 s (good); INP 154 ms (good); CLS 0.18 (needs improvement).
+- Overall, the site **fails** Core Web Vitals.
+- Source: Chrome UX Report data by Google, licensed under CC BY 4.0.
+
 ## Evidence
 - `../data/summaries/pedestal.txt`, `../data/visual_notes.md`.

@@ -33,5 +33,10 @@
 - **36 of 60 text samples are low-contrast** (white text over a white or misty photo).
 - 4 of 12 tab stops (the buttons) have no visible focus.
 
+## Field data (CrUX, phone, p75, 2026-11-12 to 2026-12-09)
+- LCP 2.49 s (good); INP 490 ms (needs improvement); CLS 0 (good).
+- Overall, the site **fails** Core Web Vitals.
+- Source: Chrome UX Report data by Google, licensed under CC BY 4.0.
+
 ## Evidence
 - `../data/summaries/montfort.txt`, `../data/visual_notes.md`.

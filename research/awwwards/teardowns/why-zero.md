@@ -34,5 +34,10 @@
 - A 541 ms cursor lag under a hidden native cursor.
 - Mobile: 5 of 7 text samples are under 12 px.
 
+## Field data (CrUX, phone, p75, 2026-11-12 to 2026-12-09)
+- LCP 1.89 s (good); INP 331 ms (needs improvement); CLS 0 (good).
+- Overall, the site **fails** Core Web Vitals.
+- Source: Chrome UX Report data by Google, licensed under CC BY 4.0.
+
 ## Evidence
 - `../data/summaries/why-zero.txt`.

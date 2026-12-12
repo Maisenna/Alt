@@ -38,5 +38,10 @@
 - Mobile: 37 of 67 text samples are under 12 px and 8 of 60 tap targets are tiny.
 - 647 ms of long tasks on desktop.
 
+## Field data (CrUX, phone, p75, 2026-11-12 to 2026-12-09)
+- LCP 6.73 s (poor); INP 219 ms (needs improvement); CLS 0 (good).
+- Overall, the site **fails** Core Web Vitals.
+- Source: Chrome UX Report data by Google, licensed under CC BY 4.0.
+
 ## Evidence
 - `../data/summaries/lama-lama-2.txt`.

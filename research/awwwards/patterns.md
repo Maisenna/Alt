@@ -30,6 +30,12 @@ What this shows:
   - LCP, JS weight and keyboard access have almost no relationship with the score.
 - **Shops score lower:** a mean of 7.37 vs 7.77 for SOTM. The highest shop (Odd Ritual, 7.55) would be below every SOTM in the sample.
 
+**Real users confirm it.** CrUX field data (phone, p75) exists for 17 of the winners. **15 of the 17 fail Core Web Vitals**; only Mindmarket and Dime pass.
+- 13 of 17 have INP above 200 ms.
+- 8 of 17 have LCP above 4 s.
+
+See `checks.md`.
+
 **Consequence for the product:** "make it win awards" and "make it work" are different scores, and the product must report both. The patterns below are marked by which score they move.
 
 ## 1. Easing vocabulary (used by every pattern)

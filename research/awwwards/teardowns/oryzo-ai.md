@@ -38,5 +38,10 @@
 - 7.6 s of main-thread blocking (lab, software GL) and a 3.5 s load event.
 - Input fields have no visible focus.
 
+## Field data (CrUX, phone, p75, 2026-11-12 to 2026-12-09)
+- LCP 7.54 s (poor); INP 479 ms (needs improvement); CLS 0 (good).
+- Overall, the site **fails** Core Web Vitals.
+- Source: Chrome UX Report data by Google, licensed under CC BY 4.0.
+
 ## Evidence
 - `../data/summaries/oryzo-ai.txt`, `../data/visual_notes.md`.

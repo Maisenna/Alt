@@ -30,5 +30,10 @@
 - 64.5 MB, a 10 s LCP and a11y 78 (the lowest Lighthouse accessibility score of the shops).
 - The cookie dialog hides part of the first screen.
 
+## Field data (CrUX, phone, p75, 2026-11-12 to 2026-12-09)
+- LCP 7.44 s (poor); INP 250 ms (needs improvement); CLS 0.07 (good).
+- Overall, the site **fails** Core Web Vitals.
+- Source: Chrome UX Report data by Google, licensed under CC BY 4.0.
+
 ## Evidence
 - `../data/summaries/serotoninn.txt`, `../data/visual_notes.md`.

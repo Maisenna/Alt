@@ -1,0 +1,27 @@
+slug	target	form_factor	lcp_p75	inp_p75	cls_p75	cwv_pass	period
+era-residence	https://www.era-residence.com	PHONE	2747	340	0.56	false	2026-11-12..2026-12-09
+lama-lama-2	https://lamalama.com	PHONE	6728	219	0	false	2026-11-12..2026-12-09
+son-daven	https://sondaven.com	PHONE	1718	370	0	false	2026-11-12..2026-12-09
+floema	https://www.floema.com	-	-	-	-	no data	2026-11-12..2026-12-09
+oryzo-ai	https://oryzo.ai	PHONE	7538	479	0	false	2026-11-12..2026-12-09
+why-zero	https://why.zero.university	PHONE	1893	331	0	false	2026-11-12..2026-12-09
+gq-ap-the-extraordinary-lab	https://www.gq.com/sponsored/story/the-extraordinary-lab	-	-	-	-	no data	2026-11-12..2026-12-09
+the-renaissance-edition	https://www.shopify.com/editions/winter2026	PHONE	6510	713	0	false	2026-11-12..2026-12-09
+brunos-portfolio	https://bruno-simon.com	PHONE	1835	1617	0	false	2026-11-12..2026-12-09
+mindmarket	https://mindmarket.com	PHONE	1969	162	0	true	2026-11-12..2026-12-09
+lando-norris	https://landonorris.com	PHONE	1693	335	0	false	2026-11-12..2026-12-09
+ponpon-mania	https://ponpon-mania.com	PHONE	5534	308	0.01	false	2026-11-12..2026-12-09
+terminal-industries	https://terminal-industries.com	PHONE	4581	312	1	false	2026-11-12..2026-12-09
+tracing-art	https://www.getty.edu/tracingart/	PHONE	-	-	0	null (CLS only)	2026-11-12..2026-12-09
+montfort	https://mont-fort.com	PHONE	2491	490	0	false	2026-11-12..2026-12-09
+anime-js	https://animejs.com	PHONE	3730	190	0	false	2026-11-12..2026-12-09
+siena-film-foundation	https://siena.film	ALL	5130	206	0.65	false	2026-11-12..2026-12-09
+dropbox-brand	https://brand.dropbox.com	PHONE	2834	113	0.08	false	2026-11-12..2026-12-09
+immersive-garden-website	https://immersive-g.com	PHONE	10432	213	0	false	2026-11-12..2026-12-09
+david-whyte-experience	https://davidwhyte.com/experience/	PHONE	9451	204	0.23	false	2026-11-12..2026-12-09
+outfit	https://outfit.hellohello.is	PHONE	2726	-	0	null (no INP)	2026-11-12..2026-12-09
+pedestal	https://www.pedestal.com	PHONE	2174	154	0.18	false	2026-11-12..2026-12-09
+dime-mtl	https://dimemtl.com	PHONE	1362	74	0	true	2026-11-12..2026-12-09
+serotoninn	https://serotoninn.com	PHONE	7443	250	0.07	false	2026-11-12..2026-12-09
+odd-ritual	https://oddritualgolf.com	-	-	-	-	no data	2026-11-12..2026-12-09
+permian	https://www.permianworld.com	-	-	-	-	no data	2026-11-12..2026-12-09

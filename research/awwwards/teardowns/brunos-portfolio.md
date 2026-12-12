@@ -24,5 +24,10 @@
 - Low-GPU devices, crawlers and link previews see a black page.
 - 4.9 s of main-thread blocking in the lab.
 
+## Field data (CrUX, phone, p75, 2026-11-12 to 2026-12-09)
+- LCP 1.83 s (good); INP 1617 ms (poor); CLS 0 (good).
+- Overall, the site **fails** Core Web Vitals.
+- Source: Chrome UX Report data by Google, licensed under CC BY 4.0.
+
 ## Evidence
 - `../data/summaries/brunos-portfolio.txt`, `../data/visual_notes.md`.

@@ -31,5 +31,10 @@
 - Mobile: 13 of 72 tap targets are tiny.
 - Keyboard: 6 of 12 tab stops have no visible focus.
 
+## Field data (CrUX, phone, p75, 2026-11-12 to 2026-12-09)
+- LCP 3.73 s (needs improvement); INP 190 ms (good); CLS 0 (good).
+- Overall, the site **fails** Core Web Vitals.
+- Source: Chrome UX Report data by Google, licensed under CC BY 4.0.
+
 ## Evidence
 - `../data/summaries/anime-js.txt`, `../data/visual_notes.md`.

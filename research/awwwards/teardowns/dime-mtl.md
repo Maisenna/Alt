@@ -29,8 +29,13 @@
 
 ## Doesn't
 - **The modal covers the hero on first visit.**
-- Mobile LCP 10.2 s. 43 of 130 mobile text samples are under 12 px and 12 of 61 tap targets are tiny.
+- Lighthouse mobile lab LCP is 10.2 s, but **real phones see 1.36 s** and the site passes Core Web Vitals in the field (see below). The cold, throttled lab load is pessimistic for a Shopify CDN shop. 43 of 130 mobile text samples are under 12 px and 12 of 61 tap targets are tiny.
 - Low contrast: 16 of 29 samples.
+
+## Field data (CrUX, phone, p75, 2026-11-12 to 2026-12-09)
+- LCP 1.36 s (good); INP 74 ms (good); CLS 0 (good).
+- Overall, the site **passes** Core Web Vitals.
+- Source: Chrome UX Report data by Google, licensed under CC BY 4.0.
 
 ## Evidence
 - `../data/summaries/dime-mtl.txt`, `../data/visual_notes.md`.

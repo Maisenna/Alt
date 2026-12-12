@@ -51,7 +51,7 @@
 
 ## Works
 - Every one of the 12 tab stops shows a visible focus indicator.
-- Fast first paint: LCP 511 ms on desktop and 191 ms on mobile. CLS is 0.018.
+- Fast first paint in the lab: LCP 511 ms on desktop and 191 ms on mobile, and CLS 0.018 at load. **Real phones disagree**: field CLS is 0.56 (poor), because shifts happen while scrolling and navigating. See the field data below.
 - Reduced-motion users really do get less motion.
 - One strong idea (the arch) carries the brand. The horizontal sections and pinned chapters pace a long story (document height 21,670 px).
 
@@ -59,6 +59,11 @@
 - **62 MB of images and video** on the home page. On mobile data this is the main risk, and it is invisible in lab LCP.
 - 9.9 px uppercase bold body text. On mobile, 29 of 49 text samples are under 12 px.
 - A 2.8 s page transition is long for a site whose job is to get people to a floor plan.
+
+## Field data (CrUX, phone, p75, 2026-11-12 to 2026-12-09)
+- LCP 2.75 s (needs improvement); INP 340 ms (needs improvement); CLS 0.56 (poor).
+- Overall, the site **fails** Core Web Vitals.
+- Source: Chrome UX Report data by Google, licensed under CC BY 4.0.
 
 ## Evidence
 - `../data/summaries/era-residence.txt`, `../data/visual_notes.md`.

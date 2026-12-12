@@ -39,5 +39,10 @@
 - **0 of 12 tab stops show a visible focus.**
 - JS 6.9 MB and 1.07 s of long tasks. LCP 1.8 s.
 
+## Field data (CrUX, phone, p75, 2026-11-12 to 2026-12-09)
+- LCP 9.45 s (poor); INP 204 ms (needs improvement); CLS 0.23 (needs improvement).
+- Overall, the site **fails** Core Web Vitals.
+- Source: Chrome UX Report data by Google, licensed under CC BY 4.0.
+
 ## Evidence
 - `../data/summaries/david-whyte-experience.txt`, `../data/visual_notes.md`.

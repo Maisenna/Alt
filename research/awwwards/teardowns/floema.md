@@ -43,5 +43,8 @@
 - Keyboard: 4 of 12 tab stops have no visible focus, including inputs.
 - A 2.9 s transition to the product list.
 
+## Field data (CrUX)
+- Chrome UX Report has no data for this site: too little real Chrome traffic.
+
 ## Evidence
 - `../data/summaries/floema.txt`, `../data/visual_notes.md`.

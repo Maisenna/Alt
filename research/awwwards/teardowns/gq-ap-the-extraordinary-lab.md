@@ -33,5 +33,8 @@
 - 12.4 MB of JS and 1.8 s of long tasks.
 - No readable text without the click; tap targets on mobile: 3 of 10 tiny.
 
+## Field data (CrUX)
+- Chrome UX Report has no data for this site: too little real Chrome traffic.
+
 ## Evidence
 - `../data/summaries/gq-ap-the-extraordinary-lab.txt`, `../data/visual_notes.md`.

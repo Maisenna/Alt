@@ -33,5 +33,10 @@
 - **0 of 12 tab stops show a visible focus** (all buttons).
 - Mobile: 21 of 150 text samples are under 12 px and 8 of 26 tap targets are tiny.
 
+## Field data (CrUX, phone, p75, 2026-11-12 to 2026-12-09)
+- CLS 0 (good).
+- Overall, the site no overall verdict (a metric is missing).
+- Source: Chrome UX Report data by Google, licensed under CC BY 4.0.
+
 ## Evidence
 - `../data/summaries/tracing-art.txt`, `../data/visual_notes.md`.

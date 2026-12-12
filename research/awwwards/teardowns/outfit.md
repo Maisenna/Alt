@@ -37,5 +37,10 @@
 - 1.3 s before the URL changes when going to the bag, which slows checkout.
 - Mobile LCP 4.07 s.
 
+## Field data (CrUX, phone, p75, 2026-11-12 to 2026-12-09)
+- LCP 2.73 s (needs improvement); CLS 0 (good).
+- Overall, the site no overall verdict (a metric is missing).
+- Source: Chrome UX Report data by Google, licensed under CC BY 4.0.
+
 ## Evidence
 - `../data/summaries/outfit.txt`, `../data/visual_notes.md`.

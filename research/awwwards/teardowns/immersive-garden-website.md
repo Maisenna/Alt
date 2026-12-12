@@ -29,5 +29,10 @@
 - **Images 39 of 39 without alt text.**
 - No tab stop shows a visible focus.
 
+## Field data (CrUX, phone, p75, 2026-11-12 to 2026-12-09)
+- LCP 10.43 s (poor); INP 213 ms (needs improvement); CLS 0 (good).
+- Overall, the site **fails** Core Web Vitals.
+- Source: Chrome UX Report data by Google, licensed under CC BY 4.0.
+
 ## Evidence
 - `../data/summaries/immersive-garden-website.txt`, `../data/visual_notes.md`.

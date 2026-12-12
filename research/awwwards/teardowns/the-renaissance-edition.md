@@ -37,5 +37,10 @@
 - 3.6 s of long tasks.
 - A 10.7 s settle between editions.
 
+## Field data (CrUX, phone, p75, 2026-11-12 to 2026-12-09)
+- LCP 6.51 s (poor); INP 713 ms (poor); CLS 0 (good).
+- Overall, the site **fails** Core Web Vitals.
+- Source: Chrome UX Report data by Google, licensed under CC BY 4.0.
+
 ## Evidence
 - `../data/summaries/the-renaissance-edition.txt`, `../data/visual_notes.md`.

@@ -44,5 +44,10 @@
 - An 853 ms delay before the URL even changes on navigation.
 - Low contrast on 6 of 60 samples (white on lime).
 
+## Field data (CrUX, phone, p75, 2026-11-12 to 2026-12-09)
+- LCP 1.97 s (good); INP 162 ms (good); CLS 0 (good).
+- Overall, the site **passes** Core Web Vitals.
+- Source: Chrome UX Report data by Google, licensed under CC BY 4.0.
+
 ## Evidence
 - `../data/summaries/mindmarket.txt`, `../data/visual_notes.md`.

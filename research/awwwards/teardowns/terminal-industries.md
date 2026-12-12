@@ -34,5 +34,10 @@
 - **1,006 requests and 28.3 MB of images.** Lab LCP is 2.26 s on desktop.
 - Low contrast: 20 of 60 samples. The first 4 buttons have no visible focus.
 
+## Field data (CrUX, phone, p75, 2026-11-12 to 2026-12-09)
+- LCP 4.58 s (poor); INP 312 ms (needs improvement); CLS 1 (poor).
+- Overall, the site **fails** Core Web Vitals.
+- Source: Chrome UX Report data by Google, licensed under CC BY 4.0.
+
 ## Evidence
 - `../data/summaries/terminal-industries.txt`, `../data/visual_notes.md`.

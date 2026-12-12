@@ -31,5 +31,10 @@
 - `lang` is empty.
 - Usability 7.12 is the lowest Site of the Month score in the sample.
 
+## Field data (CrUX, phone, p75, 2026-11-12 to 2026-12-09)
+- LCP 5.53 s (poor); INP 308 ms (needs improvement); CLS 0.01 (good).
+- Overall, the site **fails** Core Web Vitals.
+- Source: Chrome UX Report data by Google, licensed under CC BY 4.0.
+
 ## Evidence
 - `../data/summaries/ponpon-mania.txt`, `../data/visual_notes.md`.

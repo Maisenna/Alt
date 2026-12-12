@@ -39,5 +39,8 @@
 - **1.5 s before the URL changes when going to /shop**, which slows the path to purchase.
 - 4 of 12 tab stops have no visible focus. 7 of 32 mobile tap targets are tiny.
 
+## Field data (CrUX)
+- Chrome UX Report has no data for this site: too little real Chrome traffic.
+
 ## Evidence
 - `../data/summaries/permian.txt`, `../data/visual_notes.md`.
