@@ -16,18 +16,20 @@ const myk = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 const mellom = (a: number, b: number, t: number) => a + (b - a) * t;
 export function ring(w: number, h: number, q: number) {
   const t = myk(q);
-  const sluttX = w * 0.506;
-  const sluttY = h * 1.064;
-  const sluttR = Math.hypot(sluttX, sluttY - h * 0.37);
+  // Sluttbuen er nedre del av en stor sirkel med sentrum over venstre hjørne:
+  // den går flatt inn fra venstre kant (52 % ned) og bøyer bratt opp mot toppen.
+  const sluttX = 0;
+  const sluttY = -h * 1.15;
+  const sluttR = h * 1.67;
   const cx = mellom(w * 0.42, sluttX, t);
   const cy = mellom(h * 0.97, sluttY, t);
   const r = mellom(w * 0.21, sluttR, t);
-  const px = mellom(w * 0.37, w * 0.55, t);
-  const py = mellom(h * 0.21, h * 0.57, t);
+  const px = mellom(w * 0.37, w * 0.555, t);
+  const py = mellom(h * 0.21, h * 0.6, t);
   const bx = mellom(w * 0.32, w * 0.13, t);
-  const by = mellom(h * 0.11, h * 0.21, t);
+  const by = mellom(h * 0.11, h * 0.27, t);
   const inne = r * r - (px - cx) ** 2;
-  const buY = inne > 0 ? cy - Math.sqrt(inne) : py;
+  const buY = inne > 0 ? cy + Math.sqrt(inne) : py;
   return { cx, cy, r, px, py, bx, by, buY: Math.min(buY, py) };
 }
 
@@ -227,11 +229,13 @@ function StegFilm() {
                 <filter id="inntekt-glod" x="-20%" y="-20%" width="140%" height="140%">
                   <feGaussianBlur stdDeviation="7" />
                 </filter>
-                <clipPath id="inntekt-klipp">
-                  <circle ref={klipp} />
-                </clipPath>
+                {/* Flaten ligger utenfor sirkelen: mellom buen og den vannrette linjen */}
+                <mask id="inntekt-klipp" maskUnits="userSpaceOnUse" x="-10000" y="-10000" width="20000" height="20000">
+                  <rect x="-10000" y="-10000" width="20000" height="20000" fill="#fff" />
+                  <circle ref={klipp} fill="#000" />
+                </mask>
               </defs>
-              <rect ref={flate} className="inntekt__flate" clipPath="url(#inntekt-klipp)" />
+              <rect ref={flate} className="inntekt__flate" mask="url(#inntekt-klipp)" />
               <circle ref={(el) => { ringer.current[0] = el; }} className="inntekt__glod" filter="url(#inntekt-glod)" />
               <circle ref={(el) => { ringer.current[1] = el; }} className="inntekt__bue" />
               <line ref={vannrett} className="inntekt__linje" />

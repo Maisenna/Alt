@@ -1224,7 +1224,7 @@ html.er-klar .hero__band .pille {
   overflow: visible;
 }
 .inntekt__flate {
-  fill: rgb(241 242 243 / 0.12);
+  fill: rgb(241 242 243 / 0.2);
 }
 .inntekt__bue {
   fill: none;
@@ -1252,6 +1252,7 @@ html.er-klar .hero__band .pille {
   left: calc(var(--kant) + 2.5rem);
   display: grid;
   gap: 0.25rem;
+  text-shadow: 0 0 2rem rgb(0 0 0 / 0.35);
 }
 .inntekt__belop strong {
   font-weight: 400;
@@ -1261,12 +1262,12 @@ html.er-klar .hero__band .pille {
   font-variant-numeric: tabular-nums;
 }
 .inntekt__belop small {
-  font-size: var(--fs-body-s);
+  font-size: var(--fs-body-l);
   color: var(--fg-muted);
 }
 .inntekt__etikett {
   position: absolute;
-  font-size: var(--fs-body-s);
+  font-size: var(--fs-body);
   color: var(--fg);
   white-space: nowrap;
   translate: 1.25rem -50%;
