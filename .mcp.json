@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "orbital": {
+      "type": "http",
+      "url": "https://api.orbitalhq.xyz/public-api/mcp"
+    }
+  }
+}
